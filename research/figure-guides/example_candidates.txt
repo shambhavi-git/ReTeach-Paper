@@ -1,0 +1,511 @@
+
+===== fluorescence_microscopy
+- 10.1038/s41467-018-06731-y | PMC6185912 | Fig. 3 | Nature Communications 2018 | cues=['\\bconfocal\\b', '\\bmerge[d]?\\b', 'co-?stain', 'fluorescen\\w* (image|micrograph)', 'immunofluoresc', 'representative (confocal |fluorescen\\w* )?images?']
+  TITLE: 
+  > b Representative confocal images of SR101-positive astrocytes (red, left) filled with CaSiR-1 (blue, middle).
+  > The indicated region in the merged image (right) corresponds to the image in c.
+  > c Left, fluorescence image of astrocyte processes with defined regions of interest (ROI) where changes in Ca2+ levels were measured.
+- 10.1038/s41593-021-00923-4 | PMC8553627 | Fig. 1 | Nature Neuroscience 2021 | cues=['\\bDAPI\\b', '\\bconfocal\\b', 'fluorescen\\w* (image|micrograph)', 'immunofluoresc', 'immunostain', 'representative (confocal |fluorescen\\w* )?images?']
+  TITLE: Cortical plate cytoarchitecture is recapitulated in C9 and control ALI-COs.
+  > b, Projected 8-plane z-stack (left), single 2D plane (right) and 3D (inset) views of confocal immunofluorescence images of cleared ALI-COs (right) at 100 DIV, which demonstrate layers (schematic) of HOPX+ oRG (cyan), CTIP2+ DLNs (red) and SATB2+ ULNs (green).
+  > e, Representative images of immunostained ALI-COs at 150 DIV for 3 biological replicates per group displaying CTIP2+ DLN (red) and SOX9+ astroglia (green) with or without DAPI stain (blue) and MAP2+ (gray) neurons.
+- 10.1371/journal.pbio.3003992 | PMC13592707 | Fig 3 | None 2026 | cues=['Hoechst', '\\bconfocal\\b', '\\bstained (for|with)\\b', 'fluorescen\\w* (image|micrograph)', 'immunofluoresc']
+  TITLE: Piezo1 is important for the elongation of myelin sheaths on large diameter axons in vivo.
+  > D) Immunofluorescence of teased spinal cord white matter, labelled for myelin (MAG), axonal (NfH), and paranodal (Caspr) proteins.
+  > G) Confocal immunofluorescence image of ventral spinal cord white matter at P15, stained for oligodendrocyte lineage marker Olig2 and mature oligodendrocyte marker CC1, alongside Hoechst for nuclei.
+- 10.1038/s41467-026-76711-0 | PMC13601514 | Fig. 2 | None 2026 | cues=['\\bDAPI\\b', '\\bconfocal\\b', 'fluorescen\\w* (image|micrograph)', 'immunofluoresc', 'representative (confocal |fluorescen\\w* )?images?']
+  TITLE: ULK3 contributes to regulate autophagy and survival of MM cell lines.
+  > B Representative immunofluorescence images of ULK3 staining (anti-ULK3 antibody, EPR4888) in U266 non-targeting control (NTC) and U266 ULK3 knockdown (KDULK3) cells, as well as MM1.S NTC and MM1.S KDULK3 cells.
+  > ULK3 is shown in red, and nuclei are counterstained with DAPI (blue).
+  > C, D Confocal imaging and flow cytometry quantification of autophagy in U266 and MM1.S multiple myeloma cells and their corresponding KDULK3 counterparts, measured using the CYTO-ID® Autophagy Detection Kit.
+
+===== histology_ihc
+- 10.64898/2026.06.10.731198 | PPR1251594 | Figure 2. | bioRxiv 2026 | cues=['\\bH&E\\b', 'eosin', 'haematoxylin', 'histolog']
+  TITLE: Mesenchymal lineage hierarchy across postnatal female reproductive organs.
+  > The left panels show the corresponding haematoxylin and eosin (H&E) histology.
+  > Scale bar = 1mm in full thickness H&E images and 100µm in magnified insets.
+- 10.64898/2026.06.10.731198 | PPR1251594 | Figure 5. | bioRxiv 2026 | cues=['\\bH&E\\b', 'eosin', 'haematoxylin', 'histolog']
+  TITLE: Unconventional epithelial states sampled in reference tissues.
+  > The left panels show the corresponding haematoxylin and eosin (H&E) section and a magnified view of the inset indicated by the black dashed square.
+  > Visualisation of selected marker transcripts as in A, in an ovarian cortex section from donor AU30 (14 years old) containing a lesion histologically consistent with an ovarian endometrioma.
+  > The left panel shows the corresponding haematoxylin and eosin (H&E) section.
+- 10.1038/s41467-026-77294-6 | PMC13623927 | Fig. 2 | None 2026 | cues=['Oil Red O', 'eosin', 'hematoxylin']
+  TITLE: Congenital OROV infection results in severe pathological alterations in embryonic organs.
+  > Congenital OROV infection results in severe pathological alterations in embryonic organs.a–n Representative hematoxylin and eosin-stained images at E17.5.
+  > Representative images of mock-infected (n = 5 from 2 dams) (k, m) and OROV-infected (n = 9 from 5 dams) (l, n) liver, orange star and green arrow indicated hemorrhages and Oil Red O positive staining fat droplets.
+- 10.1038/s41467-026-76711-0 | PMC13601514 | Fig. 1 | None 2026 | cues=['\\bH&E\\b', 'eosin', 'hematoxylin']
+  TITLE: Elevated ULK3 expression is a hallmark of MM disease progression and connotes worse outcome.
+  > C Representative images of a healthy donor’s bone marrow biopsy core (top) and multiple myeloma patient (bottom) from TCGA program tissue micro arrays (hematoxylin and eosin stain H&E stained, scale bar;
+
+===== western_blot
+- 10.7554/elife.109518 | PMC13290227 | Figure 4. | None 2026 | cues=['GAPDH', '\\bactin\\b.*(loading|control)', '\\bblot(s|ted|ting)?\\b', 'immunoblot', 'loading control', 'western']
+  TITLE: Mutation correction significantly rescued disease phenotypes in GD MLOs.
+  > (B, C) Immunoblot analysis of GCase protein and quantification in week 16 MLOs derived from WT-75.1, GD2-1260, and iso-GD2-1260 hiPSCs.
+  > β-Actin was used as a loading control.
+  > Immunoblot analysis of midbrain/dopaminergic neuron markers TH and FOXA2 (H) and their relative quantification (I) in Wk8 MLOs.
+- 10.7554/elife.112381 | PMC13716387 | Figure 4. | None 2026 | cues=['Ponceau', '\\bblot(s|ted|ting)?\\b', 'immunoblot', 'loading control', 'western']
+  TITLE: CK1δ/ε phosphorylation stabilizes overexpressed kinase.
+  > (C) Densitometric quantification of n=3 western blots (see A) shown as mean ± SD.
+  > (D) Densitometric quantification of n=3 western blots (see B) shown as mean ± SD.
+  > Ponceau S staining of membranes is shown as loading control.
+- 10.7554/elife.109518 | PMC13290227 | Figure 1. | None 2026 | cues=['\\bactin\\b.*(loading|control)', '\\bblot(s|ted|ting)?\\b', 'immunoblot', 'loading control', 'western']
+  TITLE: Generation and characterization of midbrain-like organoids (MLOs) from healthy human (h) iPSCs (WT-75.1 hiPSCs).
+  > (E) Immunoblot of Sox2, Tuj1, MAP2, TH, GFAP, and S100B in WT-75.1 hiPSCs and its derived MLO (Wk8, n = 3 MLOs pooled for each group) lysate.
+  > β-Actin was used as a loading control.
+  > Figure 1—source data 1.Original files for western blot analysis are shown in Figure 1E.
+- 10.7554/elife.109518 | PMC13290227 | Figure 3. | None 2026 | cues=['\\bactin\\b.*(loading|control)', '\\bblot(s|ted|ting)?\\b', 'immunoblot', 'loading control', 'western']
+  TITLE: Skewed specification of midbrain patterning and dopaminergic neuron differentiation in GD MLOs.
+  > (G) Immunoblot analysis of midbrain/dopaminergic neuron markers TH, FOXA2, and MAP2 in Wk16 MLOs.
+  > β-Actin was used as a loading control.
+  > Figure 3—source data 1.Original files for western blot analysis are shown in Figure 3G.
+
+===== co_ip_pulldown
+- 10.1016/j.molcel.2025.12.003 | PMC12952242 | Figure 7. | None 2026 | cues=['\\bIP:', '\\bIP\\b', 'co-?immunoprecipit', 'immunoprecipitat', 'pull-?down']
+  TITLE: ZNF207 regulates splicing via U1 snRNP interactions
+  > (B) Quantification normalized to FLAG-ZNF207 pull-down efficiency from three biological replicates is presented as mean ± SD.
+  > ***p < 0.001, **p < 0.01, *p < 0.05.(C) Reverse-transcription quantitative PCR (RT-qPCR) of U1 snRNA co-immunoprecipitated with ZnF + Hel or ZnF + Hel_K42E fragments in HEK293 Flp-In cells.
+  > Dunnett’s test.(D and E) Western blot analysis of total cell lysates (input, benzonase-treated) and FLAG IPs (IP: FLAG-M2) from HEK293 Flp-In cells expressing the ZnF + Hel truncation mutant following siRNA-mediated depletion of individual U1 snRNP proteins.
+- 10.1038/s44318-026-00947-1 | PMC13774463 | Figure 2 | None 2026 | cues=['\\bGST\\b', '\\bIP\\b', '\\bco-?IP\\b', 'immunoprecipitat', 'pull-?down']
+  TITLE: USP28 deubiquitinates and stabilizes the Golgiphagy receptor TM9SF3 to prevent its proteasomal degradation.
+  > USP28 deubiquitinates and stabilizes the Golgiphagy receptor TM9SF3 to prevent its proteasomal degradation.(A) Co-IP of endogenous USP28 with Golgiphagy receptors in HEK293T cells.
+  > Cells were left untreated or treated with 250 nM Baf-A1, EBSS, or EBSS + 250 nM Baf-A1 for 8 h, followed by anti-USP28 immunoprecipitation and immunoblotting with antibodies against the indicated Golgiphagy receptors.
+  > (B) In vitro pulldown showing binding between recombinant GST–USP28 and 6His–TM9SF3.
+- 10.1038/s44318-026-00947-1 | PMC13774463 | Figure EV2 | None 2026 | cues=['\\bGST\\b', '\\bIP\\b', '\\bco-?IP\\b', 'immunoprecipitat', 'pull-?down']
+  TITLE: The N-terminal region of TM9SF3 mediates the interaction with the PR domain of USP28, related to Fig. 2.
+  > (B) Co-IP of TM9SF3 truncation mutants with USP28.
+  > HEK293T cells were transiently co-transfected with FLAG–USP28 and indicated HA-tagged TM9SF3 constructs, treated with EBSS + Baf-A1 for 8 h, and then subjected to IP using anti-HA beads.
+  > (D) Co-IP of TM9SF31-223 aa-GOLGI with USP28.
+- 10.1093/nar/gkag1015 | PMC13691374 | Figure 2. | None 2026 | cues=['\\bIP:', '\\bIP\\b', 'co-?immunoprecipit', 'immunoprecipitat']
+  TITLE: 
+  > (F) Co-immunoprecipitation assay of endogenous MYC protein following MG132 (20 µM, 1 h) treatment in scramble and NEAT1-targeting gapmer-transfected HeLa cells.
+  > MYC was immunoprecipitated with anti-MYC antibody to assess polyubiquitination.
+  > IP: immunoprecipitation.
+
+===== bar_dot_plot
+- 10.1038/s41467-026-74904-1 | PMC13484472 | Fig. 5 | Nature Communications 2026 | cues=['ANOVA', '\\*+ ?p ?<', '\\bn ?= ?\\d', '\\bquantification\\b', 'bar (graph|plot|chart)', 'each dot', 'mean ?(±|\\+/-|\\+-) ?(s\\.?e\\.?m|s\\.?d|SEM|SD)', 'p ?< ?0\\.0', 'paired t', 'quantified', 't-?test', 'unpaired']
+  TITLE: Axl mediates microglial synapse phagocytosis in the thalamus.
+  > Axl mediates microglial synapse phagocytosis in the thalamus.a Representative images (left) and quantification (right) of PSVue+ PSD95 puncta in the thalamus 21 days after CAI or sham surgery.
+  > Quantification data show the density of PSVue+ PSD95 puncta in the CAI group relative to the sham group (n = 4 mice per group).
+  > c Representative images (left) and quantification (right) of Axl+ and CD9hi cells in the thalamus 21 days after CAI.
+- 10.1038/s41467-026-74904-1 | PMC13484472 | Fig. 6 | Nature Communications 2026 | cues=['ANOVA', '\\*+ ?p ?<', '\\bn ?= ?\\d', '\\bquantification\\b', 'bar (graph|plot|chart)', 'each dot', 'mean ?(±|\\+/-|\\+-) ?(s\\.?e\\.?m|s\\.?d|SEM|SD)', 'p ?< ?0\\.0', 'paired t', 'quantified', 't-?test', 'unpaired']
+  TITLE: IgG extravasation in the thalamus promotes the generation of synapse-engulfing microglia via FcγRIII signaling.
+  > IgG extravasation in the thalamus promotes the generation of synapse-engulfing microglia via FcγRIII signaling.a Representative images (left) and quantification (right) of IgG and CD31+ blood vessels of the thalamus and the HPC 21 days after CAI or sham surger
+  > Quantification data show the percentages of area covered by extravascular IgG for the HPC and the thalamus (n = 4 mice per group).
+  > b Representative images (left) and quantification (right) of Claudin5 (Cldn5) and CD31+ blood vessels in the thalamus and the HPC 21 days after CAI.
+- 10.1038/s41467-026-77686-8 | PMC13582980 | Fig. 3 | None 2026 | cues=['\\*+ ?p ?<', '\\bSEM\\b', '\\bquantification\\b', 'bar (graph|plot|chart)', 'error bars?', 'mean ?(±|\\+/-|\\+-) ?(s\\.?e\\.?m|s\\.?d|SEM|SD)', 'p ?< ?0\\.0', 'paired t', 'quantified', 't-?test', 'unpaired']
+  TITLE: Autophagy and proteasomal degradation are compromised in replicative senescence.
+  > C Autophagy flux, quantified by comparing levels of lipidated (LC3-II) to non-lipidated LC3B (LC3-I) in proliferative and senescent cells upon 2.5 µM Bafilomycin A1 exposure for 2 h, in control and starvation conditions.
+  > Bar plot values represent mean ± SEM (GC4, n=three age replicates).
+  > D Left: Volcano plot showing all quantified and significantly regulated proteins in senescent cells upon 2.5 µM Bafilomycin A1 exposure for 2 h.
+- 10.1038/s41467-026-76711-0 | PMC13601514 | Fig. 2 | None 2026 | cues=['ANOVA', '\\*+ ?p ?<', '\\bn ?= ?\\d', '\\bquantification\\b', 'each dot', 'error bars?', 'p ?< ?0\\.0', 'paired t', 'quantified', 't-?test', 'unpaired']
+  TITLE: ULK3 contributes to regulate autophagy and survival of MM cell lines.
+  > C, D Confocal imaging and flow cytometry quantification of autophagy in U266 and MM1.S multiple myeloma cells and their corresponding KDULK3 counterparts, measured using the CYTO-ID® Autophagy Detection Kit.
+  > U266 KDULK3, n = 2 biological replicates, two-sided unpaired t-test, p = 0.0203;
+  > MM1.S KDULK3, n = 2 biological replicates, two-sided unpaired t-test, p = 0.0223).
+
+===== scatter_correlation
+- 10.1371/journal.pbio.3004037 | PMC13638041 | Fig 5 | None 2026 | cues=['Spearman', '\\bR\\s?2\\b|R²|r2 ?=', 'correlat', 'linear regression', 'regression line', 'scatter ?plot']
+  TITLE: Consistent age effects across two developmental cohorts.
+  > Consistent age effects across two developmental cohorts.Age effects (i.e., partial R2) obtained from the HCPD and HBN dataset were directly compared (scatter plot).
+  > Significance of the association between age effects from the two datasets was assessed using 10,000 spatial autocorrelation-preserving permutation tests (i.e., spin test).
+  > rs denotes Spearman’s rank correlation coefficient.
+- 10.1371/journal.pbio.3004037 | PMC13638041 | Fig 6 | None 2026 | cues=['Spearman', '\\bR\\s?2\\b|R²|r2 ?=', 'correlat', 'linear regression', 'regression line', 'scatter ?plot']
+  TITLE: Stable intrinsic timescale in young adults.
+  > (b) However, unlike the developmental cohorts, GAM results demonstrated that the whole-brain average timescale remains relatively stable in adulthood (partial R2 = −0.004, panova = 0.04).
+  > (c) Region-wise GAMs identified heterogeneous age effects (i.e., partial R2) across the cortex;
+  > Significance of the associations between cortical maps (i.e., scatter plots) was assessed using 10,000 spin tests.
+- 10.1038/s41467-026-71963-2 | PMC13265777 | Fig. 2 | None 2026 | cues=['Spearman', 'correlat', 'linear regression', 'regression line', 'scatter ?plot']
+  TITLE: Age-related changes in spinal cord functional topography.
+  > Age-related changes in spinal cord functional topography.A Spinal cord functional connectivity (SpiFC, green) and dynamic profile similarity (SpiDyn, pink) matrices were computed using pairwise correlation between all possible spinal regions (28 × 28).
+  > B The two boxplots show intra- (left) and inter-segments (right) correlation (green) or similarity (pink).
+  > C SpiFC and SpiDyn coupling values were assessed by correlation between group-average SpiFC connectivity values with SpiDyn similarity values across all spinal region pairs (28 × 27/2 = 378 combinations).
+- 10.1038/s41467-026-71963-2 | PMC13265777 | Fig. 3 | None 2026 | cues=['Spearman', 'correlat', 'linear regression', 'regression line', 'scatter ?plot']
+  TITLE: Age-related changes in spinal cord structure–function coupling.
+  > Age-related changes in spinal cord structure–function coupling.A, D Spinal cord morphometric similarity matrices (blue, A, D) and spinal cord functional connectivity matrix (SpiFC, green, A) or spinal cord dynamic profile similarity matrix (SpiDyn, pink, D) we
+  > B, E Coupling between group-average morphometric similarity and SpiFC (B) or SpiDyn (E) was assessed using Spearman correlations across pairwise combinations of spinal regions (24 × 23/2 = 276 combinations).
+  > Each dot represents one region–region pair, and r denotes Spearman’s correlation coefficient.
+
+===== dose_response
+- 10.1016/j.molcel.2026.03.019 | PMC13404514 | Figure 1. | None 2026 | cues=['\\bIC ?50\\b', 'dose[- ]response', 'titration']
+  TITLE: Loss of GPX4 drives cell death in cytostatic mTORC1-inhibited cells
+  > Statistical significance was determined by two-way ANOVA with a Sidak’s test for multiple comparisons.(F) Dose-response matrices for LN229 cells treated with serial dilutions of RSL3 (left), ML210 (center), or erastin (right) against RM-006 for 6 days.
+  > Mean score and p-value are indicated above each plot.(H) Change in IC 50 values for RSL3 titrations in the indicated cell lines ± 1.56 nM RM-006.
+- 10.1016/j.neuron.2023.09.017 | PMC11188017 | Figure 1. | Neuron 2023 | cues=['\\bEC ?50\\b', 'dose[- ]response', 'sigmoid']
+  TITLE: Design, synthesis, and in vitro validation of PhOX and PhNX
+  > The light-removable DMNPE and DEAC caging groups are drawn in violet.(B) Reaction scheme depicting the one-step alkylation procedure used to synthesize PhOX and PhNX.(C) Reaction scheme depicting ultraviolet-light-driven photorelease of OXM and NLX from PhOX, 
+  > The solid line depicts the best-fit sigmoidal function used to derive the indicated EC50 value.
+  > Data were normalized to the response produced by DAMGO (1 μM) and are expressed as mean ± SEM (n = 5 wells per concentration).(E) Antagonist dose-response curves at the MOR in the presence of DAMGO (100 nM).
+- 10.1038/s41467-026-76711-0 | PMC13601514 | Fig. 8 | None 2026 | cues=['\\bIC ?50\\b', 'dose[- ]response']
+  TITLE: MA9-060 shows potency as a monotherapy and synergizes with proteasome inhibitors (BTZ) in vitro.
+  > E MTS assays of the indicated MM cell lines following treatment with MA9-060 after 48 h, expressed as IC50.
+  > Synergy data is mapped as dose-response D-R (LOEWE) with Combenefit Software.
+- 10.1038/s44318-026-00943-5 | PMC13774435 | Figure 3 | None 2026 | cues=['\\bKd\\b', 'increasing (concentration|dose)s?']
+  TITLE: DZIP3 senses Viral dsRNA.
+  > (B) EMSA was performed to check the interaction of different RNAs (2 µg) as shown in the figure with increasing concentration (0.7, 1.4, 2.1, 2.8 μM) of purified His-DZIP3.
+  > DsRNA, KD = 6.13E-08 M (kon (1/Ms) = 7.67E + 02, kdis (1/s) = 4.70E-05, Full R2 = 0.9944);
+  > Cyclin D 3’UTR, KD = 6.64E-07 M (kon (1/Ms) = 3.52E + 02, kdis (1/s) = 2.34E-04, Full R2 = 0.9981).
+
+===== kaplan_meier
+- 10.1038/s44318-026-00947-1 | PMC13774463 | Figure 5 | None 2026 | cues=['(?-i:Cox) (proportional|regression|model)', 'Kaplan', 'hazard ratio', 'log-?rank', 'overall survival|progression-free', 'survival (curve|analysis|probability|plot|rate|of (mice|patients|animals))']
+  TITLE: USP28–TM9SF3 co-upregulation predicts poor prognosis in breast cancer.
+  > (D, E) Kaplan–Meier overall survival curves for patients (N = 86) stratified by USP28 (D, cutoff = 1.9) or TM9SF3 (E, cutoff = 1.1) expression.
+  > Survival curves were compared using two-sided log-rank tests (D, P = 0.0201;
+  > (I) Multivariable Cox proportional hazards regression analysis of overall survival in breast cancer patients (N = 86), adjusted for clinical and molecular covariates.
+- 10.1038/s44318-026-00947-1 | PMC13774463 | Figure EV6 | None 2026 | cues=['(?-i:Cox) (proportional|regression|model)', 'Kaplan', 'hazard ratio', 'overall survival|progression-free', 'survival (curve|analysis|probability|plot|rate|of (mice|patients|animals))']
+  TITLE: USP28–TM9SF3 co-upregulation predicts poor prognosis in breast cancer, related to Fig. 5.
+  > (C, D) Kaplan–Meier overall survival curves for BRCA patients stratified by USP28 (C) or TM9SF3 (D) expression (median cutoff, GEPIA).
+  > (H) Univariable Cox proportional hazards regression analysis of overall survival in patients with breast cancer (N = 86).
+  > Squares indicate hazard ratio (HR) estimates and horizontal lines 95% confidence intervals (CIs).
+- 10.1186/s13059-026-04234-4 | PMC13741493 | Fig. 4 | None 2026 | cues=['(?-i:Cox) (proportional|regression|model)', 'Kaplan', 'hazard ratio', 'log-?rank', 'overall survival|progression-free']
+  TITLE: 
+  > b Kaplan–Meier curves showing progression-free survival within the Luminal A breast cancer (LumA-BCa) samples, stratified by π-miR values (high vs.
+  > low, cutoff = 0.85), with the log-rank test p-value shown.
+  > c Forest plot showing hazard ratios for a Cox proportional hazard (PH) model fit on the LumA-BCa samples, with π-miR, stage, and age as covariates.
+- 10.1016/j.celrep.2018.03.076 | PMC5961503 | Figure 3 | Cell reports 2018 | cues=['(?-i:Cox) (proportional|regression|model)', 'Kaplan', 'hazard ratio', 'overall survival|progression-free', 'survival (curve|analysis|probability|plot|rate|of (mice|patients|animals))']
+  TITLE: Somatic Copy-Number Alteration Scores in Relation to Clinical Outcomes and DDR Gene Alterations
+  > Somatic Copy-Number Alteration Scores in Relation to Clinical Outcomes and DDR Gene Alterations(A) Matrix heatmap of mean Spearman correlation between SCNA scores and mutation load across 33 cancer types.(B) Forest plot of association between homologous recomb
+  > Hazard ratios (HR) and HR 95% confidence intervals are shown to the right.
+  > The “P Value” represents the Cox proportional hazards model p value for differences in survival between high versus low HRD score samples.
+
+===== flow_cytometry
+- 10.1016/j.celrep.2026.117263 | PMC13451992 | Figure 3. | None 2026 | cues=['CD\\d+\\+', '\\bMFI\\b', '\\bgated\\b', 'cytometr', 'flow cytometr', 'gating']
+  TITLE: OPTN is required for optimal antigen presentation
+  > Representative of three independent experiments.(B) Flow cytometry plot showing the percentage of CD11+CD11b+MHC class II + population in WT and Optn−/− BMDCs.(C) Statistical analysis of MHC class II percentage in WT and Optn−/− BMDCs from five independent exp
+  > Scale bar: 50 μM.(E) Quantification from the experiment shown in (E).(F) Flow cytometry analysis showing bar plots for median fluorescence intensity (MFI) of MHC class II in the total DC population, DC1, and DC2 in WT and Optn−/− cLNs at basal levels (n = 3–4 
+  > Cells were gated on live cells, followed by CD45+CD3–F4/80–CD11c+ cells prior to XCR1 and Sirpα.(I) Flow cytometry analysis showing bar plots for MFI of MHC class I in the total DC population, DC1, and DC2 in WT and Optn−/− cLNs at basal levels (n = 3–4 mice p
+- 10.1038/s41467-026-78312-3 | PMC13646262 | Fig. 1 | None 2026 | cues=['CD\\d+\\+', '\\bMFI\\b', 'cytometr', 'flow cytometr', 'gating']
+  TITLE: CD28 is overexpressed on pediatric T-ALL and in nodal T follicular helper cell lymphoma.
+  > C Gating strategy on physiologic lymphoid progenitors (left) and T-ALL blasts (right) after gating on lymphocytes, single and living cells by gating on CD45dim sCD3− cells and CD7+ cells.
+  > E CD28 expression by flow cytometry median fluorescence intensity (MFI) in T-ALL blasts (mean MFI = 5893), physiologic bone marrow T cells (mean MFI = 5057), and healthy CD4 (mean MFI = 6639) and CD8 (mean MFI = 3545) bone marrow T cells from patients with T-A
+- 10.1038/s41467-026-78312-3 | PMC13646262 | Fig. 4 | None 2026 | cues=['CD\\d+\\+', '\\bMFI\\b', 'cytometr', 'flow cytometr']
+  TITLE: Anti-CD28 CAR T cells eliminate T-ALL in vivo comparably to anti-CD7 CAR T cells.
+  > F–H Splenic tumor-infiltrating T cells were quantified and phenotyped by flow cytometry 3 d after CAR T cell injection (n = 5 mice per group).
+  > 28CAR_2-treated mice had more GFP−CD45hiCD3+ events (363) than 19CAR-treated (241) or 7CAR-treated mice (59;
+  > Mean TIM-3 MFI was 1648, 1199, and 1799, respectively (Kruskal–Wallis test, p = 0.0009;
+- 10.1038/s41467-026-75675-5 | PMC13490547 | Fig. 1 | None 2026 | cues=['CD\\d+\\+', '\\bMFI\\b', 'cytometr', 'flow cytometr']
+  TITLE: In vitro characterization of CD127-targeted CAR T cells.
+  > b Representative flow cytometry plots showing the percentage of cells expressing myc-tag, indicating transduction efficiency among UT (green), LOW CAR (blue)–, and HIGH CAR (red)–transduced healthy donor T cells.
+  > c Representative flow cytometry plots showing the percentage of respective T-ALL cells expressing CD127 (CD127, orange plots) and the MFI (displayed in the upper right corner).
+  > f T-cell differentiation states evaluated after antigen stimulation with the DND.41 G cells for 24 h on the basis of expression of CD45RA and CD62L in CD4+ and CD8+ T-cell populations.
+
+===== qpcr
+- 10.1016/j.celrep.2026.117994 | PMC13667912 | Figure 1. | None 2026 | cues=['qPCR', 'relative (mRNA|expression)', 'ΔΔ ?C[Tt]|ddCt|2\\^?-ΔΔ']
+  TITLE: Fis1 absence stabilizes STING
+  > FIS1ko#13+cGAMP, P = p value).(C) Relative mRNA expression levels of IFNb, IFIT3, and ISG15 in WT and FIS1ko#13 cells detected by qPCR after the indicated times of treatment with cGAMP (n = 3, 2−ΔΔCt values mean ± SD, 2-way ANOVA with a Sidak’s post-hoc test, 
+- 10.1038/s41467-026-76367-w | PMC13612458 | Fig. 6 | None 2026 | cues=['RT-?PCR', 'relative (mRNA|expression)']
+  TITLE: Simultaneous activation of WOX11 and WUS enhances poplar tissue culture regeneration and gene editing efficiency under hormone-free conditions using t
+  > e, f Relative expression levels of WOX11 and WUS in 10 randomly selected CRISPR-Combo (Cas9-GE(4CL1)+Act (WOX11 + WUS)) T0 lines.
+  > Gene expression was quantified via qRT-PCR.
+- 10.1016/j.celrep.2026.118120 | PMC13773551 | Figure 3. | None 2026 | cues=['fold change.*mRNA', 'qPCR']
+  TITLE: USP7-targeting PROTAC degradation disrupts HIV latency. 2D10 and J-Lat A1 cells were treated with increasing concentrations of the USP7-directed PROTA
+  > Knockout efficiency was quantified by fold change in USP7 and ENL transcript levels by qPCR (D).
+  > BRD4 mRNA abundance in CST967-treated cells was quantified by qPCR (K).
+- 10.1016/j.celrep.2026.117263 | PMC13451992 | Figure 4. | None 2026 | cues=['RT-?PCR', 'qPCR']
+  TITLE: OPTN-MARCH1 axis implicates AKT/mTOR signaling pathway in regulating MHC class II expression
+  > The scatterplot shows quantification of the total percentage of cells expressing MHC class II.(C) Representative qPCR from two independent experiments.
+  > WT and Optn−/− BMDCs were treated with DMSO as a control, and Optn−/− BMDCs were treated with 200 nM rapamycin for 48 h.(D) qPCR showing MARCH1 expression in WT and Rictor-KO BMDCs at baseline.(E) Survival curve indicating endpoint criteria defined by weight l
+
+===== crispr_screen
+- 10.1016/j.celrep.2026.117960 | PMC13728430 | Figure 1. | None 2026 | cues=['MAGeCK', '\\bscreens?\\b', 'essentiality']
+  TITLE: Multimodal CRISPR-Cas9 screens nominate FANCM as a regulator of PAX3::FOXO1 abundance and myogenic differentiation in FP RMS
+  > Multimodal CRISPR-Cas9 screens nominate FANCM as a regulator of PAX3::FOXO1 abundance and myogenic differentiation in FP RMS(A) Schematic of the TKOv3 genome-scale CRISPR-Cas9 knockout screen performed in Rh4 clone cells in 2D monolayer and 3D spheroid culture
+  > Linear regression R2 value is shown.(C) Schematic of the custom sgRNA sub-library essentiality screen performed across FP and FN RMS cell lines.(D) FP versus FN beta scores from the custom sub-library essentiality screen.
+  > Genes preferentially required in FP RMS cells are highlighted.(E) Schematic of the PAX3::FOXO1-FLAG flow-based CRISPR-Cas9 screen in Rh4 clone cells.(F) Ranked PAX3::FOXO1-FLAG depletion scores from the flow-based screen.
+- 10.1371/journal.pbio.3003895 | PMC13379002 | Fig 4 | PLOS Biology 2026 | cues=['\\bhits?\\b', '\\bscreens?\\b']
+  TITLE: Phenotypic screen identifies compounds that change Mauthner axon diameter.
+  > Phenotypic screen identifies compounds that change Mauthner axon diameter.(A) Schematic illustrating the workflow of the screening pipeline.
+  > (B) In the primary screen 880 drug compounds were tested at either 2 or 10 µM for their potential to alter Mauthner axon diameter and approximately 5% were initially identified as hit compounds.
+  > (E) Body dimensions (length and area) of each hit compound and their respective DMSO-treated clutch control were subsequently assessed from brightfield images.
+- 10.1093/nar/gkag921 | PMC13601066 | Figure 3. | None 2026 | cues=['\\bhits?\\b', '\\bscreens?\\b']
+  TITLE: 
+  > Genome-wide fitness screen highlights key pathways and vulnerabilities in APE1null mESCs.
+  > (A) Schematic of the genome-wide CRISPR/Cas9 knockout screen in mESCs.
+  > (C) Venn diagram illustrating the overlap of significantly enriched (fitness gain) or depleted (fitness loss) CRISPR screen gene-hits between wt1 and APE1null2 mESCs (log2FC > ±1, FDR < 0.05).
+- 10.1093/nar/gkag921 | PMC13601066 | Figure 4. | None 2026 | cues=['\\bhits?\\b', '\\bscreens?\\b']
+  TITLE: 
+  > (A) Schematic of the flow cytometry-based competitive growth assay based on lentiviral infection, used to validate APE1-specific hits from the CRISPR screen.
+  > (B) Competitive growth assay using gRNA 1 against Rad50 to validate CRISPR screen results.
+
+===== patch_clamp
+- 10.1016/j.cell.2018.12.037 | PMC6424821 | Figure 6 | Cell 2019 | cues=['\\bEPSC', '\\bEPSP', '\\bIPSC', 'action potential', 'current[- ]clamp', 'input resistance', 'paired-?pulse', 'patch[- ]clamp', 'voltage[- ]clamp', 'whole-?cell']
+  TITLE: 
+  > Whole-cell patch-clamp recordings of NAc FSIs and MSNs were performed in combination with blue light wide-field NAc optogenetic stimulation of dCA1 ChR2-eYFP axons (2- to 3-ms duration light ONNAc pulses).(B) Whole-cell patch-clamp configuration.
+  > The tdTomato-expressing FSI (bottom left) is PV-immunopositive (bottom right).(D) Example EPSPs evoked in an MSN and PV+FSI in response to optogenetic stimulation of dCA1 axons.
+  > Note the larger EPSP in the PV+FSI.(E and F) Optogenetic stimulation of dCA1 axons evoked significantly larger EPSPs (E) in PV+FSIs with shorter rise times (F).
+- 10.7554/eLife.82412 | PMC10212562 | Figure 5. | eLife 2023 | cues=['\\bEPSC', '\\bEPSP', '\\bIPSC', '\\bIPSP', 'current[- ]clamp', 'voltage[- ]clamp']
+  TITLE: Phase-locking of E-I alternations in regular-spiking (RS) cells to fast-spiking (FS) spikes and ripplets.
+  > Phase-locking of E-I alternations in regular-spiking (RS) cells to fast-spiking (FS) spikes and ripplets.(A, B) Superimposed FS spike bursts (red), simultaneously recorded voltage-clamped excitatory postsynaptic currents–inhibitory postsynaptic currents (EPSC-
+  > Note that the spike in the right RS cell ‘hops’ between the first and second EPSPs.
+  > Solid and empty arrowheads point to EPSC and IPSC onsets, respectively.
+- 10.1371/journal.pbio.3002687 | PMC11239238 | Fig 2 | PLOS Biology 2024 | cues=['\\bEPSC', '\\bLTD\\b', '\\bLTP\\b', '\\bfEPSP', 'action potential', 'paired-?pulse']
+  TITLE: Optogenetic stimulation of the hippocampal CA1 astrocytes reduced the hippocampal long-term synaptic plasticity and expression of the NMDA receptors.
+  > Optogenetic stimulation of the hippocampal CA1 astrocytes reduced the hippocampal long-term synaptic plasticity and expression of the NMDA receptors.(A) Time courses of the fEPSP responses before and after TBS from the hippocampal slices in the eYFP (gray circ
+  > TBS was applied for LTP induction at 30 min.
+  > Typical traces from the average of 6 successive fEPSPs were recorded at the time indicated by the arrowheads with numbered regions (1, black;
+- 10.1371/journal.pbio.3002879 | PMC11573138 | Fig 2 | PLOS Biology 2024 | cues=['\\bEPSC', '\\bEPSP', 'action potential', 'current[- ]clamp', 'paired-?pulse', 'whole-?cell']
+  TITLE: The effects of natural cAMP-PKA activation in MFBs.
+  > Single MFBs were stimulated in the tight-seal, cell-attached configuration, while postsynaptic CA3-PNs were simultaneously recorded in the whole-cell current-clamp configuration.
+  > Bottom panels: representative traces of EPSPs and APs in CA3-PNs before (gray) and after 50 μM forskolin (red).
+  > (B) Summary bar graph of EPSP1 peak amplitude before (“Ctrl,” gray) and in the presence of 50 μM forskolin (“FSK,” red).
+
+===== extracellular_spiking
+- 10.1371/journal.pbio.3000613 | PMC7029879 | Fig 3 | PLoS Biology 2020 | cues=['\\bPSTH\\b', 'firing rate', 'peri-?stimulus', 'raster', 'spike']
+  TITLE: VChI spontaneous firing rate and reliability in response to sensory stimulation.
+  > VChI spontaneous firing rate and reliability in response to sensory stimulation.(A) Illustration of the experimental system: two-photon guided cell-attached recordings from VChIs in an anaesthetized ChAT-tdTomato mouse with or without whisker deflection.
+  > (C) Spontaneous firing rate of VChIs and Pyrs.
+  > (D) Raster plot and PSTH of a VChI and Pyr during single-whisker stimulation (grey shaded area: piezoelectric whisker stimulation).
+- 10.1016/j.neuron.2025.09.012 | PMC7618225 | Figure 4 | Neuron 2025 | cues=['firing rate', 'raster', 'silicon probe', 'spike', 'tetrode']
+  TITLE: Principal cell firing response to Radsink versus LMsink ripples.
+  > Principal cell firing response to Radsink versus LMsink ripples.(A) Example dual-site 14-tetrode ensemble recording of CA1 and CA3 principal cells.
+  > Bottom raster plot, (colour-coded) CA1 and CA3 principal cell spike trains (one cell per row;
+  > Tetrode-recorded Radsink and LMsink ripples distinguished using the silicon probe-validated LDA (Figure 3C-E).(B) Triggered average firing response of CA1 and CA3 principal cells to Radsink and LMsink ripples.
+- 10.1016/j.neuron.2026.05.004 | PMC7619154 | Figure 2 | Neuron 2026 | cues=['firing rate', 'raster', 'spike', 'tetrode']
+  TITLE: A slow-oscillatory architecture paces hippocampal spiking and gamma activity
+  > A slow-oscillatory architecture paces hippocampal spiking and gamma activity(A) Example hippocampal tetrode recording illustrating slow oscillatory activity, neuronal spiking, and gamma-band activity.
+  > raster plot of single-neuron spike trains with population firing rate;
+  > and corresponding gamma-band activity pattern.(B) Average hippocampal LFPs aligned to 2-Hz oscillatory phase with instantaneous population firing rate, gamma amplitude, and spectrogram, showing rhythmic modulation.(C) Firing-phase histograms of an example neur
+- 10.1371/journal.pbio.3002154 | PMC10284381 | Fig 3 | PLOS Biology 2023 | cues=['\\bPSTH\\b', 'firing rate', 'peri-?stimulus', 'silicon probe']
+  TITLE: NI GABAergic cells can disinhibit DG GCs via inhibiting DG SOM interneurons.
+  > (F) Sketch showing the experimental arrangement: silicon probes inserted into the DG and an optical fiber lowered above the NI to light activate the ChR2-expressing NI GABAergic neurons in vGAT-Cre mice (n = 4 mice).
+  > Red dots indicate the average firing rate in the 60-s long periods.
+  > PSTH of the same unit (cell) with the corresponding average PSTH (bottom).
+
+===== calcium_imaging
+- 10.1016/j.cell.2023.03.025 | PMC10156177 | Figure 3 | Cell 2023 | cues=['GCaMP', '\\bROIs?\\b', 'calcium imaging', 'two-photon', 'ΔF/F|dF/F|DF/F']
+  TITLE: 
+  > Rbp4-Cre neurons show two phases of increased spontaneous activity(A) Schematic diagram of in vivo para-uterine two-photon calcium imaging (Figure S3).
+  > color: normalized calcium activity.(B) Mating strategy to drive GCaMP6s expression in Rbp4-Cre neurons.(C and D) Two-photon imaging of somas (red, C) and neurites (blue, D) of Rbp4-Cre neurons.
+  > Two regions of interest (ROIs) (left) and their recorded activity traces (right).(E and F) Activity of individual somas (E) and neurites (F) of Rbp4-Cre neurons.
+- 10.1523/jneurosci.0690-26.2026 | PMC13783515 | Figure 1. | The Journal of Neuroscience 2026 | cues=['GCaMP', '\\bROIs?\\b', 'calcium imaging', 'two-photon']
+  TITLE: 
+  > Schematic of two-photon calcium imaging of the visual cortex of adult-onset deaf mice.
+  > A, Schematic diagram of the experimental setup and timeline of the experiment procedure starting with GCamp8s injections in V1 at ∼P60.
+  > The network of the vasculature is used to guide locations of two-photon imaging fields to the lateral V1 representing the central visual field and the medial V1 representing the peripheral visual field.
+- 10.1016/j.celrep.2026.117419 | PMC13379984 | Figure 5. | None 2026 | cues=['GCaMP', 'calcium imaging', 'miniscope', 'ΔF/F|dF/F|DF/F']
+  TITLE: Long-term recording of mouse M1 projection neurons during reach to grasp task
+  > Long-term recording of mouse M1 projection neurons during reach to grasp task(A) Illustration showing injection of retrograde GCaMP6f in red nucleus (RN) and GRIN lens implantation in M1.(B) Histology showing GFP+ layer 5 corticorubral projection neurons in M1
+  > Scale bars, 100 μm.(C) Example FOV recorded using our calcium imaging miniscope detects active projection neurons.
+  > Red circles highlight neurons detected by CNMFE (CaImAn).(D) Illustration of reach/grasp task in freely behaving mice using head-mounted miniscope.(E) Example single-session trial-averaged ΔF/F traces from three individual M1-RN projection neurons from one sin
+- 10.1016/j.neuron.2019.10.002 | PMC6899440 | Figure 6 | Neuron 2019 | cues=['GCaMP', 'calcium imaging', 'two-photon', 'ΔF/F|dF/F|DF/F']
+  TITLE: 
+  > Transplanted Human Cortical Neurons Show Decorrelated Spontaneous and Visually Evoked Activity(A) Assay for in vivo calcium imaging of transplanted human neurons in the mouse cortex.
+  > Xenotransplanted neurons were engineered to express doxycycline-inducible GCaMP6s and nuclear label dTomato.
+  > B).(C) Widefield fluorescence camera image (top) and two-photon field of view showing imaged cell bodies and proximal dendrites (bottom).
+
+===== behavior_assay
+- 10.1016/j.neuron.2026.08.012 | PMC13592531 | Figure 4. | Neuron 2026 | cues=['behavio', 'freezing', 'open field', 'place preference', 'rotarod']
+  TITLE: Activation of Drd2+ ASt neurons drives freezing and avoidance behaviors but does not disrupt gross motor coordination
+  > Activation of Drd2+ ASt neurons drives freezing and avoidance behaviors but does not disrupt gross motor coordination(A) Schematic indicating optogenetic stimulation paratmeters.(B and C) Targeting strategy and representative image of ChR2 expression in Drd1a+
+  > Drd1a-Cre ChR2: n = 5 mice, eYFP: n = 8 mice).(E) Optogenetic stimulation of Drd2+ ASt neurons resulted in a significant increase in freezing during light ON epochs compared with the OFF epochs preceding them (two-way ANOVA, group × laser interaction F(1,40) =
+  > OFF epochs with gray labels were excluded.(F) Optogenetic stimulation of Drd1a+ ASt neurons in a real-time place preference (RTPP) task did not result in any change in preference for the side paired with stimulation (ON side) (two-way RM ANOVA, ChR2: effect of
+- 10.1523/ENEURO.0202-20.2020 | PMC7768286 | Figure 2. | eNeuro 2020 | cues=['behavio', 'elevated plus', 'fear condition', 'open field', 'rotarod']
+  TITLE: 
+  > Drd2Pet1-CKO mice are largely behaviorally normal.
+  > Drd2Pet1-CKO (blue symbols) mice show behaviors indistinguishable from controls (black symbols) in measures of locomotion: (A, B) open field test and (C) rotarod;
+  > measures of anxiety-like and depression-like behavior: (D) elevated plus maze, (E) tail suspension test, and (F) forced swim test;
+- 10.1016/j.neuron.2026.08.012 | PMC13592531 | Figure 6. | Neuron 2026 | cues=['behavio', 'elevated plus', 'fear condition', 'open field']
+  TITLE: Drd2+ ASt neurons are necessary for expression of defensive responses to threat cues
+  > Drd2+ ASt neurons are necessary for expression of defensive responses to threat cues(A) Discrimination task with optogenetic inhibition of Drd2+ ASt neurons on an interleaved subset of trials.(B) Representative images of AAV-DIO-NpHR-eYFP expression in Drd2+ A
+  > NpHR: n = 8 mice, eYFP: n = 13 mice).(G) Optogenetic inhibition of Drd2+ ASt neurons had no effect on overall locomotion in an open field task (two-way ANOVA, group × laser interaction, F(1,32) = 0.011, p = 0.9167;
+  > NpHR: n = 5 mice, eYFP: n = 13 mice.(I) Inhibition of Drd2+ ASt neurons caused no overall changes in exploration of open arms in an elevated plus maze (two-way ANOVA, group × laser interaction F(1,32) = 0.011, p = 0.9177;
+- 10.7554/elife.106826 | PMC13750795 | Figure 1. | None 2026 | cues=['behavio', 'fear condition', 'freezing', 'licks?']
+  TITLE: Fear modulation of pain behavior.
+  > Fear modulation of pain behavior.(a) Schematic of the setup and the cued fear-conditioned analgesia (CFCA) paradigm.
+  > The paradigm consists of a discriminative auditory fear conditioning test followed by a pain sensitivity assay (for details, see Methods).
+  > (b) Average freezing values for CS+ were higher than CS- or baseline (BL) periods during retrieval (****, p<0.0001, one-way RM ANOVA, n=12 mice).
+
+===== heatmap
+- 10.1038/s41467-026-77686-8 | PMC13582980 | Fig. 7 | None 2026 | cues=['clustered', 'heat ?maps?', 'hierarchical(ly)? cluster', 'z-?score']
+  TITLE: Cellular replicative senescence is a characteristic response not mimicked by other stressors.
+  > Cellular replicative senescence is a characteristic response not mimicked by other stressors.A Heatmap showing the contributions to PCA decomposition of different stress conditions.
+  > C Heatmap showing Z-scores of proteins differentially regulated during senescence, and their corresponding response to other stressors.
+  > For each cluster, protein groups are clustered using hierarchical clustering (complete linkage).
+- 10.1038/s44318-026-00916-8 | PMC13728173 | Figure EV2 | None 2026 | cues=['clustered', 'heat ?maps?', 'hierarchical(ly)? cluster', 'z-?score']
+  TITLE: Bulk RNA sequencing reveals common genes upregulated or downregulated in migrating explants, regardless of tissue type.
+  > Bulk RNA sequencing reveals common genes upregulated or downregulated in migrating explants, regardless of tissue type.(A) Z-score heatmap showing the top differentially expressed genes across all samples, filtered by a summed z-score threshold (>50).
+  > Genes are hierarchically clustered, and samples are grouped by tissue type (PNP vs APS) and timepoint (24 vs 0 h).
+- 10.1038/s41592-026-03262-z | PMC13736673 | Fig. 6 | Nature Methods 2026 | cues=['clustered', 'heat ?maps?', 'hierarchical(ly)? cluster', 'z-?score']
+  TITLE: Spatial proteomic analysis of TNBC samples comparing primary and recurrent disease.
+  > d, A heat map showing signature markers from a recent RNA-seq study56.
+  > Protein levels were z-scored, averaged per CN and subjected to unsupervised hierarchical clustering (method: ‘ward’, distance metric: ‘euclidean’).
+  > g, A heat map displaying 4,570 proteins across 203 samples, clustered hierarchically (method: ‘ward’, distance metric: ‘euclidean’).
+- 10.1523/jneurosci.0358-26.2026 | PMC13540613 | Figure 3. | None 2026 | cues=['heat ?maps?', 'hierarchical(ly)? cluster', 'z-?score']
+  TITLE: 
+  > B, C, Task-related mPFC cells have distributed peak timing, as shown by the histogram of the peak timing of window-wise z-scored ΔF/F before and after the visual stimulus onset (B) and by the population heatmap (C).
+  > D, Hierarchical cluster analysis dendrogram and the number of cells in each cluster.
+  > Hierarchical cluster analysis was performed using Ward clustering and Euclidean distance based on intertrial mean ΔF/F data from −4.9 to 4.9 s relative to stimulus onset.
+
+===== volcano_plot
+- 10.1016/j.celrep.2026.117418 | PMC13366903 | Figure 4. | None 2026 | cues=['volcano']
+  TITLE: Diminished IFN-β response and dysregulated wound healing in injury environment of Astro-CSF1-KO mice
+  > Ellipses represent 95% confidence level.(B–E) Volcano plots of differentially expressed genes (DEGs, log2FC > 1 or < −1, p < 0.05) in each pairwise comparisons as indicated.
+- 10.1038/s41467-026-77686-8 | PMC13582980 | Fig. 3 | None 2026 | cues=['volcano']
+  TITLE: Autophagy and proteasomal degradation are compromised in replicative senescence.
+  > D Left: Volcano plot showing all quantified and significantly regulated proteins in senescent cells upon 2.5 µM Bafilomycin A1 exposure for 2 h.
+- 10.1038/s41467-026-77686-8 | PMC13582980 | Fig. 4 | None 2026 | cues=['volcano']
+  TITLE: SUMO2/3-modified proteins as well as K11 and K27 ubiquitin linkages accumulate in replicative senescence.
+  > B Volcano plot exhibiting all proteins quantified in a SUMO2/3 pulldown.
+- 10.1038/s41467-026-79162-9 | PMC13812097 | Fig. 2 | None 2026 | cues=['volcano']
+  TITLE: Proteomic profiling of the L. monocytogenes surface identifies the deubiquitinase CYLD localizes to L. monocytogenes during infection.
+  > monocytogenes during infection.A Volcano plot of proteins enriched from either wild-type or ΔactA LmNTurboID infected A549-CTurboID cells.
+
+===== dimred_embedding
+- 10.1038/s41587-023-01747-2 | PMC10713453 | Fig. 3 | Nature Biotechnology 2023 | cues=['\\bUMAP\\b', 'embedding', 'force-?directed']
+  TITLE: Timecourse single-cell multiomic data identify GRNs underlying human retinal organoid development.
+  > b,c, UMAP embedding of metacells colored by iPSC line (b) or by annotated cell type (c, top) and timepoint (c, bottom).
+  > f, Branch visualization in a force-directed layout, with circles representing high-resolution clusters, with both RNA and chromatin access features colored by assignment.
+  > g, UMAP embedding of the inferred TF network based on co-expression and inferred interaction strength between TFs.
+- 10.1186/s13059-023-03120-7 | PMC10722659 | Fig. 6 | Genome Biology 2023 | cues=['\\btSNE\\b', 'embedding', 't-?SNE']
+  TITLE: 
+  > B We embedded CD8+CD4− and CD8−CD4+ T-cells from 24 patients into a two-dimensional space by the t-distributed stochastic neighbor embedding (tSNE) method.
+- 10.1093/bioinformatics/btaa843 | PMC7773480 | Fig. 4. | Bioinformatics 2020 | cues=['\\btSNE\\b', 'embedding', 't-?SNE']
+  TITLE: 
+  > tSNE embeddings (Maaten and Hinton, 2008) are computed and visualized on the combined latent representations from all three datasets.
+- 10.1093/bioinformatics/btaa843 | PMC7773480 | Fig. 5. | Bioinformatics 2020 | cues=['\\btSNE\\b', 'embedding', 't-?SNE']
+  TITLE: 
+  > tSNE embeddings (Maaten and Hinton, 2008) are computed on the whole dataset and then 10 000 matched pairs are sampled at random for visualization
+
+===== enrichment_plot
+- 10.1038/s41467-026-71196-3 | PMC13194984 | Fig. 2 | Nature Communications 2026 | cues=['Reactome', '\\bGO\\b', '\\bKEGG\\b', 'gene ontology', 'over-?representation']
+  TITLE: In silico perturbation and epidemiological analyses revealed potential association between fine particulate matter (PM2.5) exposure and COVID-19.
+  > Over-Representation Analyses (ORA) based on Kyoto Encyclopedia of Genes and Genomes (KEGG) (d), Reactome (e), Gene Ontology (GO) and WikiPathways (f) annotations.
+  > The overlapping gene sets were subsequently subjected to KEGG pathway ORA.
+- 10.1038/s41467-025-68114-4 | PMC12877189 | Fig. 2 | Nature Communications 2025 | cues=['\\bGO\\b', '\\bGSEA\\b', 'enrich(ment|ed) (analysis|terms?|pathways?|score)', 'gene ontology', 'normali[sz]ed enrichment score|\\bNES\\b']
+  TITLE: Proteome of the amygdala in naïve and stressed mice.
+  > Network of enriched terms obtained by analyzing top-300 genes by Metascape.
+  > Gene ontology (GO) terms with a similarity score >0.5 are connected by an edge and the edge thickness represents the similarity score.
+  > e 1D Enrichment Analysis of gene set enrichment analysis (GSEA) data.
+- 10.1038/s41467-026-77686-8 | PMC13582980 | Fig. 7 | None 2026 | cues=['\\bGO\\b', '\\bKEGG\\b', 'enrich(ment|ed) (analysis|terms?|pathways?|score)', 'normali[sz]ed enrichment score|\\bNES\\b']
+  TITLE: Cellular replicative senescence is a characteristic response not mimicked by other stressors.
+  > (GC1, n= three age replicates) B Dot plot showing KEGG terms enriched for the top 100 contributing proteins to each PC, as defined in panel A.
+  > GO terms are considered significant with an adjusted p value < 0.05 (one-sided hypergeometric test with Benjamini-Hochberg false discovery rate correction).
+  > D Dot plot of GO molecular function (MF) terms enriched for each senescence-specific Louvain cluster (p value < 0.05, one-sided hypergeometric test with Benjamini-Hochberg false discovery rate correction) as defined in panel (C).
+- 10.1093/nar/gkag1015 | PMC13691374 | Figure 2. | None 2026 | cues=['Hallmark', '\\bGSEA\\b', 'enrich(ment|ed) (analysis|terms?|pathways?|score)', 'normali[sz]ed enrichment score|\\bNES\\b']
+  TITLE: 
+  > (B) Bar plot showing normalized enrichment scores (NES) of significantly altered Hallmark gene sets in NEAT1 knockdown cells, obtained by Gene Set Enrichment Analysis (GSEA).
+  > (C) GSEA plot showing upregulation of the MYC_TARGETS_V2 gene set upon NEAT1 depletion.
+  > (M, N), Gene Set Enrichment Analysis (GSEA) was performed on a combined cluster of cancer cells, hepatocytes, cholangiocytes, and epithelial cells derived from paired liver and HCC samples.
+
+===== genome_browser_track
+- 10.1371/journal.pcbi.1011568 | PMC10619820 | Fig 1 | PLOS Computational Biology 2023 | cues=['ChIP-?seq', '\\btracks?\\b', 'signal at the .* locus', 'signal track']
+  TITLE: Using PBS to identify signal enrichment in ChIP-seq datasets.
+  > Using PBS to identify signal enrichment in ChIP-seq datasets.(A) Schematic of the PBS method.
+  > (B) Signal tracks (i), called peaks (ii) and PBS values (iii) for several histone modifications at a sample locus in tissue from esophagus.
+  > (C) Heatmap of a collection of 28 H3K27ac datasets from four different tissue categories showing signal at the CDKN2A locus.
+- 10.1016/j.cels.2026.101717 | PMC13540299 | Figure 1| | Cell systems 2026 | cues=['CUT&(RUN|Tag)', 'ChIP-?seq', '\\btracks?\\b', 'genome browser']
+  TITLE: LagTag platform includes a temporal recorder and endpoint readout.
+  > Correlations were calculated across 10-kb bins that overlapped with the union of peaks previously called from the ChIP-seq (H3K4me3 and H3K27me3) and CUT&Tag (RNAPIISer2p) datasets (n = 61,536 bins).
+  > F, Genome browser tracks of LagTag, ChIP-seq20,37, and pA-DamID33 samples in mESCs.
+  > The ChIP-seq profiles are input normalized and pA-DamID profiles are normalized by the Dam only control.
+- 10.1186/s13059-026-04339-w | PMC13761071 | Fig. 1 | Genome Biology 2026 | cues=['ATAC-?seq', 'CUT&(RUN|Tag)', '\\btracks?\\b', 'genome browser']
+  TITLE: 
+  > G4 profiling by scCUT&Tag is capable of separating different cell types.
+  > Schematic view of the mESC-MEF G4 scCUT&Tag experimental design.
+  > A mix of two defined cell populations, mouse embryonic stem cells (mESC) and mouse embryonic fibroblasts (MEF) was used to assess the resolution of G4 scCUT&Tag.
+- 10.1523/JNEUROSCI.1634-20.2020 | PMC7726543 | Figure 2. | The Journal of Neuroscience 2020 | cues=['ATAC-?seq', '\\btracks?\\b', 'genome browser', 'signal at the .* locus']
+  TITLE: 
+  > A, Genome browser visualization of ATAC-seq and RNA-seq signal at the Pvalb locus from pooled p value tracks.
+  > B, Enrichments of mouse cortical snATAC-seq cluster markers (log2FoldDifference > 0.25 and p < 0.05 relative to all other clusters) within cell type-specific ATAC-seq peaks in our data by the hypergeometric test (snATAC-seq data and method from Signac vignette
+
+===== phylogenetic_tree
+- 10.1186/s13059-020-02195-w | PMC7739484 | Fig. 2 | Genome Biology 2020 | cues=['\\bclade', 'bootstrap', 'phylogen']
+  TITLE: 
+  > Detection of TM7 genomes across oral metagenomes and their phylogeny.
+  > b Phylogenetic organization of TM7 genomes reveals niche-associated oral clades.
+  > The phylogenetic tree includes the 52 oral TM7 genomes (9 of which were previously published), as well as 5 genomes of Firmicutes that root the tree.
+- 10.1186/s13059-020-02195-w | PMC7739484 | Fig. 3 | Genome Biology 2020 | cues=['\\bclade', 'bootstrap', 'phylogen']
+  TITLE: 
+  > Phylogenomic analysis of human oral TM7 with all TM7 genomes on the NCBI’s GenBank shows association of plaque TM7 with environmental genomes, and tongue TM7 with TM7 from animal stool.
+  > The phylogenetic tree at the top of the figure was computed using ribosomal proteins and includes 5 Firmicutes as an outgroup.
+  > Regions of the tree that are associated with either plaque or tongue clades from Fig.
+- 10.1371/journal.pbio.3001016 | PMC7751883 | Fig 1 | PLoS Biology 2020 | cues=['bootstrap', 'neighbo(u)?r-?joining', 'phylogen']
+  TITLE: The SARS-CoV-2 binding site on ACE2 is highly variable.
+  > The SARS-CoV-2 binding site on ACE2 is highly variable.(A) A phylogenetic tree of ACE2 proteins assembled using the neighbor-joining method [51] conducted in MEGA7 (Temple University, USA) [52] with ambiguous positions removed.
+  > The tree is drawn to scale, and support was provided with 500 bootstraps.
+- 10.1186/s13059-023-03137-y | PMC10722858 | Fig. 2 | Genome Biology 2023 | cues=['bootstrap', 'phylogen']
+  TITLE: 
+  > C Phylogenetic tree of Me3GT and glucosyltransferase genes from other species.
+  > Bootstrap values are indicated at each node.
+
+===== roc_benchmark
+- 10.1523/JNEUROSCI.0280-26.2026 | PMC13783503 | Figure 2. | The Journal of Neuroscience 2026 | cues=['F1[- ]score', '\\bAUC\\b|\\bAUROC\\b|\\bAUPRC\\b', '\\bROC\\b', 'accuracy', 'outperform']
+  TITLE: 
+  > Multimodal seizure detection outperforms unimodal approaches in kainic acid-induced seizures.
+  > Left, ROC curves plotting true-positive rate versus false-positive rate, with the combined model achieving the highest AUC.
+  > Confusion matrix shows accuracy, F1 score, precision, and recall.
+- 10.1038/s41467-026-76404-8 | PMC13586152 | Fig. 5 | None 2026 | cues=['F1[- ]score', '\\bROC\\b', 'accuracy', 'benchmark']
+  TITLE: Reference-free pathological region detection in colorectal cancer liver metastasis using CoxFormer.
+  > b Four colorectal cancer liver metastasis sections used for benchmarking, spanning untreated and therapy-perturbed (PR) colorectal cancer (CRC) and liver metastasis (LM) tissues.
+  > The left panel shows the mean ROC curve, and the right panel summarizes recall, accuracy, precision, and F1 score.
+- 10.1038/s41467-026-71196-3 | PMC13194984 | Fig. 1 | Nature Communications 2026 | cues=['F1[- ]score', '\\bAUC\\b|\\bAUROC\\b|\\bAUPRC\\b', '\\bROC\\b', 'cross-?validation']
+  TITLE: Fine-tuning on fine particulate matter (PM2.5) single-cell transcriptomic data enables exposure prediction and better generalization capability.
+  > e The receiver operating characteristic (ROC) curve of model performances on PM2.5 exposure classification under small sample size (n = 2000).
+  > g The generalization ability (assessed by F1 score) of fine-tuned model and BERT models on the bulk-sample classification task.
+  > Data are presented as mean ± standard deviation across five folds of cross-validation (n = 5 independent training–validation splits).
+- 10.1186/s13059-026-04326-1 | PMC13756914 | Fig. 1 | Genome Biology 2026 | cues=['F1[- ]score', '\\bAUC\\b|\\bAUROC\\b|\\bAUPRC\\b', '\\bROC\\b', 'benchmark']
+  TITLE: 
+  > Benchmarking framework for evaluating generative models on synthetic bulk RNA-seq data generation.
+  > MIA performance is quantified by AUC-ROC and true positive rate (TPR) fixed at specific false positive rate (FPR) value (i.e.
+  > (ii) Downstream Utility: preservation of predictive performance measured by relative AUC-ROC, F1 score, and overlap of important features when training classifiers on synthetic versus real data;
+
+===== structure_model
+- 10.7554/elife.104906 | PMC13290226 | Figure 2. | None 2026 | cues=['AlphaFold', 'PDB', '\\bRMSD\\b', '\\bstructure of\\b', '\\bÅ\\b|angstrom', 'cartoon representation', 'crystal structure', 'density map']
+  TITLE: IFT172 contains a U-box-like domain distal to the IFT-A binding site.
+  > IFT172 contains a U-box-like domain distal to the IFT-A binding site.(A) Cartoon representation of the AlphaFold-predicted structure of the C-terminal residues 1485–1755 of CrIFT172.
+  > (B) Cartoon representation of the 2.1 Å resolution X-ray crystal structure of HsIFT172C2.
+  > The structure exhibits a similar fold to the CrIFT1721485-1755 AlphaFold model, composed of TPR helices followed by a loop region (L0) and a U-box/RING-like motif.
+- 10.1016/j.molcel.2026.06.032 | PMC13580404 | Figure 3. | None 2026 | cues=['PDB', '\\bÅ\\b|angstrom', 'cryo-?EM', 'density map', 'ribbon']
+  TITLE: Structures of 26S proteasomes with TXNL1 determined by cryo-EM
+  > Structures of 26S proteasomes with TXNL1 determined by cryo-EM(A) Protein sequence map of crosslinked residue pairs between TXNL1 and proteasome subunits or ubiquitin.(B) Cryo-EM density map (3.82 Å, left) and corresponding ribbon diagram (middle) of 26STXNL1-
+  > The right panel shows a bottom view of the CP α-ring and the opened gate.(C) Cryo-EM density map (4.0 Å, left) and corresponding ribbon diagram (middle) of 26STXNL1-CLOSED, colored as in (B).
+  > The right panel shows the closed gate CP conformation.(D) Expanded view of 26STXNL1-OPEN to display TXNL1 PITH domain H289 coordination with the RPN11 Zn2+ and RPN11 H113, H115, and D126.(E and F) Expanded views of the ATPase large AAA+ subdomains in aligned 2
+- 10.1016/j.molcel.2026.06.032 | PMC13580404 | Figure 6. | None 2026 | cues=['AlphaFold', '\\bÅ\\b|angstrom', 'cryo-?EM', 'density map', 'ribbon']
+  TITLE: Structures of the 19S RP with TXNL1 and PSMD5 determined by cryo-EM
+  > Structures of the 19S RP with TXNL1 and PSMD5 determined by cryo-EM(A) Cryo-EM density map of 19STXNL1–1, ΔRPT1, ΔRPT2 (3.02 Å, left), 19STXNL1-ΔC (4.22 Å, middle), and 19SΔTXNL1–1 (3.92 Å, right).(B) Cryo-EM density map of 19STXNL1-PSMD5 (4.07 Å), with extra 
+  > Right: expanded view of the structural region with the corresponding density map, displaying the contact surface between the PSMD5 C-terminal residues and RPT subunits.(E) Comparison of the 19STXNL1-PSMD5 ATPase pore (left) with 19STXNL1-ΔC (middle), and a vie
+  > PSMD5 is included in dark green in the left and middle panels.(G) Top views of the ATPase large AAA+ subdomains in 19STXNL1-PSMD5 (left) and the aligned AlphaFold3-predicted model of PSMD5 bound to the ATPase ring (right).
+- 10.7554/elife.104906 | PMC13290226 | Figure 1. | None 2026 | cues=['AlphaFold', '\\bPAE\\b', '\\bstructure of\\b', 'cartoon representation']
+  TITLE: The C-terminal TPRs of IFT172 constitute a binding site for IFT-A subunits.
+  > (B) Cartoon representation of the AlphaFold predicted structural model for a complex between CrIFT172968-C and CrIFT144.
+  > (C) Predicted Aligned Error (PAE) plot for the AlphaFold model in panel B.
+  > X- and Y-axes show indexed residues from each protein used for PAE calculation.
+
+===== experimental_design_schematic
+- 10.1523/jneurosci.2121-25.2026 | PMC13783512 | Figure 6. | The Journal of Neuroscience 2026 | cues=['diagram', 'experimental (design|paradigm|timeline|strategy|setup|scheme)', 'illustration', 'schemati[cs]', 'timeline']
+  TITLE: 
+  > A, Schematic diagram of the experimental timeline for chemogenetic inhibition of the hypothalamic orexin–mPFC pathway.
+  > B, Illustration showing rAAV-DIO-hM4D(Gi)-mCherry injection into the bilateral lateral hypothalamic area of orexin-Cre mice, with cannula implantation in the bilateral mPFC.
+- 10.1038/s41467-026-74904-1 | PMC13484472 | Fig. 4 | Nature Communications 2026 | cues=['diagram', 'experimental (design|paradigm|timeline|strategy|setup|scheme)', 'schemati[cs]', 'strategy', 'timeline']
+  TITLE: CD9 facilitates the generation of synapse-engulfing microglia from intermediate microglia, synaptic loss, and cognitive impairment after cortical dama
+  > CD9 facilitates the generation of synapse-engulfing microglia from intermediate microglia, synaptic loss, and cognitive impairment after cortical damage.a Experimental timeline for intra-thalamic local injections of anti-CD9 Ab or control Ab via implanted cann
+  > Microglia are defined as live singlet CD11b+CD45+Ly6C− cells (gating strategy available in Supplementary Fig.
+  > g A schematic diagram showing how MG#2 and #3 transition to MG#4, #5, and #6 via MG#1, and how anti-CD9 Ab acts on this pathway.
+- 10.1038/s41467-026-77800-w | PMC13575122 | Fig. 1 | Nature Communications 2026 | cues=['experimental (design|paradigm|timeline|strategy|setup|scheme)', 'illustration', 'schemati[cs]', 'strategy', 'timeline']
+  TITLE: Longitudinal tracking of dCA1 PNs’ ISs in different subcellular compartments.
+  > Longitudinal tracking of dCA1 PNs’ ISs in different subcellular compartments.a Schematic description of the strategy to label a sparse subset of dCA1 PNs and the ISs impinging on them as well as of the experimental timeline.
+  > Illustration adapted from110, CC BY 4.0.
+- 10.1523/jneurosci.0690-26.2026 | PMC13783515 | Figure 1. | The Journal of Neuroscience 2026 | cues=['diagram', 'experimental (design|paradigm|timeline|strategy|setup|scheme)', 'schemati[cs]', 'timeline']
+  TITLE: 
+  > Schematic of two-photon calcium imaging of the visual cortex of adult-onset deaf mice.
+  > A, Schematic diagram of the experimental setup and timeline of the experiment procedure starting with GCamp8s injections in V1 at ∼P60.
+  > CTL mice followed the same timeline without being deafened at P92.
+
+===== model_pathway_schematic
+- 10.1038/s41467-026-77759-8 | PMC13680385 | Fig. 7 | None 2026 | cues=['(proposed|working|summary|graphical|schematic|mechanistic|hypothetical) model', 'model (depicting|illustrating|summari[sz]ing|of how)']
+  TITLE: DNMT1 promotes PAF15 ubiquitination and stability.
+  > i The working model illustrating why histone ubiquitination but not PAF15 ubiquitination is critical for DNA maintenance methylation.
+- 10.1038/s41467-026-78453-5 | PMC13740319 | Fig. 1 | None 2026 | cues=['(proposed|working|summary|graphical|schematic|mechanistic|hypothetical) model', 'BioRender']
+  TITLE: Low-resolution spatial transcriptomics of peritoneal endometriosis.
+  > The working model is as pictured with Close Stroma enriched in MME + fibroblasts directly surrounding the epithelial glands and Far Stroma enriched in OGN + fibroblasts outside of the Close Stroma cluster.
+  > Created in BioRender.
+  > https://BioRender.com/e64ttk0 is licensed under CC BY 4.0.
+- 10.1038/s41467-026-78453-5 | PMC13740319 | Fig. 8 | None 2026 | cues=['(proposed|working|summary|graphical|schematic|mechanistic|hypothetical) model', 'BioRender']
+  TITLE: Representation model of common cellular features across lesions.
+  > Representation model of common cellular features across lesions.Schematic of proposed model for spatial cluster cell type distributions in ovarian and peritoneal lesions, highlighting common features across lesions.
+  > Created in BioRender.
+  > (2026) https://BioRender.com/husfc4n is licensed under CC BY 4.0.
+- 10.1038/s41467-025-68114-4 | PMC12877189 | Fig. 6 | Nature Communications 2025 | cues=['BioRender', 'model (depicting|illustrating|summari[sz]ing|of how)']
+  TITLE: Effect of the different OTR intracellular coupling on the astro-neuronal network.
+  > e Model summarizing roles of astrocytes in OTR-mediated stress behavior.
+  > Drawings created in BioRender: Charlet, A.
+  > (2025) https://BioRender.com/bkv8qa0.

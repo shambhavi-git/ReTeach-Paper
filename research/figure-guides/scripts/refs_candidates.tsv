@@ -1,0 +1,120 @@
+weissgerber2015	Beyond bar and line graphs: time for a new data presentation paradigm
+lord2020	SuperPlots: Communicating reproducibility and variability in cell biology
+cumming2007	Error bars in experimental biology
+lazic2010	The problem of pseudoreplication in neuroscientific studies
+aarts2014	A solution to dependency: using multilevel analysis to accommodate nested data
+arrive2020	The ARRIVE guidelines 2.0: Updated guidelines for reporting animal research
+mdar2021	The MDAR (Materials Design Analysis Reporting) Framework for transparent reporting in the life sciences
+krzywinski_box	Visualizing samples with box plots
+altman_corr	Association, correlation and causation
+lever_pca	Principal component analysis
+janes2015	An analysis of critical factors for quantitative immunoblotting
+taylor2014	The design of a quantitative western blot experiment
+pillai2020	A systematic approach to quantitative Western blot analysis
+bik2016	The Prevalence of Inappropriate Image Duplication in Biomedical Research Publications
+rossner2004	What's in a picture? The temptation of image manipulation
+ghosh2014	The necessity of and strategies for improving confidence in the accuracy of western blots
+bustin2009	The MIQE guidelines: minimum information for publication of quantitative real-time PCR experiments
+livak2001	Analysis of relative gene expression data using real-time quantitative PCR and the 2(-Delta Delta C(T)) Method
+vandesompele2002	Accurate normalization of real-time quantitative RT-PCR data by geometric averaging of multiple internal control genes
+cossarizza2019	Guidelines for the use of flow cytometry and cell sorting in immunological studies (second edition)
+lee2008miflow	MIFlowCyt: the minimum information about a Flow Cytometry Experiment
+maecker2006	Selecting fluorochrome conjugates for maximum sensitivity
+roederer2001	Spectral compensation for flow cytometry: visualization artifacts, limitations, and caveats
+lee_kitaoka2018	A beginner's guide to rigor and reproducibility in fluorescence imaging experiments
+jonkman2020	Tutorial: guidance for quantitative confocal microscopy
+aaron2018	Image co-localization - co-occurrence versus correlation
+dunn2011	A practical guide to evaluating colocalization in biological microscopy
+bolte2006	A guided tour into subcellular colocalization analysis in light microscopy
+jambor2021	Creating clear and informative image-based figures for scientific publications
+senft2023	A biologist's guide to planning and performing quantitative bioimaging experiments
+north2006	Seeing is believing? A beginners' guide to practical pitfalls in image acquisition
+gibson2018	Considerations for the Validation of Immunohistochemistry
+bordeaux2010	Antibody validation
+uhlen2016	A proposal for validation of antibodies
+rich2010	A practical guide to understanding Kaplan-Meier curves
+morris2019	Proposals on Kaplan-Meier plots in medical research and a survey of stakeholder views: KMunicate
+bland_altman_logrank	The logrank test
+sebaugh2011	Guidelines for accurate EC50/IC50 estimation
+neubig2003	Update on terms and symbols in quantitative pharmacology
+ritz2015	Dose-Response Analysis Using R
+love2014	Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2
+squair2021	Confronting false discoveries in single-cell differential expression
+li2012volcano	Volcano plots in analyzing differential expressions with mRNA microarrays
+gehlenborg2012	Points of view: Heat maps
+wilkinson2009	The history of the cluster heat map
+becht2019	Dimensionality reduction for visualizing single-cell data using UMAP
+kobak2019	The art of using t-SNE for single-cell transcriptomics
+chari2023	The specious art of single-cell genomics
+luecken2019	Current best practices in single-cell RNA-seq analysis: a tutorial
+heumos2023	Best practices for single-cell analysis across modalities
+subramanian2005	Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles
+timmons2015	Multiple sources of bias confound functional enrichment analysis of global -omics data
+wijesooriya2022	Urgent need for consistent standards in functional enrichment analysis
+young2010goseq	Gene ontology analysis for RNA-seq: accounting for selection bias
+landt2012	ChIP-seq guidelines and practices of the ENCODE and modENCODE consortia
+robinson2011igv	Integrative genomics viewer
+nakato2017	Methods for ChIP-seq analysis: A practical workflow and advanced applications
+amemiya2019	The ENCODE Blacklist: Identification of Problematic Regions of the Genome
+yang2012	Molecular phylogenetics: principles and practice
+gregory2008	Understanding Evolutionary Trees
+kalyaanamoorthy2017	ModelFinder: fast model selection for accurate phylogenetic estimates
+hoang2018	UFBoot2: Improving the Ultrafast Bootstrap Approximation
+schneider1990	Sequence logos: a new way to display consensus sequences
+crooks2004	WebLogo: a sequence logo generator
+wlodawer2008	Protein crystallography for non-crystallographers
+henderson2012	Outcome of the first electron microscopy validation task force meeting
+rosenthal2003	Optimal determination of particle orientation, absolute hand, and contrast loss in single-particle electron cryomicroscopy
+jumper2021	Highly accurate protein structure prediction with AlphaFold
+terwilliger2024	AlphaFold predictions are valuable hypotheses and accelerate but do not replace experimental structure determination
+gore2017	Validation of Structures in the Protein Data Bank
+li2014mageck	MAGeCK enables robust identification of essential genes from genome-scale CRISPR/Cas9 knockout screens
+hart2015	High-Resolution CRISPR Screens Reveal Fitness Genes and Genotype-Specific Cancer Liabilities
+bock2022	High-content CRISPR screening
+doench2018	Am I ready for CRISPR? A user's guide to genetic screens
+clement2019	CRISPResso2 provides accurate and rapid genome editing sequence analysis
+tsai2015	GUIDE-seq enables genome-wide profiling of off-target cleavage by CRISPR-Cas nucleases
+kosicki2018	Repair of double-strand breaks induced by CRISPR-Cas9 leads to large deletions and complex rearrangements
+saito2015	The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets
+weber2019	Essential guidelines for computational method benchmarking
+kapoor2023	Leakage and the reproducibility crisis in machine-learning-based science
+walsh2021	DOME: recommendations for supervised machine learning validation in biology
+kass2005	Statistical issues in the analysis of neuronal data
+pachitariu2017	Suite2p: beyond 10,000 neurons with standard two-photon microscopy
+stringer2019	Computational processing of neural recordings from calcium imaging data
+chen2013	Ultrasensitive fluorescent proteins for imaging neuronal activity
+huang2021	Relationship between simultaneously recorded spiking activity and fluorescence signal in GCaMP6 transgenic mice
+simpson2024	Lights, fiber, action! A primer on in vivo fiber photometry
+vorhees2006	Morris water maze: procedures for assessing spatial and related forms of learning and memory
+crabbe1999	Genetics of mouse behavior: interactions with laboratory environment
+mathis2018	DeepLabCut: markerless pose estimation of user-defined body parts with deep learning
+krakauer2017	Neuroscience Needs Behavior: Correcting a Reductionist Bias
+hill2011	Quality metrics to accompany spike sorting of extracellular signals
+harris2016	Improving data quality in neuronal population recordings
+button2013	Power failure: why small sample size undermines the reliability of neuroscience
+nieuwenhuis2011	Erroneous analyses of interactions in neuroscience: a problem of significance
+hamill1981	Improved patch-clamp techniques for high-resolution current recording from cells and cell-free membrane patches
+saelens2019	A comparison of single-cell trajectory inference methods
+bergen2021	RNA velocity-current challenges and future perspectives
+lazic2018	Four simple ways to increase power without increasing the sample size
+makin2019	Ten common statistical mistakes to watch out for when writing or reviewing a manuscript
+nuzzo2014	Scientific method: statistical errors
+gelman2006	The difference between significant and not significant is not itself statistically significant
+kilkenny_lazic	Experimental design: Power calculations
+holmes2016	Ten simple rules for effective statistical practice
+cox_assumptions	Statistics notes: The logrank test
+lewis2005	Thinking about controls
+hoffman_ip	Studying protein-protein interactions with co-immunoprecipitation
+lin2017	Co-immunoprecipitation
+tjur_ipcontrols	Phenotypic analysis of mice
+lalonde_ihc	Immunohistochemistry: is it quantitative
+schindelin2012	Fiji: an open-source platform for biological-image analysis
+marx_fiber	Lights, fiber, action
+gaspar2020	A comparison of dimension reduction techniques
+krzywinski_errbars	Points of significance: Error bars
+krzywinski_pvalues	Points of significance: Significance, P values and t-tests
+lever2016	Points of significance: Classification evaluation
+krzywinski_replicates	Points of significance: Replication
+blainey2014	Points of significance: Replication
+altman_survival	Points of significance: Survival analysis
+lever_logistic	Points of significance: model selection and overfitting

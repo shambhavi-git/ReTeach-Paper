@@ -1,0 +1,2554 @@
+{
+  "version": "0.1",
+  "generated_by": "research/figure-guides/scripts/taxonomy_src.py",
+  "notes": "caption_cues are case-insensitive Python regexes, run per caption segment. They are recall-oriented: a hit means 'consider this type', not a final label. The pipeline should combine caption cues with image_cues from a vision model and the panel letter mapping. Families have parent=null.",
+  "n_nodes": 82,
+  "n_types_excluding_families": 74,
+  "nodes": [
+    {
+      "id": "imaging",
+      "name": "Imaging (microscopy and macroscopic)",
+      "parent": null,
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [],
+      "image_cues": [
+        "photograph-like panel, scale bar, false-colour channels"
+      ],
+      "guide": null,
+      "fallback_guide": null,
+      "frequency": null
+    },
+    {
+      "id": "gels_blots",
+      "name": "Gels and blots",
+      "parent": null,
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [],
+      "image_cues": [
+        "horizontal bands in vertical lanes, molecular-weight markers"
+      ],
+      "guide": null,
+      "fallback_guide": null,
+      "frequency": null
+    },
+    {
+      "id": "quant_plots",
+      "name": "Quantitative plots (generic)",
+      "parent": null,
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [],
+      "image_cues": [
+        "axes with numeric scale, points/bars/lines"
+      ],
+      "guide": null,
+      "fallback_guide": null,
+      "frequency": null
+    },
+    {
+      "id": "cell_mol_assays",
+      "name": "Cell and molecular assays",
+      "parent": null,
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [],
+      "image_cues": [],
+      "guide": null,
+      "fallback_guide": null,
+      "frequency": null
+    },
+    {
+      "id": "neuro_phys_behav",
+      "name": "Neurophysiology and behaviour",
+      "parent": null,
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [],
+      "image_cues": [],
+      "guide": null,
+      "fallback_guide": null,
+      "frequency": null
+    },
+    {
+      "id": "omics",
+      "name": "Omics and computational",
+      "parent": null,
+      "areas": [
+        "bioinformatics",
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [],
+      "image_cues": [],
+      "guide": null,
+      "fallback_guide": null,
+      "frequency": null
+    },
+    {
+      "id": "structural",
+      "name": "Structural biology",
+      "parent": null,
+      "areas": [
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [],
+      "image_cues": [],
+      "guide": null,
+      "fallback_guide": null,
+      "frequency": null
+    },
+    {
+      "id": "schematics",
+      "name": "Schematics and diagrams",
+      "parent": null,
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [],
+      "image_cues": [
+        "drawn shapes, arrows, icons, no data axes"
+      ],
+      "guide": null,
+      "fallback_guide": null,
+      "frequency": null
+    },
+    {
+      "id": "fluorescence_microscopy",
+      "name": "Fluorescence / confocal microscopy (incl. immunofluorescence)",
+      "parent": "imaging",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [
+        "IF",
+        "ICC",
+        "confocal"
+      ],
+      "caption_cues": [
+        "immunofluoresc",
+        "\\bconfocal\\b",
+        "immunostain",
+        "\\bstained (for|with)\\b",
+        "\\bDAPI\\b",
+        "Hoechst",
+        "fluorescen\\w* (image|micrograph)",
+        "representative (confocal |fluorescen\\w* )?images?",
+        "\\bIF\\b staining",
+        "micrograph",
+        "\\bmerge[d]?\\b",
+        "two-photon (image|microscop)",
+        "immunolab",
+        "co-?stain",
+        "\\b(EGFP|GFP|YFP|tdTomato|mCherry)\\+? (cells|neurons|signal|expression|fluorescence)"
+      ],
+      "image_cues": [
+        "black background with coloured channels (green/red/magenta/blue)",
+        "merge panel",
+        "scale bar",
+        "channel labels above columns"
+      ],
+      "guide": "guides/fluorescence_microscopy.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 22.7,
+        "pct_segments": 9.4,
+        "pct_papers": 45.1,
+        "pct_papers_bioinformatics": 16.9,
+        "pct_papers_biotech": 64.9,
+        "pct_papers_neurobiology": 60.1
+      }
+    },
+    {
+      "id": "colocalization",
+      "name": "Co-localization analysis",
+      "parent": "fluorescence_microscopy",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "co-?locali[sz]",
+        "Pearson'?s? (correlation )?coefficient",
+        "Manders",
+        "line ?scan",
+        "intensity profile"
+      ],
+      "image_cues": [
+        "overlap channels with yellow/white merge, line-scan intensity plot, scatter of channel intensities"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/fluorescence_microscopy.md",
+      "frequency": {
+        "pct_main_figs": 4.7,
+        "pct_segments": 1.7,
+        "pct_papers": 18.7,
+        "pct_papers_bioinformatics": 16.2,
+        "pct_papers_biotech": 24.7,
+        "pct_papers_neurobiology": 19.4
+      }
+    },
+    {
+      "id": "live_imaging",
+      "name": "Live-cell / time-lapse imaging",
+      "parent": "fluorescence_microscopy",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "time-?lapse",
+        "live[- ]cell imaging",
+        "live imaging",
+        "\\bstills?\\b",
+        "movie s?\\d",
+        "video s?\\d"
+      ],
+      "image_cues": [
+        "sequence of frames with timestamps (min:sec)"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/fluorescence_microscopy.md",
+      "frequency": {
+        "pct_main_figs": 2.5,
+        "pct_segments": 0.8,
+        "pct_papers": 8.3,
+        "pct_papers_bioinformatics": 2.4,
+        "pct_papers_biotech": 11.7,
+        "pct_papers_neurobiology": 11.7
+      }
+    },
+    {
+      "id": "kymograph",
+      "name": "Kymograph",
+      "parent": "live_imaging",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "kymograph"
+      ],
+      "image_cues": [
+        "image with distance on x and time on y, diagonal streaks"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/fluorescence_microscopy.md",
+      "frequency": {
+        "pct_main_figs": 0.5,
+        "pct_segments": 0.2,
+        "pct_papers": 1.6,
+        "pct_papers_bioinformatics": 0.0,
+        "pct_papers_biotech": 0.0,
+        "pct_papers_neurobiology": 2.9
+      }
+    },
+    {
+      "id": "super_resolution",
+      "name": "Super-resolution / expansion microscopy",
+      "parent": "fluorescence_microscopy",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bSTED\\b",
+        "\\bSTORM\\b",
+        "\\bPALM\\b",
+        "\\bSIM\\b imag",
+        "super-?resolution",
+        "expansion microscopy",
+        "\\bExM\\b"
+      ],
+      "image_cues": [
+        "very fine puncta, scale bar in nm or <1 um"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/fluorescence_microscopy.md",
+      "frequency": {
+        "pct_main_figs": 0.6,
+        "pct_segments": 0.2,
+        "pct_papers": 2.1,
+        "pct_papers_bioinformatics": 2.0,
+        "pct_papers_biotech": 2.6,
+        "pct_papers_neurobiology": 2.0
+      }
+    },
+    {
+      "id": "histology_ihc",
+      "name": "Histology and immunohistochemistry (brightfield)",
+      "parent": "imaging",
+      "areas": [
+        "neurobiology",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bH&E\\b",
+        "hematoxylin",
+        "haematoxylin",
+        "eosin",
+        "immunohistochem",
+        "\\bIHC\\b",
+        "Nissl",
+        "Masson",
+        "\\bDAB\\b",
+        "histolog",
+        "Golgi stain",
+        "Sirius red",
+        "Oil Red O",
+        "X-?gal"
+      ],
+      "image_cues": [
+        "brightfield, pink/purple or brown on light background, tissue sections"
+      ],
+      "guide": "guides/histology_ihc.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 4.7,
+        "pct_segments": 1.7,
+        "pct_papers": 16.9,
+        "pct_papers_bioinformatics": 17.9,
+        "pct_papers_biotech": 9.1,
+        "pct_papers_neurobiology": 17.6
+      }
+    },
+    {
+      "id": "in_situ_hybridization",
+      "name": "In situ hybridization (ISH, smFISH, RNAscope, HCR)",
+      "parent": "imaging",
+      "areas": [
+        "neurobiology",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "in situ hybridi[sz]ation",
+        "\\bISH\\b",
+        "smFISH",
+        "RNAscope",
+        "\\bFISH\\b",
+        "\\bHCR\\b",
+        "MERFISH"
+      ],
+      "image_cues": [
+        "puncta (dots) per cell, or tissue-wide expression pattern"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/fluorescence_microscopy.md",
+      "frequency": {
+        "pct_main_figs": 3.8,
+        "pct_segments": 1.5,
+        "pct_papers": 12.3,
+        "pct_papers_bioinformatics": 12.2,
+        "pct_papers_biotech": 3.9,
+        "pct_papers_neurobiology": 13.9
+      }
+    },
+    {
+      "id": "electron_microscopy",
+      "name": "Electron microscopy (TEM/SEM, immuno-EM)",
+      "parent": "imaging",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "electron micro",
+        "\\bTEM\\b",
+        "\\bSEM (image|micrograph)",
+        "scanning electron",
+        "ultrastruct",
+        "immuno-?gold",
+        "\\bEM\\b (image|micrograph)",
+        "serial[- ]section"
+      ],
+      "image_cues": [
+        "greyscale, membranes/organelles, scale bar in nm"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/fluorescence_microscopy.md",
+      "frequency": {
+        "pct_main_figs": 1.8,
+        "pct_segments": 0.7,
+        "pct_papers": 6.4,
+        "pct_papers_bioinformatics": 0.3,
+        "pct_papers_biotech": 7.8,
+        "pct_papers_neurobiology": 10.1
+      }
+    },
+    {
+      "id": "neuroanatomy_tracing",
+      "name": "Neuroanatomical tracing and whole-brain imaging",
+      "parent": "imaging",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\btracing\\b",
+        "retrograde",
+        "anterograde",
+        "\\bCTB\\b",
+        "rabies",
+        "(axonal|efferent|afferent) projections?",
+        "projection (neurons?|targets?|patterns?|sites?)",
+        "cleared",
+        "iDISCO",
+        "CLARITY",
+        "light-?sheet",
+        "atlas registration",
+        "coronal section",
+        "sagittal section",
+        "injection site",
+        "virus expression"
+      ],
+      "image_cues": [
+        "coronal brain sections with atlas outlines, injection site, fluorescent axons"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/fluorescence_microscopy.md",
+      "frequency": {
+        "pct_main_figs": 6.5,
+        "pct_segments": 2.3,
+        "pct_papers": 20.3,
+        "pct_papers_bioinformatics": 6.1,
+        "pct_papers_biotech": 9.1,
+        "pct_papers_neurobiology": 31.5
+      }
+    },
+    {
+      "id": "macroscopic_imaging",
+      "name": "Macroscopic / in vivo imaging (gross, bioluminescence, MRI)",
+      "parent": "imaging",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bIVIS\\b",
+        "bioluminescen\\w* imag",
+        "gross (morpholog|image|appearance)",
+        "photograph",
+        "\\bMRI\\b",
+        "\\bfMRI\\b",
+        "\\bPET\\b",
+        "\\bCT\\b scan"
+      ],
+      "image_cues": [
+        "whole animal/organ photographs, radiance colour scale, MRI slices"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/histology_ihc.md",
+      "frequency": {
+        "pct_main_figs": 1.2,
+        "pct_segments": 0.4,
+        "pct_papers": 5.3,
+        "pct_papers_bioinformatics": 2.0,
+        "pct_papers_biotech": 7.8,
+        "pct_papers_neurobiology": 7.0
+      }
+    },
+    {
+      "id": "embryo_organism_imaging",
+      "name": "Whole-organism imaging (embryo, zebrafish, worm, fly, plant)",
+      "parent": "imaging",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "embryo",
+        "zebrafish",
+        "larva",
+        "C\\.? elegans",
+        "Drosophila",
+        "Arabidopsis",
+        "seedling",
+        "organoid"
+      ],
+      "image_cues": [
+        "whole organism outline, lateral/dorsal views"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/fluorescence_microscopy.md",
+      "frequency": {
+        "pct_main_figs": 6.3,
+        "pct_segments": 2.9,
+        "pct_papers": 15.7,
+        "pct_papers_bioinformatics": 14.5,
+        "pct_papers_biotech": 18.2,
+        "pct_papers_neurobiology": 16.1
+      }
+    },
+    {
+      "id": "western_blot",
+      "name": "Western blot / immunoblot",
+      "parent": "gels_blots",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [
+        "WB",
+        "immunoblot"
+      ],
+      "caption_cues": [
+        "western",
+        "immunoblot",
+        "\\bWB\\b",
+        "\\bblot(s|ted|ting)?\\b",
+        "GAPDH",
+        "\\bactin\\b.*(loading|control)",
+        "tubulin.*loading",
+        "loading control",
+        "Ponceau",
+        "\\bkDa\\b"
+      ],
+      "image_cues": [
+        "rows of dark bands; antibody names on left; kDa markers; lanes labelled +/- across top"
+      ],
+      "guide": "guides/western_blot.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 5.6,
+        "pct_segments": 3.0,
+        "pct_papers": 13.9,
+        "pct_papers_bioinformatics": 3.7,
+        "pct_papers_biotech": 57.1,
+        "pct_papers_neurobiology": 13.2
+      }
+    },
+    {
+      "id": "co_ip_pulldown",
+      "name": "Co-immunoprecipitation / pull-down",
+      "parent": "western_blot",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "co-?immunoprecipit",
+        "\\bco-?IP\\b",
+        "\\bIP\\b",
+        "pull-?down",
+        "\\bGST\\b",
+        "immunoprecipitat",
+        "\\bIP:",
+        "\\bIP\\b[^.]{0,40}\\b(IB|WB|immunoblot)",
+        "\\bIB:"
+      ],
+      "image_cues": [
+        "blot blocks labelled Input / IP:X / IB:Y; IgG control lane"
+      ],
+      "guide": "guides/co_ip_pulldown.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 2.0,
+        "pct_segments": 1.1,
+        "pct_papers": 6.9,
+        "pct_papers_bioinformatics": 1.0,
+        "pct_papers_biotech": 32.5,
+        "pct_papers_neurobiology": 6.4
+      }
+    },
+    {
+      "id": "nucleic_acid_gel",
+      "name": "Nucleic-acid gel (agarose/PAGE, PCR, Northern, Southern, EMSA)",
+      "parent": "gels_blots",
+      "areas": [
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "agarose",
+        "\\bgel\\b",
+        "\\bPAGE\\b",
+        "Northern",
+        "Southern",
+        "\\bEMSA\\b",
+        "gel shift",
+        "genotyping PCR",
+        "T7E1",
+        "Surveyor"
+      ],
+      "image_cues": [
+        "bands with bp ladder; ethidium/SYBR inverted greyscale"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/western_blot.md",
+      "frequency": {
+        "pct_main_figs": 0.9,
+        "pct_segments": 0.4,
+        "pct_papers": 5.0,
+        "pct_papers_bioinformatics": 6.4,
+        "pct_papers_biotech": 19.5,
+        "pct_papers_neurobiology": 1.5
+      }
+    },
+    {
+      "id": "protein_gel_stain",
+      "name": "Protein gel stain (Coomassie, silver, in-gel fluorescence)",
+      "parent": "gels_blots",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "Coomassie",
+        "silver stain",
+        "SDS-PAGE",
+        "in-gel fluorescence",
+        "size-?exclusion"
+      ],
+      "image_cues": [
+        "blue bands; purification fractions"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/western_blot.md",
+      "frequency": {
+        "pct_main_figs": 0.2,
+        "pct_segments": 0.1,
+        "pct_papers": 0.8,
+        "pct_papers_bioinformatics": 0.0,
+        "pct_papers_biotech": 9.1,
+        "pct_papers_neurobiology": 0.0
+      }
+    },
+    {
+      "id": "bar_dot_plot",
+      "name": "Bar / dot plot of group means with statistics",
+      "parent": "quant_plots",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [
+        "column graph",
+        "dot plot (stats)",
+        "superplot"
+      ],
+      "caption_cues": [
+        "mean ?(±|\\+/-|\\+-) ?(s\\.?e\\.?m|s\\.?d|SEM|SD)",
+        "\\bSEM\\b",
+        "\\bs\\.e\\.m\\.",
+        "error bars?",
+        "bar (graph|plot|chart)",
+        "\\bquantification\\b",
+        "quantified",
+        "unpaired",
+        "paired t",
+        "t-?test",
+        "ANOVA",
+        "Mann[- ]Whitney",
+        "Wilcoxon",
+        "\\*+ ?p ?<",
+        "p ?< ?0\\.0",
+        "\\bn ?= ?\\d",
+        "individual (data )?points",
+        "each dot",
+        "each (point|circle|symbol) represents"
+      ],
+      "image_cues": [
+        "bars or point clouds per group, asterisks or p-values above brackets, error bars"
+      ],
+      "guide": "guides/bar_dot_plot.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 59.9,
+        "pct_segments": 32.7,
+        "pct_papers": 84.0,
+        "pct_papers_bioinformatics": 64.9,
+        "pct_papers_biotech": 96.1,
+        "pct_papers_neurobiology": 94.5
+      }
+    },
+    {
+      "id": "box_violin_plot",
+      "name": "Box / violin plot (distribution comparison)",
+      "parent": "quant_plots",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "box ?(and[- ]whisker )?plots?",
+        "whiskers?",
+        "violin",
+        "interquartile",
+        "\\bIQR\\b",
+        "median"
+      ],
+      "image_cues": [
+        "boxes with median line and whiskers, or mirrored density shapes"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/bar_dot_plot.md",
+      "frequency": {
+        "pct_main_figs": 15.5,
+        "pct_segments": 5.6,
+        "pct_papers": 42.9,
+        "pct_papers_bioinformatics": 45.9,
+        "pct_papers_biotech": 46.8,
+        "pct_papers_neurobiology": 40.3
+      }
+    },
+    {
+      "id": "line_timecourse",
+      "name": "Line plot / time course",
+      "parent": "quant_plots",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "time[- ]course",
+        "over time",
+        "\\bkinetics\\b",
+        "time points?",
+        "growth curve",
+        "across (days|sessions|trials)"
+      ],
+      "image_cues": [
+        "x-axis time, connected points with error bands"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/bar_dot_plot.md",
+      "frequency": {
+        "pct_main_figs": 9.3,
+        "pct_segments": 3.3,
+        "pct_papers": 30.0,
+        "pct_papers_bioinformatics": 12.2,
+        "pct_papers_biotech": 37.7,
+        "pct_papers_neurobiology": 40.3
+      }
+    },
+    {
+      "id": "scatter_correlation",
+      "name": "Scatter plot / correlation / regression",
+      "parent": "quant_plots",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "scatter ?plot",
+        "correlat",
+        "Pearson",
+        "Spearman",
+        "\\bR\\s?2\\b|R²|r2 ?=",
+        "linear regression",
+        "regression line",
+        "\\br ?= ?-?0?\\.\\d"
+      ],
+      "image_cues": [
+        "cloud of points, fitted line, r/rho/R2 annotation"
+      ],
+      "guide": "guides/scatter_correlation.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 17.4,
+        "pct_segments": 6.6,
+        "pct_papers": 52.5,
+        "pct_papers_bioinformatics": 52.4,
+        "pct_papers_biotech": 41.6,
+        "pct_papers_neurobiology": 54.4
+      }
+    },
+    {
+      "id": "cumulative_distribution",
+      "name": "Cumulative distribution (CDF) plot",
+      "parent": "quant_plots",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "cumulative (probability|distribution|fraction|frequency)",
+        "\\bCDF\\b",
+        "Kolmogorov"
+      ],
+      "image_cues": [
+        "sigmoid curves rising 0 to 1, often inset bar plot"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/bar_dot_plot.md",
+      "frequency": {
+        "pct_main_figs": 2.3,
+        "pct_segments": 0.8,
+        "pct_papers": 9.4,
+        "pct_papers_bioinformatics": 3.7,
+        "pct_papers_biotech": 2.6,
+        "pct_papers_neurobiology": 14.3
+      }
+    },
+    {
+      "id": "histogram_density",
+      "name": "Histogram / density distribution",
+      "parent": "quant_plots",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "histogram",
+        "density plot",
+        "kernel density",
+        "frequency distribution"
+      ],
+      "image_cues": [
+        "binned bars along a continuous axis"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/bar_dot_plot.md",
+      "frequency": {
+        "pct_main_figs": 6.2,
+        "pct_segments": 2.1,
+        "pct_papers": 23.8,
+        "pct_papers_bioinformatics": 15.2,
+        "pct_papers_biotech": 14.3,
+        "pct_papers_neurobiology": 31.1
+      }
+    },
+    {
+      "id": "dose_response",
+      "name": "Dose-response / concentration-response curve",
+      "parent": "quant_plots",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "dose[- ]response",
+        "concentration[- ]response",
+        "\\bIC ?50\\b",
+        "\\bEC ?50\\b",
+        "\\bKd\\b",
+        "Hill (coefficient|slope|fit)",
+        "titration",
+        "increasing (concentration|dose)s?",
+        "sigmoid"
+      ],
+      "image_cues": [
+        "log-scaled x-axis of concentration, sigmoidal fits, IC50/EC50 marked"
+      ],
+      "guide": "guides/dose_response.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 1.7,
+        "pct_segments": 0.7,
+        "pct_papers": 5.9,
+        "pct_papers_bioinformatics": 2.4,
+        "pct_papers_biotech": 16.9,
+        "pct_papers_neurobiology": 6.4
+      }
+    },
+    {
+      "id": "kaplan_meier",
+      "name": "Survival / Kaplan-Meier curve",
+      "parent": "quant_plots",
+      "areas": [
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "Kaplan",
+        "survival (curve|analysis|probability|plot|rate|of (mice|patients|animals))",
+        "log-?rank",
+        "Mantel",
+        "hazard ratio",
+        "(?-i:Cox) (proportional|regression|model)",
+        "overall survival|progression-free"
+      ],
+      "image_cues": [
+        "step-function curves falling from 100%, tick marks for censoring, number-at-risk table"
+      ],
+      "guide": "guides/kaplan_meier.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 1.1,
+        "pct_segments": 0.4,
+        "pct_papers": 4.0,
+        "pct_papers_bioinformatics": 4.1,
+        "pct_papers_biotech": 18.2,
+        "pct_papers_neurobiology": 1.5
+      }
+    },
+    {
+      "id": "forest_plot",
+      "name": "Forest plot (effect sizes with CIs)",
+      "parent": "quant_plots",
+      "areas": [
+        "bioinformatics",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "forest plot",
+        "odds ratios?",
+        "hazard ratios? .*95%",
+        "meta-analys"
+      ],
+      "image_cues": [
+        "vertical line of no effect; horizontal CI bars per row"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/kaplan_meier.md",
+      "frequency": {
+        "pct_main_figs": 1.1,
+        "pct_segments": 0.3,
+        "pct_papers": 4.1,
+        "pct_papers_bioinformatics": 7.4,
+        "pct_papers_biotech": 6.5,
+        "pct_papers_neurobiology": 1.5
+      }
+    },
+    {
+      "id": "stacked_composition",
+      "name": "Stacked bar / pie / composition (proportions)",
+      "parent": "quant_plots",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "stacked (bar|column|area)",
+        "pie chart",
+        "\\bcomposition\\b",
+        "donut"
+      ],
+      "image_cues": [
+        "bars summing to 100% split by colour"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/bar_dot_plot.md",
+      "frequency": {
+        "pct_main_figs": 3.4,
+        "pct_segments": 1.1,
+        "pct_papers": 13.3,
+        "pct_papers_bioinformatics": 19.6,
+        "pct_papers_biotech": 16.9,
+        "pct_papers_neurobiology": 8.6
+      }
+    },
+    {
+      "id": "flow_cytometry",
+      "name": "Flow cytometry (gating, dot plots, histograms)",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [
+        "FACS"
+      ],
+      "caption_cues": [
+        "flow cytometr",
+        "\\bFACS\\b",
+        "gating",
+        "\\bgated\\b",
+        "\\bMFI\\b",
+        "cytometr",
+        "sorted cells",
+        "CD\\d+\\+"
+      ],
+      "image_cues": [
+        "2D density/contour plots with gate boxes and % labels; fluorochrome-labelled log axes; overlaid histograms"
+      ],
+      "guide": "guides/flow_cytometry.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 4.3,
+        "pct_segments": 1.6,
+        "pct_papers": 14.8,
+        "pct_papers_bioinformatics": 13.9,
+        "pct_papers_biotech": 39.0,
+        "pct_papers_neurobiology": 11.2
+      }
+    },
+    {
+      "id": "qpcr",
+      "name": "RT-qPCR relative expression",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "qPCR",
+        "RT-?PCR",
+        "quantitative PCR",
+        "real-time PCR",
+        "relative (mRNA|expression)",
+        "fold change.*mRNA",
+        "ΔΔ ?C[Tt]|ddCt|2\\^?-ΔΔ"
+      ],
+      "image_cues": [
+        "bars of 'relative mRNA' normalised to 1 in control"
+      ],
+      "guide": "guides/qpcr.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 2.9,
+        "pct_segments": 1.1,
+        "pct_papers": 9.7,
+        "pct_papers_bioinformatics": 6.1,
+        "pct_papers_biotech": 32.5,
+        "pct_papers_neurobiology": 8.1
+      }
+    },
+    {
+      "id": "reporter_assay",
+      "name": "Reporter assay (luciferase, GFP reporter)",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "luciferase",
+        "reporter assay",
+        "reporter activity",
+        "dual-?luciferase",
+        "\\bRLU\\b",
+        "promoter activity"
+      ],
+      "image_cues": [
+        "bars of relative luciferase units"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/qpcr.md",
+      "frequency": {
+        "pct_main_figs": 0.8,
+        "pct_segments": 0.3,
+        "pct_papers": 2.1,
+        "pct_papers_bioinformatics": 2.4,
+        "pct_papers_biotech": 7.8,
+        "pct_papers_neurobiology": 0.9
+      }
+    },
+    {
+      "id": "immunoassay_elisa",
+      "name": "ELISA / cytokine / immunoassay",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bELISA\\b",
+        "cytokine",
+        "Luminex",
+        "multiplex",
+        "\\bMSD\\b",
+        "AlphaLISA"
+      ],
+      "image_cues": [
+        "concentration bars, pg/ml"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/bar_dot_plot.md",
+      "frequency": {
+        "pct_main_figs": 1.4,
+        "pct_segments": 0.5,
+        "pct_papers": 6.2,
+        "pct_papers_bioinformatics": 4.4,
+        "pct_papers_biotech": 22.1,
+        "pct_papers_neurobiology": 4.6
+      }
+    },
+    {
+      "id": "viability_proliferation",
+      "name": "Cell viability / proliferation / cytotoxicity",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "viabilit",
+        "proliferat",
+        "\\bMTT\\b",
+        "CellTiter",
+        "\\bEdU\\b",
+        "\\bBrdU\\b",
+        "Ki-?67",
+        "colony formation",
+        "clonogenic",
+        "killing",
+        "cytotoxic",
+        "apoptos",
+        "TUNEL",
+        "annexin",
+        "cleaved caspase"
+      ],
+      "image_cues": [
+        "growth or % viability curves, colony plates"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/dose_response.md",
+      "frequency": {
+        "pct_main_figs": 3.6,
+        "pct_segments": 1.5,
+        "pct_papers": 10.9,
+        "pct_papers_bioinformatics": 8.1,
+        "pct_papers_biotech": 40.3,
+        "pct_papers_neurobiology": 7.7
+      }
+    },
+    {
+      "id": "migration_invasion",
+      "name": "Migration / invasion / wound healing",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "wound[- ]healing",
+        "scratch assay",
+        "transwell",
+        "invasion assay",
+        "migration assay",
+        "chemotaxis"
+      ],
+      "image_cues": [
+        "scratch images at 0/24 h, transwell membranes"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/fluorescence_microscopy.md",
+      "frequency": {
+        "pct_main_figs": 0.2,
+        "pct_segments": 0.1,
+        "pct_papers": 1.0,
+        "pct_papers_bioinformatics": 0.3,
+        "pct_papers_biotech": 3.9,
+        "pct_papers_neurobiology": 0.9
+      }
+    },
+    {
+      "id": "in_vivo_tumor_growth",
+      "name": "In vivo tumour growth / xenograft",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "tumou?r (growth|volume|burden)",
+        "xenograft",
+        "syngeneic",
+        "\\bPDX\\b"
+      ],
+      "image_cues": [
+        "tumour volume (mm3) vs days, spaghetti plots per mouse"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/kaplan_meier.md",
+      "frequency": {
+        "pct_main_figs": 0.5,
+        "pct_segments": 0.2,
+        "pct_papers": 1.6,
+        "pct_papers_bioinformatics": 1.0,
+        "pct_papers_biotech": 13.0,
+        "pct_papers_neurobiology": 0.0
+      }
+    },
+    {
+      "id": "binding_kinetics",
+      "name": "Binding / biophysical assay (SPR, BLI, ITC, MST, FP)",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bSPR\\b",
+        "surface plasmon",
+        "bio-?layer",
+        "\\bBLI\\b",
+        "\\bITC\\b",
+        "isothermal titration",
+        "\\bMST\\b",
+        "fluorescence polarization",
+        "\\bkon\\b|\\bkoff\\b|association rate|dissociation constant|\\bKD\\b",
+        "thermal shift",
+        "\\bDSF\\b",
+        "circular dichroism"
+      ],
+      "image_cues": [
+        "sensorgrams (response units vs time), ITC thermograms"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/dose_response.md",
+      "frequency": {
+        "pct_main_figs": 0.8,
+        "pct_segments": 0.4,
+        "pct_papers": 3.0,
+        "pct_papers_bioinformatics": 1.0,
+        "pct_papers_biotech": 10.4,
+        "pct_papers_neurobiology": 3.1
+      }
+    },
+    {
+      "id": "enzyme_activity",
+      "name": "Enzyme activity / kinetics",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "Michaelis",
+        "\\bKm\\b",
+        "\\bkcat\\b",
+        "\\bVmax\\b",
+        "enzym\\w* activity",
+        "in vitro (kinase|ubiquitination|cleavage) assay"
+      ],
+      "image_cues": [
+        "rate vs substrate hyperbolae"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/dose_response.md",
+      "frequency": {
+        "pct_main_figs": 0.2,
+        "pct_segments": 0.1,
+        "pct_papers": 0.8,
+        "pct_papers_bioinformatics": 1.0,
+        "pct_papers_biotech": 3.9,
+        "pct_papers_neurobiology": 0.2
+      }
+    },
+    {
+      "id": "mass_spec",
+      "name": "Mass spectrometry / proteomics plots",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "mass spectrometr",
+        "\\bLC-?MS",
+        "\\bMS/MS\\b",
+        "proteomic",
+        "\\bTMT\\b",
+        "\\bSILAC\\b",
+        "phosphoproteom",
+        "spectrum",
+        "peptide"
+      ],
+      "image_cues": [
+        "m/z spectra, or volcano/heatmaps of protein abundance"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/volcano_plot.md",
+      "frequency": {
+        "pct_main_figs": 3.5,
+        "pct_segments": 1.4,
+        "pct_papers": 12.9,
+        "pct_papers_bioinformatics": 9.1,
+        "pct_papers_biotech": 27.3,
+        "pct_papers_neurobiology": 13.0
+      }
+    },
+    {
+      "id": "crispr_editing_outcome",
+      "name": "Genome-editing outcome (indel %, editing efficiency, off-target)",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "indel",
+        "editing efficienc",
+        "base edit",
+        "prime edit",
+        "off-?target",
+        "\\bGUIDE-seq\\b",
+        "CRISPResso",
+        "knock-?in efficienc",
+        "\\bHDR\\b",
+        "\\bNHEJ\\b",
+        "\\bpegRNA\\b",
+        "editing (outcome|rate|frequenc)",
+        "allele frequenc"
+      ],
+      "image_cues": [
+        "% editing per site/guide, allele tables with deletions aligned"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/crispr_screen.md",
+      "frequency": {
+        "pct_main_figs": 1.7,
+        "pct_segments": 0.7,
+        "pct_papers": 5.4,
+        "pct_papers_bioinformatics": 8.8,
+        "pct_papers_biotech": 22.1,
+        "pct_papers_neurobiology": 0.4
+      }
+    },
+    {
+      "id": "crispr_screen",
+      "name": "Pooled CRISPR / genetic screen ranking",
+      "parent": "cell_mol_assays",
+      "areas": [
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bscreens?\\b",
+        "MAGeCK",
+        "\\bBAGEL\\b",
+        "gene score",
+        "sgRNA (enrichment|depletion)",
+        "essentiality",
+        "\\bhits?\\b"
+      ],
+      "image_cues": [
+        "rank-ordered genes with highlighted hits; log fold change vs rank"
+      ],
+      "guide": "guides/crispr_screen.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 1.8,
+        "pct_segments": 0.6,
+        "pct_papers": 8.0,
+        "pct_papers_bioinformatics": 6.1,
+        "pct_papers_biotech": 19.5,
+        "pct_papers_neurobiology": 7.3
+      }
+    },
+    {
+      "id": "patch_clamp",
+      "name": "Patch-clamp / intracellular electrophysiology traces",
+      "parent": "neuro_phys_behav",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [
+        "ephys",
+        "slice electrophysiology"
+      ],
+      "caption_cues": [
+        "patch[- ]clamp",
+        "whole-?cell",
+        "\\bEPSC",
+        "\\bIPSC",
+        "\\bEPSP",
+        "\\bIPSP",
+        "mEPSC|sEPSC|mIPSC|sIPSC",
+        "action potential",
+        "current[- ]clamp",
+        "voltage[- ]clamp",
+        "\\bLTP\\b",
+        "\\bLTD\\b",
+        "paired-?pulse",
+        "input resistance",
+        "rheobase",
+        "\\bfEPSP"
+      ],
+      "image_cues": [
+        "voltage/current traces with scale bars (mV, pA, ms) instead of axes; stimulus step below"
+      ],
+      "guide": "guides/patch_clamp.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 7.7,
+        "pct_segments": 4.5,
+        "pct_papers": 19.3,
+        "pct_papers_bioinformatics": 2.0,
+        "pct_papers_biotech": 14.3,
+        "pct_papers_neurobiology": 31.5
+      }
+    },
+    {
+      "id": "extracellular_spiking",
+      "name": "Extracellular units: rasters and PSTHs",
+      "parent": "neuro_phys_behav",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "raster",
+        "\\bPSTH\\b",
+        "peri-?stimulus",
+        "firing rate",
+        "single[- ]unit",
+        "spike",
+        "Neuropixels",
+        "tetrode",
+        "silicon probe"
+      ],
+      "image_cues": [
+        "rows of tick marks per trial aligned to event (time 0), histogram of firing rate below"
+      ],
+      "guide": "guides/extracellular_spiking.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 7.8,
+        "pct_segments": 3.2,
+        "pct_papers": 18.7,
+        "pct_papers_bioinformatics": 3.7,
+        "pct_papers_biotech": 1.3,
+        "pct_papers_neurobiology": 31.5
+      }
+    },
+    {
+      "id": "calcium_imaging",
+      "name": "Calcium imaging (ΔF/F traces, ROI maps)",
+      "parent": "neuro_phys_behav",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "calcium imaging",
+        "Ca2\\+ imaging",
+        "GCaMP",
+        "ΔF/F|dF/F|DF/F",
+        "two-photon",
+        "\\bROIs?\\b",
+        "miniscope",
+        "jRGECO"
+      ],
+      "image_cues": [
+        "mean-image FOV with ROI outlines; stacked ΔF/F traces; trial-aligned heatmaps"
+      ],
+      "guide": "guides/calcium_imaging.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 6.0,
+        "pct_segments": 2.6,
+        "pct_papers": 16.8,
+        "pct_papers_bioinformatics": 3.4,
+        "pct_papers_biotech": 5.2,
+        "pct_papers_neurobiology": 27.5
+      }
+    },
+    {
+      "id": "fiber_photometry",
+      "name": "Fiber photometry",
+      "parent": "neuro_phys_behav",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "photometry",
+        "\\bdLight\\b|\\bGRAB\\b|\\biGluSnFR\\b|GRAB-",
+        "z-?scored? (ΔF/F|fluorescence)",
+        "isosbestic"
+      ],
+      "image_cues": [
+        "event-aligned mean trace with shaded SEM, trial heatmap above"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/calcium_imaging.md",
+      "frequency": {
+        "pct_main_figs": 0.5,
+        "pct_segments": 0.2,
+        "pct_papers": 2.3,
+        "pct_papers_bioinformatics": 0.0,
+        "pct_papers_biotech": 0.0,
+        "pct_papers_neurobiology": 4.2
+      }
+    },
+    {
+      "id": "field_potential_eeg",
+      "name": "LFP / EEG / oscillations / spectrogram",
+      "parent": "neuro_phys_behav",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bLFP\\b",
+        "local field",
+        "\\bEEG\\b",
+        "\\bECoG\\b",
+        "spectrogram",
+        "power spectr",
+        "theta|gamma oscill|ripple|spindle",
+        "coherence"
+      ],
+      "image_cues": [
+        "frequency-time colour maps, power vs frequency on log axes"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/extracellular_spiking.md",
+      "frequency": {
+        "pct_main_figs": 5.3,
+        "pct_segments": 2.5,
+        "pct_papers": 12.1,
+        "pct_papers_bioinformatics": 3.0,
+        "pct_papers_biotech": 0.0,
+        "pct_papers_neurobiology": 20.0
+      }
+    },
+    {
+      "id": "opto_chemogenetic",
+      "name": "Opto-/chemogenetic manipulation result",
+      "parent": "neuro_phys_behav",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "optogenet",
+        "ChR2",
+        "\\bArch(T)?\\b",
+        "\\bNpHR\\b",
+        "halorhodopsin",
+        "DREADD",
+        "\\bCNO\\b",
+        "hM3Dq|hM4Di",
+        "light[- ]on|laser (on|off)",
+        "photoinhibit|photostimul"
+      ],
+      "image_cues": [
+        "blue/yellow bars marking light epochs; ON vs OFF comparisons"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/behavior_assay.md",
+      "frequency": {
+        "pct_main_figs": 5.0,
+        "pct_segments": 2.9,
+        "pct_papers": 12.3,
+        "pct_papers_bioinformatics": 3.0,
+        "pct_papers_biotech": 0.0,
+        "pct_papers_neurobiology": 20.5
+      }
+    },
+    {
+      "id": "behavior_assay",
+      "name": "Behavioural assay results",
+      "parent": "neuro_phys_behav",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "behavio",
+        "open field",
+        "elevated plus",
+        "water maze",
+        "fear condition",
+        "freezing",
+        "rotarod",
+        "licks?",
+        "lever press",
+        "choice (task|behavio|accuracy|probability)",
+        "two-alternative|\\b2AFC\\b|go/no-?go",
+        "learning curve",
+        "novel object",
+        "social interaction",
+        "place preference",
+        "head-?fixed"
+      ],
+      "image_cues": [
+        "task schematic + % correct across sessions, or occupancy heatmaps/track plots"
+      ],
+      "guide": "guides/behavior_assay.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 7.3,
+        "pct_segments": 3.1,
+        "pct_papers": 21.8,
+        "pct_papers_bioinformatics": 3.4,
+        "pct_papers_biotech": 2.6,
+        "pct_papers_neurobiology": 37.0
+      }
+    },
+    {
+      "id": "tuning_maps",
+      "name": "Tuning curves / receptive fields / place maps",
+      "parent": "neuro_phys_behav",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "tuning",
+        "receptive field",
+        "place (cell|field)",
+        "grid cell",
+        "orientation selectiv",
+        "direction selectiv",
+        "rate map"
+      ],
+      "image_cues": [
+        "response vs stimulus parameter; colour rate maps of arena"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/extracellular_spiking.md",
+      "frequency": {
+        "pct_main_figs": 2.0,
+        "pct_segments": 0.8,
+        "pct_papers": 6.8,
+        "pct_papers_bioinformatics": 3.0,
+        "pct_papers_biotech": 5.2,
+        "pct_papers_neurobiology": 9.5
+      }
+    },
+    {
+      "id": "population_decoding",
+      "name": "Population dynamics / decoding / dimensionality reduction of neural data",
+      "parent": "neuro_phys_behav",
+      "areas": [
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "decod",
+        "population (activity|dynamics|vector)",
+        "neural trajector",
+        "\\bSVM\\b",
+        "classifier accuracy",
+        "manifold",
+        "dimensionality"
+      ],
+      "image_cues": [
+        "low-D trajectories in PC space; decoding accuracy vs time with chance line"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/extracellular_spiking.md",
+      "frequency": {
+        "pct_main_figs": 4.2,
+        "pct_segments": 1.6,
+        "pct_papers": 14.3,
+        "pct_papers_bioinformatics": 16.2,
+        "pct_papers_biotech": 3.9,
+        "pct_papers_neurobiology": 14.8
+      }
+    },
+    {
+      "id": "heatmap",
+      "name": "Heatmap (expression / clustered matrix)",
+      "parent": "omics",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "heat ?maps?",
+        "z-?score",
+        "hierarchical(ly)? cluster",
+        "clustered",
+        "colou?r (scale|bar|key) (indicates|represents)"
+      ],
+      "image_cues": [
+        "grid of coloured cells, colour bar, dendrograms on edges, row/column annotations"
+      ],
+      "guide": "guides/heatmap.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 12.0,
+        "pct_segments": 3.9,
+        "pct_papers": 40.0,
+        "pct_papers_bioinformatics": 51.0,
+        "pct_papers_biotech": 45.5,
+        "pct_papers_neurobiology": 31.9
+      }
+    },
+    {
+      "id": "correlation_matrix",
+      "name": "Correlation / similarity matrix",
+      "parent": "heatmap",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "correlation matrix",
+        "similarity matrix",
+        "pairwise correlation",
+        "Jaccard",
+        "distance matrix"
+      ],
+      "image_cues": [
+        "symmetric square heatmap, diagonal = 1"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/heatmap.md",
+      "frequency": {
+        "pct_main_figs": 1.0,
+        "pct_segments": 0.3,
+        "pct_papers": 4.6,
+        "pct_papers_bioinformatics": 4.7,
+        "pct_papers_biotech": 1.3,
+        "pct_papers_neurobiology": 5.1
+      }
+    },
+    {
+      "id": "volcano_plot",
+      "name": "Volcano plot",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "volcano"
+      ],
+      "image_cues": [
+        "V-shaped point cloud, x = log2 fold change, y = -log10 p, coloured significant points with gene labels"
+      ],
+      "guide": "guides/volcano_plot.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 1.9,
+        "pct_segments": 0.6,
+        "pct_papers": 9.2,
+        "pct_papers_bioinformatics": 8.8,
+        "pct_papers_biotech": 20.8,
+        "pct_papers_neurobiology": 7.5
+      }
+    },
+    {
+      "id": "ma_plot",
+      "name": "MA plot / mean-difference plot",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bMA[- ]plot",
+        "mean[- ]difference plot",
+        "log2 ?fold change.*(mean|average) expression"
+      ],
+      "image_cues": [
+        "x = mean expression, y = log fold change"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/volcano_plot.md",
+      "frequency": {
+        "pct_main_figs": 0.1,
+        "pct_segments": 0.0,
+        "pct_papers": 0.5,
+        "pct_papers_bioinformatics": 0.3,
+        "pct_papers_biotech": 2.6,
+        "pct_papers_neurobiology": 0.2
+      }
+    },
+    {
+      "id": "dimred_embedding",
+      "name": "UMAP / t-SNE embedding",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics",
+        "neurobiology",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bUMAP\\b",
+        "t-?SNE",
+        "\\btSNE\\b",
+        "embedding",
+        "force-?directed"
+      ],
+      "image_cues": [
+        "blobs of coloured points without meaningful axis units, cluster labels"
+      ],
+      "guide": "guides/dimred_embedding.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 6.7,
+        "pct_segments": 2.5,
+        "pct_papers": 20.3,
+        "pct_papers_bioinformatics": 38.2,
+        "pct_papers_biotech": 9.1,
+        "pct_papers_neurobiology": 10.6
+      }
+    },
+    {
+      "id": "pca_plot",
+      "name": "PCA / MDS ordination",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bPCA\\b",
+        "principal component",
+        "\\bPC1\\b",
+        "\\bMDS\\b",
+        "multidimensional scaling",
+        "PCoA"
+      ],
+      "image_cues": [
+        "axes labelled PC1 (x%) / PC2 (y%); samples as points"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/dimred_embedding.md",
+      "frequency": {
+        "pct_main_figs": 2.4,
+        "pct_segments": 0.8,
+        "pct_papers": 10.5,
+        "pct_papers_bioinformatics": 10.8,
+        "pct_papers_biotech": 10.4,
+        "pct_papers_neurobiology": 10.4
+      }
+    },
+    {
+      "id": "marker_dotplot",
+      "name": "Single-cell marker dot plot / feature plot",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "dot ?plot",
+        "feature plot",
+        "marker genes?",
+        "percent(age)? (of cells )?expressing",
+        "fraction of cells expressing",
+        "cluster markers"
+      ],
+      "image_cues": [
+        "grid of dots: size = % cells expressing, colour = mean expression"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/dimred_embedding.md",
+      "frequency": {
+        "pct_main_figs": 4.9,
+        "pct_segments": 1.8,
+        "pct_papers": 16.3,
+        "pct_papers_bioinformatics": 28.0,
+        "pct_papers_biotech": 14.3,
+        "pct_papers_neurobiology": 9.0
+      }
+    },
+    {
+      "id": "cluster_composition",
+      "name": "Cell-type composition / differential abundance",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "cell[- ]type (proportion|composition|abundance)",
+        "differential abundance",
+        "milo|scCODA|propeller"
+      ],
+      "image_cues": [
+        "stacked bars of cell-type fractions per sample/condition"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/dimred_embedding.md",
+      "frequency": {
+        "pct_main_figs": 1.2,
+        "pct_segments": 0.4,
+        "pct_papers": 4.1,
+        "pct_papers_bioinformatics": 8.8,
+        "pct_papers_biotech": 2.6,
+        "pct_papers_neurobiology": 1.3
+      }
+    },
+    {
+      "id": "trajectory_pseudotime",
+      "name": "Trajectory / pseudotime / RNA velocity",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "pseudo-?time",
+        "trajector",
+        "RNA velocity",
+        "scVelo",
+        "Monocle",
+        "lineage",
+        "diffusion map",
+        "CellRank"
+      ],
+      "image_cues": [
+        "embedding with arrows/curves; gene expression vs pseudotime"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/dimred_embedding.md",
+      "frequency": {
+        "pct_main_figs": 4.1,
+        "pct_segments": 1.6,
+        "pct_papers": 15.4,
+        "pct_papers_bioinformatics": 17.9,
+        "pct_papers_biotech": 11.7,
+        "pct_papers_neurobiology": 14.3
+      }
+    },
+    {
+      "id": "enrichment_plot",
+      "name": "Gene-set / pathway enrichment plot",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics",
+        "biotech",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bGO\\b",
+        "gene ontology",
+        "\\bKEGG\\b",
+        "\\bGSEA\\b",
+        "enrich(ment|ed) (analysis|terms?|pathways?|score)",
+        "Reactome",
+        "over-?representation",
+        "normali[sz]ed enrichment score|\\bNES\\b",
+        "Hallmark"
+      ],
+      "image_cues": [
+        "horizontal bars or dots of term names vs -log10 FDR; GSEA running-sum curve with barcode"
+      ],
+      "guide": "guides/enrichment_plot.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 5.9,
+        "pct_segments": 2.1,
+        "pct_papers": 22.4,
+        "pct_papers_bioinformatics": 30.1,
+        "pct_papers_biotech": 40.3,
+        "pct_papers_neurobiology": 14.3
+      }
+    },
+    {
+      "id": "genome_browser_track",
+      "name": "Genome browser tracks (ChIP/ATAC/RNA coverage)",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "genome browser",
+        "\\bIGV\\b",
+        "UCSC",
+        "\\btracks?\\b",
+        "ChIP-?seq",
+        "ATAC-?seq",
+        "CUT&(RUN|Tag)",
+        "coverage track",
+        "signal track",
+        "bigwig",
+        "read density",
+        "signal at the .* locus"
+      ],
+      "image_cues": [
+        "stacked horizontal signal tracks over a genomic coordinate, gene model at bottom"
+      ],
+      "guide": "guides/genome_browser_track.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 4.3,
+        "pct_segments": 1.7,
+        "pct_papers": 15.4,
+        "pct_papers_bioinformatics": 23.3,
+        "pct_papers_biotech": 16.9,
+        "pct_papers_neurobiology": 9.9
+      }
+    },
+    {
+      "id": "metaplot_profile",
+      "name": "Aggregate profile / metaplot / tornado plot",
+      "parent": "genome_browser_track",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "meta-?(gene|plot|profile)",
+        "aggregate (plot|profile)",
+        "average (profile|signal)",
+        "\\bTSS\\b",
+        "tornado",
+        "centered on (peak|summit)"
+      ],
+      "image_cues": [
+        "average signal vs distance from feature; per-region heatmap stacked below"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/genome_browser_track.md",
+      "frequency": {
+        "pct_main_figs": 1.1,
+        "pct_segments": 0.3,
+        "pct_papers": 4.2,
+        "pct_papers_bioinformatics": 7.4,
+        "pct_papers_biotech": 7.8,
+        "pct_papers_neurobiology": 1.5
+      }
+    },
+    {
+      "id": "hic_contact_map",
+      "name": "Hi-C / chromatin contact map",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "Hi-?C\\b",
+        "contact (map|matri|frequenc)",
+        "\\bTADs?\\b",
+        "Micro-?C",
+        "A/B compartment",
+        "chromatin loop"
+      ],
+      "image_cues": [
+        "triangular/square red heatmap along the diagonal"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/heatmap.md",
+      "frequency": {
+        "pct_main_figs": 3.5,
+        "pct_segments": 2.0,
+        "pct_papers": 11.4,
+        "pct_papers_bioinformatics": 14.2,
+        "pct_papers_biotech": 6.5,
+        "pct_papers_neurobiology": 10.4
+      }
+    },
+    {
+      "id": "manhattan_plot",
+      "name": "Manhattan / QQ plot (GWAS, QTL)",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "Manhattan",
+        "\\bGWAS\\b",
+        "Q-?Q plot",
+        "quantile-quantile",
+        "\\beQTL\\b|\\bQTL\\b",
+        "genome-wide significan",
+        "5 ?[x×] ?10\\s?-\\s?8"
+      ],
+      "image_cues": [
+        "chromosomes along x as alternating colours, -log10 p towers, dashed threshold line"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/volcano_plot.md",
+      "frequency": {
+        "pct_main_figs": 2.4,
+        "pct_segments": 0.9,
+        "pct_papers": 7.4,
+        "pct_papers_bioinformatics": 18.6,
+        "pct_papers_biotech": 2.6,
+        "pct_papers_neurobiology": 0.9
+      }
+    },
+    {
+      "id": "venn_upset",
+      "name": "Venn / UpSet overlap diagram",
+      "parent": "omics",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "Venn",
+        "UpSet",
+        "overlap (between|of)",
+        "intersection"
+      ],
+      "image_cues": [
+        "overlapping circles with counts; UpSet matrix of dots"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/enrichment_plot.md",
+      "frequency": {
+        "pct_main_figs": 4.2,
+        "pct_segments": 1.4,
+        "pct_papers": 18.1,
+        "pct_papers_bioinformatics": 20.6,
+        "pct_papers_biotech": 18.2,
+        "pct_papers_neurobiology": 16.5
+      }
+    },
+    {
+      "id": "sequence_logo",
+      "name": "Sequence logo / motif",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "sequence logo",
+        "\\blogo\\b",
+        "\\bmotif",
+        "position weight matrix|\\bPWM\\b",
+        "\\bMEME\\b|HOMER"
+      ],
+      "image_cues": [
+        "stacked letters with height in bits"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/phylogenetic_tree.md",
+      "frequency": {
+        "pct_main_figs": 1.9,
+        "pct_segments": 0.7,
+        "pct_papers": 8.5,
+        "pct_papers_bioinformatics": 9.8,
+        "pct_papers_biotech": 14.3,
+        "pct_papers_neurobiology": 6.6
+      }
+    },
+    {
+      "id": "sequence_alignment",
+      "name": "Multiple sequence alignment",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "alignment",
+        "aligned sequences",
+        "conserv(ed|ation) (residues|across)",
+        "Clustal|MUSCLE|MAFFT|ESPript"
+      ],
+      "image_cues": [
+        "rows of residue letters with coloured columns"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/phylogenetic_tree.md",
+      "frequency": {
+        "pct_main_figs": 3.0,
+        "pct_segments": 1.1,
+        "pct_papers": 11.4,
+        "pct_papers_bioinformatics": 14.2,
+        "pct_papers_biotech": 9.1,
+        "pct_papers_neurobiology": 9.9
+      }
+    },
+    {
+      "id": "phylogenetic_tree",
+      "name": "Phylogenetic / dendrogram tree",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "phylogen",
+        "maximum[- ]likelihood tree",
+        "bootstrap",
+        "\\bclade",
+        "neighbo(u)?r-?joining",
+        "Bayesian (tree|phylog)",
+        "cladogram"
+      ],
+      "image_cues": [
+        "branching tree with tip labels, scale bar in substitutions/site, node support values"
+      ],
+      "guide": "guides/phylogenetic_tree.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 2.7,
+        "pct_segments": 0.9,
+        "pct_papers": 9.3,
+        "pct_papers_bioinformatics": 10.8,
+        "pct_papers_biotech": 10.4,
+        "pct_papers_neurobiology": 8.1
+      }
+    },
+    {
+      "id": "network_graph",
+      "name": "Network graph (PPI, GRN, co-expression)",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics",
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "(interaction|regulatory|co-?expression|protein|signaling|gene) networks?",
+        "interactome",
+        "\\bSTRING\\b",
+        "Cytoscape",
+        "\\bnodes?\\b",
+        "\\bhub genes?\\b"
+      ],
+      "image_cues": [
+        "nodes and edges, node size/colour encode values"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/model_pathway_schematic.md",
+      "frequency": {
+        "pct_main_figs": 3.4,
+        "pct_segments": 1.1,
+        "pct_papers": 14.4,
+        "pct_papers_bioinformatics": 19.6,
+        "pct_papers_biotech": 20.8,
+        "pct_papers_neurobiology": 9.9
+      }
+    },
+    {
+      "id": "roc_benchmark",
+      "name": "ROC / PR curves and method benchmarks",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bROC\\b",
+        "\\bAUC\\b|\\bAUROC\\b|\\bAUPRC\\b",
+        "precision[- ]recall",
+        "F1[- ]score",
+        "benchmark",
+        "accuracy",
+        "sensitivity and specificity",
+        "cross-?validation",
+        "outperform",
+        "state-of-the-art"
+      ],
+      "image_cues": [
+        "curves from (0,0) to (1,1) with diagonal; grouped bars of metrics per method/dataset"
+      ],
+      "guide": "guides/roc_benchmark.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 6.2,
+        "pct_segments": 2.2,
+        "pct_papers": 21.5,
+        "pct_papers_bioinformatics": 32.4,
+        "pct_papers_biotech": 9.1,
+        "pct_papers_neurobiology": 16.5
+      }
+    },
+    {
+      "id": "spatial_omics_map",
+      "name": "Spatial transcriptomics / spatial omics map",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics",
+        "neurobiology"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "spatial transcriptom",
+        "Visium",
+        "Slide-?seq",
+        "MERFISH",
+        "Xenium",
+        "\\bspatial(ly)? resolved",
+        "CosMx",
+        "Stereo-?seq"
+      ],
+      "image_cues": [
+        "tissue outline coloured by spots/cells by cluster or gene"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/dimred_embedding.md",
+      "frequency": {
+        "pct_main_figs": 4.1,
+        "pct_segments": 1.7,
+        "pct_papers": 10.8,
+        "pct_papers_bioinformatics": 28.4,
+        "pct_papers_biotech": 0.0,
+        "pct_papers_neurobiology": 1.1
+      }
+    },
+    {
+      "id": "genomic_circos_karyogram",
+      "name": "Circos / karyogram / genome-wide variant landscape",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "[Cc]ircos",
+        "karyogram",
+        "copy[- ]number",
+        "\\bCNV\\b",
+        "structural variant",
+        "mutational signature",
+        "oncoprint",
+        "oncoplot"
+      ],
+      "image_cues": [
+        "circular genome plot or chromosome ideograms; oncoprint grid"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/genome_browser_track.md",
+      "frequency": {
+        "pct_main_figs": 1.1,
+        "pct_segments": 0.4,
+        "pct_papers": 4.5,
+        "pct_papers_bioinformatics": 8.4,
+        "pct_papers_biotech": 6.5,
+        "pct_papers_neurobiology": 1.5
+      }
+    },
+    {
+      "id": "sankey_alluvial",
+      "name": "Sankey / alluvial flow",
+      "parent": "omics",
+      "areas": [
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "Sankey",
+        "alluvial",
+        "river plot"
+      ],
+      "image_cues": [
+        "ribbons flowing between columns"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/experimental_design_schematic.md",
+      "frequency": {
+        "pct_main_figs": 0.3,
+        "pct_segments": 0.1,
+        "pct_papers": 1.6,
+        "pct_papers_bioinformatics": 2.7,
+        "pct_papers_biotech": 2.6,
+        "pct_papers_neurobiology": 0.7
+      }
+    },
+    {
+      "id": "structure_model",
+      "name": "3D structure rendering (crystal, cryo-EM, NMR, AlphaFold)",
+      "parent": "structural",
+      "areas": [
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "crystal structure",
+        "cryo-?EM",
+        "cryo-?electron",
+        "\\bstructure of\\b",
+        "ribbon",
+        "cartoon representation",
+        "surface representation",
+        "AlphaFold",
+        "\\bpLDDT\\b",
+        "\\bPAE\\b",
+        "density map",
+        "\\bÅ\\b|angstrom",
+        "PDB",
+        "docking",
+        "molecular dynamics",
+        "\\bRMSD\\b"
+      ],
+      "image_cues": [
+        "ribbon/cartoon/surface rendering of a macromolecule, residue labels, dashed H-bonds, density mesh"
+      ],
+      "guide": "guides/structure_model.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 2.4,
+        "pct_segments": 0.9,
+        "pct_papers": 10.9,
+        "pct_papers_bioinformatics": 10.1,
+        "pct_papers_biotech": 20.8,
+        "pct_papers_neurobiology": 9.7
+      }
+    },
+    {
+      "id": "cryoem_validation",
+      "name": "Cryo-EM processing and validation (FSC, local resolution, 2D classes)",
+      "parent": "structure_model",
+      "areas": [
+        "biotech"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "\\bFSC\\b",
+        "Fourier shell",
+        "local resolution",
+        "2D class",
+        "particle",
+        "gold-?standard",
+        "angular distribution"
+      ],
+      "image_cues": [
+        "FSC curves crossing 0.143; rainbow local-resolution maps; 2D class average gallery"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/structure_model.md",
+      "frequency": {
+        "pct_main_figs": 0.6,
+        "pct_segments": 0.2,
+        "pct_papers": 2.4,
+        "pct_papers_bioinformatics": 1.7,
+        "pct_papers_biotech": 3.9,
+        "pct_papers_neurobiology": 2.6
+      }
+    },
+    {
+      "id": "domain_architecture",
+      "name": "Domain / construct architecture diagram",
+      "parent": "structural",
+      "areas": [
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "domain (architecture|organi[sz]ation|structure)",
+        "schematic of (the )?(protein|construct)",
+        "schematic of (the )?constructs?",
+        "truncation",
+        "plasmid",
+        "vector map",
+        "targeting strategy",
+        "knock-?in allele",
+        "\\bexons?\\b"
+      ],
+      "image_cues": [
+        "horizontal bars with coloured domains and residue numbers; plasmid maps; allele diagrams"
+      ],
+      "guide": null,
+      "fallback_guide": "guides/experimental_design_schematic.md",
+      "frequency": {
+        "pct_main_figs": 3.2,
+        "pct_segments": 1.3,
+        "pct_papers": 10.6,
+        "pct_papers_bioinformatics": 8.8,
+        "pct_papers_biotech": 36.4,
+        "pct_papers_neurobiology": 7.5
+      }
+    },
+    {
+      "id": "experimental_design_schematic",
+      "name": "Experimental design / workflow schematic",
+      "parent": "schematics",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "schemati[cs]",
+        "experimental (design|paradigm|timeline|strategy|setup|scheme)",
+        "workflow",
+        "overview",
+        "pipeline",
+        "timeline",
+        "illustration",
+        "cartoon",
+        "diagram",
+        "strategy"
+      ],
+      "image_cues": [
+        "icons of mice/dishes/cells, arrows, timeline bars with day labels"
+      ],
+      "guide": "guides/experimental_design_schematic.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 33.2,
+        "pct_segments": 11.4,
+        "pct_papers": 80.0,
+        "pct_papers_bioinformatics": 76.0,
+        "pct_papers_biotech": 77.9,
+        "pct_papers_neurobiology": 83.0
+      }
+    },
+    {
+      "id": "model_pathway_schematic",
+      "name": "Mechanistic model / pathway schematic",
+      "parent": "schematics",
+      "areas": [
+        "neurobiology",
+        "biotech",
+        "bioinformatics"
+      ],
+      "aliases": [],
+      "caption_cues": [
+        "(proposed|working|summary|graphical|schematic|mechanistic|hypothetical) model",
+        "model (depicting|illustrating|summari[sz]ing|of how)",
+        "pathway (schematic|diagram|model)",
+        "schematic of (the )?(proposed )?mechanism",
+        "BioRender"
+      ],
+      "image_cues": [
+        "arrows and blunt arrows between proteins, membrane drawings, last panel of last figure"
+      ],
+      "guide": "guides/model_pathway_schematic.md",
+      "fallback_guide": null,
+      "frequency": {
+        "pct_main_figs": 3.1,
+        "pct_segments": 0.9,
+        "pct_papers": 10.5,
+        "pct_papers_bioinformatics": 11.1,
+        "pct_papers_biotech": 22.1,
+        "pct_papers_neurobiology": 8.1
+      }
+    }
+  ]
+}

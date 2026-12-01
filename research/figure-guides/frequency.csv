@@ -1,0 +1,75 @@
+id,name,parent,has_guide,pct_main_figs,pct_segments,pct_papers,pct_papers_bioinformatics,pct_papers_biotech,pct_papers_neurobiology
+bar_dot_plot,Bar / dot plot of group means with statistics,quant_plots,True,59.9,32.7,84.0,64.9,96.1,94.5
+experimental_design_schematic,Experimental design / workflow schematic,schematics,True,33.2,11.4,80.0,76.0,77.9,83.0
+fluorescence_microscopy,Fluorescence / confocal microscopy (incl. immunofluorescence),imaging,True,22.7,9.4,45.1,16.9,64.9,60.1
+scatter_correlation,Scatter plot / correlation / regression,quant_plots,True,17.4,6.6,52.5,52.4,41.6,54.4
+box_violin_plot,Box / violin plot (distribution comparison),quant_plots,False,15.5,5.6,42.9,45.9,46.8,40.3
+heatmap,Heatmap (expression / clustered matrix),omics,True,12.0,3.9,40.0,51.0,45.5,31.9
+line_timecourse,Line plot / time course,quant_plots,False,9.3,3.3,30.0,12.2,37.7,40.3
+extracellular_spiking,Extracellular units: rasters and PSTHs,neuro_phys_behav,True,7.8,3.2,18.7,3.7,1.3,31.5
+patch_clamp,Patch-clamp / intracellular electrophysiology traces,neuro_phys_behav,True,7.7,4.5,19.3,2.0,14.3,31.5
+behavior_assay,Behavioural assay results,neuro_phys_behav,True,7.3,3.1,21.8,3.4,2.6,37.0
+dimred_embedding,UMAP / t-SNE embedding,omics,True,6.7,2.5,20.3,38.2,9.1,10.6
+neuroanatomy_tracing,Neuroanatomical tracing and whole-brain imaging,imaging,False,6.5,2.3,20.3,6.1,9.1,31.5
+embryo_organism_imaging,"Whole-organism imaging (embryo, zebrafish, worm, fly, plant)",imaging,False,6.3,2.9,15.7,14.5,18.2,16.1
+histogram_density,Histogram / density distribution,quant_plots,False,6.2,2.1,23.8,15.2,14.3,31.1
+roc_benchmark,ROC / PR curves and method benchmarks,omics,True,6.2,2.2,21.5,32.4,9.1,16.5
+calcium_imaging,"Calcium imaging (ΔF/F traces, ROI maps)",neuro_phys_behav,True,6.0,2.6,16.8,3.4,5.2,27.5
+enrichment_plot,Gene-set / pathway enrichment plot,omics,True,5.9,2.1,22.4,30.1,40.3,14.3
+western_blot,Western blot / immunoblot,gels_blots,True,5.6,3.0,13.9,3.7,57.1,13.2
+field_potential_eeg,LFP / EEG / oscillations / spectrogram,neuro_phys_behav,False,5.3,2.5,12.1,3.0,0.0,20.0
+opto_chemogenetic,Opto-/chemogenetic manipulation result,neuro_phys_behav,False,5.0,2.9,12.3,3.0,0.0,20.5
+marker_dotplot,Single-cell marker dot plot / feature plot,omics,False,4.9,1.8,16.3,28.0,14.3,9.0
+colocalization,Co-localization analysis,fluorescence_microscopy,False,4.7,1.7,18.7,16.2,24.7,19.4
+histology_ihc,Histology and immunohistochemistry (brightfield),imaging,True,4.7,1.7,16.9,17.9,9.1,17.6
+flow_cytometry,"Flow cytometry (gating, dot plots, histograms)",cell_mol_assays,True,4.3,1.6,14.8,13.9,39.0,11.2
+genome_browser_track,Genome browser tracks (ChIP/ATAC/RNA coverage),omics,True,4.3,1.7,15.4,23.3,16.9,9.9
+population_decoding,Population dynamics / decoding / dimensionality reduction of neural data,neuro_phys_behav,False,4.2,1.6,14.3,16.2,3.9,14.8
+venn_upset,Venn / UpSet overlap diagram,omics,False,4.2,1.4,18.1,20.6,18.2,16.5
+trajectory_pseudotime,Trajectory / pseudotime / RNA velocity,omics,False,4.1,1.6,15.4,17.9,11.7,14.3
+spatial_omics_map,Spatial transcriptomics / spatial omics map,omics,False,4.1,1.7,10.8,28.4,0.0,1.1
+in_situ_hybridization,"In situ hybridization (ISH, smFISH, RNAscope, HCR)",imaging,False,3.8,1.5,12.3,12.2,3.9,13.9
+viability_proliferation,Cell viability / proliferation / cytotoxicity,cell_mol_assays,False,3.6,1.5,10.9,8.1,40.3,7.7
+mass_spec,Mass spectrometry / proteomics plots,cell_mol_assays,False,3.5,1.4,12.9,9.1,27.3,13.0
+hic_contact_map,Hi-C / chromatin contact map,omics,False,3.5,2.0,11.4,14.2,6.5,10.4
+stacked_composition,Stacked bar / pie / composition (proportions),quant_plots,False,3.4,1.1,13.3,19.6,16.9,8.6
+network_graph,"Network graph (PPI, GRN, co-expression)",omics,False,3.4,1.1,14.4,19.6,20.8,9.9
+domain_architecture,Domain / construct architecture diagram,structural,False,3.2,1.3,10.6,8.8,36.4,7.5
+model_pathway_schematic,Mechanistic model / pathway schematic,schematics,True,3.1,0.9,10.5,11.1,22.1,8.1
+sequence_alignment,Multiple sequence alignment,omics,False,3.0,1.1,11.4,14.2,9.1,9.9
+qpcr,RT-qPCR relative expression,cell_mol_assays,True,2.9,1.1,9.7,6.1,32.5,8.1
+phylogenetic_tree,Phylogenetic / dendrogram tree,omics,True,2.7,0.9,9.3,10.8,10.4,8.1
+live_imaging,Live-cell / time-lapse imaging,fluorescence_microscopy,False,2.5,0.8,8.3,2.4,11.7,11.7
+pca_plot,PCA / MDS ordination,omics,False,2.4,0.8,10.5,10.8,10.4,10.4
+manhattan_plot,"Manhattan / QQ plot (GWAS, QTL)",omics,False,2.4,0.9,7.4,18.6,2.6,0.9
+structure_model,"3D structure rendering (crystal, cryo-EM, NMR, AlphaFold)",structural,True,2.4,0.9,10.9,10.1,20.8,9.7
+cumulative_distribution,Cumulative distribution (CDF) plot,quant_plots,False,2.3,0.8,9.4,3.7,2.6,14.3
+co_ip_pulldown,Co-immunoprecipitation / pull-down,western_blot,True,2.0,1.1,6.9,1.0,32.5,6.4
+tuning_maps,Tuning curves / receptive fields / place maps,neuro_phys_behav,False,2.0,0.8,6.8,3.0,5.2,9.5
+volcano_plot,Volcano plot,omics,True,1.9,0.6,9.2,8.8,20.8,7.5
+sequence_logo,Sequence logo / motif,omics,False,1.9,0.7,8.5,9.8,14.3,6.6
+electron_microscopy,"Electron microscopy (TEM/SEM, immuno-EM)",imaging,False,1.8,0.7,6.4,0.3,7.8,10.1
+crispr_screen,Pooled CRISPR / genetic screen ranking,cell_mol_assays,True,1.8,0.6,8.0,6.1,19.5,7.3
+dose_response,Dose-response / concentration-response curve,quant_plots,True,1.7,0.7,5.9,2.4,16.9,6.4
+crispr_editing_outcome,"Genome-editing outcome (indel %, editing efficiency, off-target)",cell_mol_assays,False,1.7,0.7,5.4,8.8,22.1,0.4
+immunoassay_elisa,ELISA / cytokine / immunoassay,cell_mol_assays,False,1.4,0.5,6.2,4.4,22.1,4.6
+macroscopic_imaging,"Macroscopic / in vivo imaging (gross, bioluminescence, MRI)",imaging,False,1.2,0.4,5.3,2.0,7.8,7.0
+cluster_composition,Cell-type composition / differential abundance,omics,False,1.2,0.4,4.1,8.8,2.6,1.3
+kaplan_meier,Survival / Kaplan-Meier curve,quant_plots,True,1.1,0.4,4.0,4.1,18.2,1.5
+forest_plot,Forest plot (effect sizes with CIs),quant_plots,False,1.1,0.3,4.1,7.4,6.5,1.5
+metaplot_profile,Aggregate profile / metaplot / tornado plot,genome_browser_track,False,1.1,0.3,4.2,7.4,7.8,1.5
+genomic_circos_karyogram,Circos / karyogram / genome-wide variant landscape,omics,False,1.1,0.4,4.5,8.4,6.5,1.5
+correlation_matrix,Correlation / similarity matrix,heatmap,False,1.0,0.3,4.6,4.7,1.3,5.1
+nucleic_acid_gel,"Nucleic-acid gel (agarose/PAGE, PCR, Northern, Southern, EMSA)",gels_blots,False,0.9,0.4,5.0,6.4,19.5,1.5
+reporter_assay,"Reporter assay (luciferase, GFP reporter)",cell_mol_assays,False,0.8,0.3,2.1,2.4,7.8,0.9
+binding_kinetics,"Binding / biophysical assay (SPR, BLI, ITC, MST, FP)",cell_mol_assays,False,0.8,0.4,3.0,1.0,10.4,3.1
+super_resolution,Super-resolution / expansion microscopy,fluorescence_microscopy,False,0.6,0.2,2.1,2.0,2.6,2.0
+cryoem_validation,"Cryo-EM processing and validation (FSC, local resolution, 2D classes)",structure_model,False,0.6,0.2,2.4,1.7,3.9,2.6
+kymograph,Kymograph,live_imaging,False,0.5,0.2,1.6,0.0,0.0,2.9
+in_vivo_tumor_growth,In vivo tumour growth / xenograft,cell_mol_assays,False,0.5,0.2,1.6,1.0,13.0,0.0
+fiber_photometry,Fiber photometry,neuro_phys_behav,False,0.5,0.2,2.3,0.0,0.0,4.2
+sankey_alluvial,Sankey / alluvial flow,omics,False,0.3,0.1,1.6,2.7,2.6,0.7
+protein_gel_stain,"Protein gel stain (Coomassie, silver, in-gel fluorescence)",gels_blots,False,0.2,0.1,0.8,0.0,9.1,0.0
+migration_invasion,Migration / invasion / wound healing,cell_mol_assays,False,0.2,0.1,1.0,0.3,3.9,0.9
+enzyme_activity,Enzyme activity / kinetics,cell_mol_assays,False,0.2,0.1,0.8,1.0,3.9,0.2
+ma_plot,MA plot / mean-difference plot,omics,False,0.1,0.0,0.5,0.3,2.6,0.2

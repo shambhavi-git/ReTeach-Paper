@@ -1,0 +1,127 @@
+doi	source	title	year	cited_in
+10.1002/1097-0320(20011101)45:3<194::AID-CYTO1163>3.0.CO;2-C	CROSSREF	Spectral compensation for flow cytometry: visualization artifacts, limitations, and caveats	2001	flow_cytometry.md
+10.1016/S1535-6108(02)00133-2	CROSSREF	Can a biologist fix a radio? Or, what I learned while studying apoptosis	2002	model_pathway_schematic.md
+10.1016/0076-6879(92)07008-C	CROSSREF	Correction for liquid junction potentials in patch clamp experiments	1992	patch_clamp.md
+10.1016/S0140-6736(86)90837-8	CROSSREF	Statistical methods for assessing agreement between two methods of clinical measurement	1986	scatter_correlation.md
+10.1371/journal.pbio.1002128	EPMC	Beyond bar and line graphs: time for a new data presentation paradigm.	2015	bar_dot_plot.md
+10.1083/jcb.202001064	EPMC	SuperPlots: Communicating reproducibility and variability in cell biology.	2020	bar_dot_plot.md,fluorescence_microscopy.md
+10.1083/jcb.200611141	EPMC	Error bars in experimental biology.	2007	bar_dot_plot.md
+10.1186/1471-2202-11-5	EPMC	The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis?	2010	bar_dot_plot.md,calcium_imaging.md,experimental_design_schematic.md,patch_clamp.md
+10.1038/nn.3648	CROSSREF	A solution to dependency: using multilevel analysis to accommodate nested data	2014	bar_dot_plot.md,calcium_imaging.md,extracellular_spiking.md,patch_clamp.md,scatter_correlation.md
+10.1038/nn.2886	EPMC	Erroneous analyses of interactions in neuroscience: a problem of significance.	2011	bar_dot_plot.md,behavior_assay.md
+10.1198/000313006X152649	CROSSREF	The Difference Between “Significant” and “Not Significant” is not Itself Statistically Significant	2006	bar_dot_plot.md
+10.1038/nrn3475	EPMC	Power failure: why small sample size undermines the reliability of neuroscience.	2013	bar_dot_plot.md,behavior_assay.md
+10.1371/journal.pbio.3000410	EPMC	The ARRIVE guidelines 2.0: Updated guidelines for reporting animal research.	2020	bar_dot_plot.md,behavior_assay.md,experimental_design_schematic.md,histology_ihc.md,kaplan_meier.md
+10.7554/eLife.48175	EPMC	Ten common statistical mistakes to watch out for when writing or reviewing a manuscript.	2019	bar_dot_plot.md,scatter_correlation.md
+10.1126/science.284.5420.1670	EPMC	Genetics of mouse behavior: interactions with laboratory environment.	1999	behavior_assay.md
+10.1038/nprot.2006.116	EPMC	Morris water maze: procedures for assessing spatial and related forms of learning and memory.	2006	behavior_assay.md
+10.1016/j.neuron.2016.12.041	EPMC	Neuroscience Needs Behavior: Correcting a Reductionist Bias.	2017	behavior_assay.md
+10.1038/s41593-018-0209-y	EPMC	DeepLabCut: markerless pose estimation of user-defined body parts with deep learning.	2018	behavior_assay.md
+10.1016/j.neubiorev.2010.07.002	EPMC	Sex bias in neuroscience and biomedical research.	2011	behavior_assay.md
+10.1038/nature12354	EPMC	Ultrasensitive fluorescent proteins for imaging neuronal activity.	2013	calcium_imaging.md
+10.1101/061507	EPMC	Suite2p: beyond 10,000 neurons with standard two-photon microscopy	2016	calcium_imaging.md
+10.1016/j.neuron.2015.11.037	EPMC	Simultaneous Denoising, Deconvolution, and Demixing of Calcium Imaging Data.	2016	calcium_imaging.md
+10.1016/j.conb.2018.11.005	EPMC	Computational processing of neural recordings from calcium imaging data.	2019	calcium_imaging.md
+10.7554/eLife.51675	EPMC	Relationship between simultaneously recorded spiking activity and fluorescence signal in GCaMP6 transgenic mice.	2021	calcium_imaging.md
+10.1038/nn.2303	EPMC	Circular analysis in systems neuroscience: the dangers of double dipping.	2009	calcium_imaging.md,extracellular_spiking.md,heatmap.md,scatter_correlation.md
+10.1128/mr.59.1.94-123.1995	EPMC	Protein-protein interactions: methods for detection and analysis.	1995	co_ip_pulldown.md
+10.1038/nmeth.3995	EPMC	A proposal for validation of antibodies.	2016	co_ip_pulldown.md,fluorescence_microscopy.md,histology_ihc.md,western_blot.md
+10.2144/000113382	EPMC	Antibody validation.	2010	co_ip_pulldown.md,histology_ihc.md
+10.1126/scisignal.2005966	EPMC	An analysis of critical factors for quantitative immunoblotting.	2015	co_ip_pulldown.md,western_blot.md
+10.1186/s13059-014-0554-4	EPMC	MAGeCK enables robust identification of essential  genes from genome-scale CRISPR/Cas9 knockout  screens.	2014	crispr_screen.md
+10.1016/j.cell.2015.11.015	EPMC	High-Resolution CRISPR Screens Reveal Fitness Genes and Genotype-Specific Cancer Liabilities.	2015	crispr_screen.md
+10.1186/s12859-016-1015-8	EPMC	BAGEL: a computational framework for identifying essential genes from pooled library screens.	2016	crispr_screen.md
+10.1038/nrg.2017.97	EPMC	Am I ready for CRISPR? A user's guide to genetic screens.	2018	crispr_screen.md
+10.1158/2159-8290.CD-16-0154	EPMC	Genomic Copy Number Dictates a Gene-Independent Cell Response to CRISPR/Cas9 Targeting.	2016	crispr_screen.md
+10.1158/2159-8290.CD-16-0178	EPMC	CRISPR Screens Provide a Comprehensive Assessment of Cancer Vulnerabilities but Generate False-Positive Hits for Highly Amplified Genomic Regions.	2016	crispr_screen.md
+10.1038/ng.3984	EPMC	Computational correction of copy number effect improves specificity of CRISPR-Cas9 essentiality screens in cancer cells.	2017	crispr_screen.md
+10.1038/s43586-021-00093-4	CROSSREF	High-content CRISPR screening	2022	crispr_screen.md
+10.1038/nbt.4314	EPMC	Dimensionality reduction for visualizing single-cell data using UMAP.	2018	dimred_embedding.md
+10.1038/s41467-019-13056-x	EPMC	The art of using t-SNE for single-cell transcriptomics.	2019	dimred_embedding.md
+10.1371/journal.pcbi.1011288	EPMC	The specious art of single-cell genomics.	2023	dimred_embedding.md
+10.15252/msb.20188746	CROSSREF	Current best practices in single‐cell RNA‐seq analysis: a tutorial	2019	dimred_embedding.md
+10.1038/s41576-023-00586-w	EPMC	Best practices for single-cell analysis across modalities.	2023	dimred_embedding.md
+10.1038/s41467-021-25960-2	EPMC	Confronting false discoveries in single-cell differential expression.	2021	dimred_embedding.md,volcano_plot.md
+10.1002/pst.426	EPMC	Guidelines for accurate EC50/IC50 estimation.	2011	dose_response.md
+10.1124/pr.55.4.4	EPMC	International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology.	2003	dose_response.md
+10.1371/journal.pone.0146021	CROSSREF	Dose-Response Analysis Using R	2015	dose_response.md
+10.1038/nmeth.3853	EPMC	Growth rate inhibition metrics correct for confounders in measuring sensitivity to cancer drugs.	2016	dose_response.md
+10.1073/pnas.0506580102	EPMC	Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles.	2005	enrichment_plot.md
+10.1038/s41596-018-0103-9	EPMC	Pathway enrichment analysis and visualization of omics data using g:Profiler, GSEA, Cytoscape and EnrichmentMap.	2019	enrichment_plot.md
+10.1186/s13059-015-0761-7	EPMC	Multiple sources of bias confound functional enrichment analysis of global -omics data.	2015	enrichment_plot.md
+10.1371/journal.pcbi.1009935	EPMC	Urgent need for consistent standards in functional enrichment analysis.	2022	enrichment_plot.md
+10.1186/gb-2010-11-2-r14	EPMC	Gene ontology analysis for RNA-seq: accounting for selection bias.	2010	enrichment_plot.md
+10.1093/nar/gkn923	EPMC	Bioinformatics enrichment tools: paths toward the comprehensive functional analysis of large gene lists.	2009	enrichment_plot.md
+10.1073/pnas.2103238118	EPMC	The MDAR (Materials Design Analysis Reporting) Framework for transparent reporting in the life sciences.	2021	experimental_design_schematic.md,model_pathway_schematic.md,western_blot.md
+10.1038/nrg2825	EPMC	Tackling the widespread and critical impact of batch effects in high-throughput data.	2010	experimental_design_schematic.md
+10.1371/journal.pbio.3001161	EPMC	Creating clear and informative image-based figures for scientific publications.	2021	experimental_design_schematic.md,fluorescence_microscopy.md,model_pathway_schematic.md
+10.1152/jn.00648.2004	EPMC	Statistical issues in the analysis of neuronal data.	2005	extracellular_spiking.md
+10.1523/JNEUROSCI.0971-11.2011	EPMC	Quality metrics to accompany spike sorting of extracellular signals.	2011	extracellular_spiking.md
+10.1038/nn.4365	EPMC	Improving data quality in neuronal population recordings.	2016	extracellular_spiking.md
+10.1038/nature24636	EPMC	Fully integrated silicon probes for high-density recording of neural activity.	2017	extracellular_spiking.md
+10.1002/eji.201970107	EPMC	Guidelines for the use of flow cytometry and cell sorting in immunological studies (second edition).	2019	flow_cytometry.md
+10.1002/cyto.a.20623	EPMC	MIFlowCyt: the minimum information about a Flow Cytometry Experiment.	2008	flow_cytometry.md
+10.1002/cyto.a.20333	EPMC	Flow cytometry controls, instrument setup, and the determination of positivity.	2006	flow_cytometry.md
+10.1091/mbc.E17-05-0276	EPMC	A beginner's guide to rigor and reproducibility in fluorescence imaging experiments.	2018	fluorescence_microscopy.md
+10.1038/s41596-020-0313-9	EPMC	Tutorial: guidance for quantitative confocal microscopy.	2020	fluorescence_microscopy.md
+10.1083/jcb.200507103	EPMC	Seeing is believing? A beginners' guide to practical pitfalls in image acquisition.	2006	fluorescence_microscopy.md
+10.1371/journal.pbio.3002167	EPMC	A biologist's guide to planning and performing quantitative bioimaging experiments.	2023	fluorescence_microscopy.md
+10.1083/jcb.200406019	EPMC	What's in a picture? The temptation of image manipulation.	2004	fluorescence_microscopy.md,western_blot.md
+10.1101/gr.136184.111	EPMC	ChIP-seq guidelines and practices of the ENCODE and modENCODE consortia.	2012	genome_browser_track.md
+10.1038/nbt.1754	EPMC	Integrative genomics viewer.	2011	genome_browser_track.md
+10.1038/s41598-019-45839-z	CROSSREF	The ENCODE Blacklist: Identification of Problematic Regions of the Genome	2019	genome_browser_track.md
+10.1016/j.celrep.2014.10.018	EPMC	Quantitative ChIP-Seq normalization reveals global modulation of the epigenome.	2014	genome_browser_track.md
+10.1093/nar/gkw257	EPMC	deepTools2: a next generation web server for deep-sequencing data analysis.	2016	genome_browser_track.md
+10.1101/gr.229102	EPMC	The human genome browser at UCSC.	2002	genome_browser_track.md
+10.1038/nmeth.1902	EPMC	Points of View: Heat maps	2012	heatmap.md
+10.1198/tas.2009.0033	CROSSREF	The History of the Cluster Heat Map	2009	heatmap.md
+10.1038/s41467-020-19160-7	EPMC	The misuse of colour in science communication.	2020	heatmap.md
+10.1093/bioinformatics/btl117	EPMC	Pvclust: an R package for assessing the uncertainty in hierarchical clustering.	2006	heatmap.md
+10.1186/s13000-014-0221-9	EPMC	Different approaches for interpretation and reporting of immunohistochemistry analysis results in the bone tissue - a review.	2014	histology_ihc.md
+10.1177/0300985813485099	EPMC	Principles for valid histopathologic scoring in research.	2013	histology_ihc.md
+10.1111/j.1365-2559.2006.02513.x	EPMC	Quantification of immunohistochemistry--issues concerning methods, utility and semiquantitative assessment II.	2006	histology_ihc.md
+10.1016/j.neuroscience.2004.08.050	EPMC	Design-based stereology in neuroscience.	2005	histology_ihc.md
+10.1016/j.otohns.2010.05.007	EPMC	A practical guide to understanding Kaplan-Meier curves.	2010	kaplan_meier.md
+10.1136/bmjopen-2019-030215	EPMC	Proposals on Kaplan-Meier plots in medical research and a survey of stakeholder views: KMunicate.	2019	kaplan_meier.md
+10.1136/bmj.328.7447.1073	EPMC	The logrank test.	2004	kaplan_meier.md
+10.1093/jnci/86.11.829	EPMC	Dangers of using "optimal" cutpoints in the evaluation of prognostic factors.	1994	kaplan_meier.md
+10.1038/nbt.1558	EPMC	The Systems Biology Graphical Notation.	2009	model_pathway_schematic.md
+10.1007/BF00656997	EPMC	Improved patch-clamp techniques for high-resolution current recording from cells and cell-free membrane patches.	1981	patch_clamp.md
+10.1146/annurev.physiol.64.092501.114547	EPMC	Short-term synaptic plasticity.	2002	patch_clamp.md
+10.1038/nrg3186	EPMC	Molecular phylogenetics: principles and practice.	2012	phylogenetic_tree.md
+10.1126/science.1117727	EPMC	Evolution. The tree-thinking challenge.	2005	phylogenetic_tree.md
+10.1007/s12052-008-0035-x	CROSSREF	Understanding Evolutionary Trees	2008	phylogenetic_tree.md
+10.1002/bies.20794	EPMC	Tree thinking for all biology: the problem with reading phylogenies as ladders of progress.	2008	phylogenetic_tree.md
+10.1111/j.1558-5646.1985.tb00420.x	EPMC	CONFIDENCE LIMITS ON PHYLOGENIES: AN APPROACH USING THE BOOTSTRAP.	1985	phylogenetic_tree.md
+10.1093/molbev/msx281	EPMC	UFBoot2: Improving the Ultrafast Bootstrap Approximation.	2018	phylogenetic_tree.md
+10.1038/nmeth.4285	EPMC	ModelFinder: fast model selection for accurate phylogenetic estimates.	2017	phylogenetic_tree.md
+10.1093/sysbio/46.3.523	CROSSREF	Gene Trees in Species Trees	1997	phylogenetic_tree.md
+10.1111/j.1096-0031.2005.00059.x	CROSSREF	A review of long‐branch attraction	2005	phylogenetic_tree.md
+10.1373/clinchem.2008.112797	EPMC	The MIQE guidelines: minimum information for publication of quantitative real-time PCR experiments.	2009	qpcr.md
+10.1006/meth.2001.1262	EPMC	Analysis of relative gene expression data using real-time quantitative PCR and the 2(-Delta Delta C(T)) Method.	2001	qpcr.md
+10.1186/gb-2002-3-7-research0034	EPMC	Accurate normalization of real-time quantitative RT-PCR data by geometric averaging of multiple internal control genes.	2002	qpcr.md
+10.1016/j.tibtech.2018.12.002	EPMC	The Ultimate qPCR Experiment: Producing Publication Quality, Reproducible Data the First Time.	2019	qpcr.md
+10.1371/journal.pone.0118432	EPMC	The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets.	2015	roc_benchmark.md
+10.1186/s13059-019-1738-8	EPMC	Essential guidelines for computational method benchmarking.	2019	roc_benchmark.md
+10.1038/s41592-021-01205-4	EPMC	DOME: recommendations for supervised machine learning validation in biology.	2021	roc_benchmark.md
+10.1016/j.patter.2023.100804	EPMC	Leakage and the reproducibility crisis in machine-learning-based science.	2023	roc_benchmark.md
+10.1038/s41576-021-00434-9	EPMC	Navigating the pitfalls of applying machine learning in genomics.	2022	roc_benchmark.md
+10.1038/msb.2011.70	EPMC	The self-assessment trap: can we all be better than average?	2011	roc_benchmark.md
+10.1038/s41580-021-00407-0	EPMC	A guide to machine learning for biologists.	2022	roc_benchmark.md
+10.1038/nmeth.3587	EPMC	Association, correlation  and causation.	2015	scatter_correlation.md
+10.1080/00031305.1973.10478966	CROSSREF	Graphs in Statistical Analysis	1973	scatter_correlation.md
+10.1093/ije/dyh299	EPMC	Regression to the mean: what it is and how to deal with it.	2005	scatter_correlation.md
+10.1111/j.1742-4658.2007.06178.x	EPMC	Protein crystallography for non-crystallographers, or how to get the best (but not more) from published macromolecular structures.	2008	structure_model.md
+10.1016/j.str.2011.12.014	EPMC	Outcome of the first electron microscopy validation task force meeting.	2012	structure_model.md
+10.1016/j.jmb.2003.07.013	EPMC	Optimal determination of particle orientation, absolute hand, and contrast loss in single-particle electron cryomicroscopy.	2003	structure_model.md
+10.1038/355472a0	EPMC	Free R value: a novel statistical quantity for assessing the accuracy of crystal structures.	1992	structure_model.md
+10.1016/j.str.2017.10.009	EPMC	Validation of Structures in the Protein Data Bank.	2017	structure_model.md
+10.1038/s41586-021-03819-2	EPMC	Highly accurate protein structure prediction with AlphaFold.	2021	structure_model.md
+10.1038/s41592-023-02087-4	EPMC	AlphaFold predictions are valuable hypotheses and accelerate but do not replace experimental structure determination.	2024	structure_model.md
+10.1142/S0219720012310038	EPMC	Volcano plots in analyzing differential expressions with mRNA microarrays.	2012	volcano_plot.md
+10.1186/s13059-014-0550-8	EPMC	Moderated estimation of fold change and  dispersion for RNA-seq data with DESeq2.	2014	volcano_plot.md
+10.1111/j.2517-6161.1995.tb02031.x	CROSSREF	Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing	1995	volcano_plot.md
+10.1093/bioinformatics/bty895	EPMC	Heavy-tailed prior distributions for sequence count data: removing the noise and preserving large differences.	2019	volcano_plot.md
+10.1016/j.ab.2020.113608	EPMC	A systematic approach to quantitative Western blot analysis.	2020	western_blot.md
+10.1155/2014/361590	EPMC	The design of a quantitative western blot experiment.	2014	western_blot.md
+10.1128/mBio.00809-16	EPMC	The Prevalence of Inappropriate Image Duplication in Biomedical Research Publications.	2016	western_blot.md

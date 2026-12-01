@@ -1,0 +1,120 @@
+weissgerber2015	OK	Beyond bar and line graphs: time for a new data presentation paradigm.	Weissgerber TL, Milic NM, Winham SJ, Garovic VD.	PLoS Biol	2015	10.1371/journal.pbio.1002128	PMC4406565
+lord2020	OK	SuperPlots: Communicating reproducibility and variability in cell biology.	Lord SJ, Velle KB, Mullins RD, Fritz-Laylin LK.	J Cell Biol	2020	10.1083/jcb.202001064	PMC7265319
+cumming2007	OK	Error bars in experimental biology.	Cumming G, Fidler F, Vaux DL.	J Cell Biol	2007	10.1083/jcb.200611141	PMC2064100
+lazic2010	OK	The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis?	Lazic SE.	BMC Neurosci	2010	10.1186/1471-2202-11-5	PMC2817684
+aarts2014	OK	A solution to dependency: using multilevel analysis to accommodate nested data.	Aarts E, Verhage M, Veenvliet JV, Dolan CV, van der Sluis S.	Nat Neurosci	2014	10.1038/nn.3648	
+arrive2020	OK	The ARRIVE guidelines 2.0: Updated guidelines for reporting animal research.	Percie du Sert N, Hurst V, Ahluwalia A, Alam S, Avey MT, Bak	J Cereb Blood Flow Metab	2020	10.1177/0271678x20943823	PMC7430098
+mdar2021	OK	The MDAR (Materials Design Analysis Reporting) Framework for transparent reporting in the life sciences.	Macleod M, Collings AM, Graf C, Kiermer V, Mellor D, Swamina	Proc Natl Acad Sci U S A	2021	10.1073/pnas.2103238118	PMC8092464
+krzywinski_box	OK	Visualizing samples with box plots.	Krzywinski M, Altman N.	Nat Methods	2014	10.1038/nmeth.2813	
+altman_corr	OK	Autoimmunity and cardiac arrhythmias in endemic pemphigus foliaceus-Association, correlation, or causation?	Lee HC, Melduni RM.	Heart Rhythm	2018	10.1016/j.hrthm.2018.01.023	PMC6309440
+lever_pca	OK	Principal component analysis for body condition of Anatolian water buffaloes.	Şahin O, Yılmaz İ, Kaygısız A.	Arch Anim Breed	2026	10.5194/aab-69-633-2026	PMC13752380
+janes2015	OK	An analysis of critical factors for quantitative immunoblotting.	Janes KA.	Sci Signal	2015	10.1126/scisignal.2005966	PMC4401487
+taylor2014	OK	The design of a quantitative western blot experiment.	Taylor SC, Posch A.	Biomed Res Int	2014	10.1155/2014/361590	PMC3971489
+pillai2020	OK	A systematic approach to quantitative Western blot analysis.	Pillai-Kastoori L, Schutz-Geschwender AR, Harford JA.	Anal Biochem	2020	10.1016/j.ab.2020.113608	
+bik2016	OK	The Prevalence of Inappropriate Image Duplication in Biomedical Research Publications.	Bik EM, Casadevall A, Fang FC.	mBio	2016	10.1128/mbio.00809-16	PMC4941872
+rossner2004	OK	What's in a picture? The temptation of image manipulation.	Rossner M, Yamada KM.	J Cell Biol	2004	10.1083/jcb.200406019	PMC2172141
+ghosh2014	OK	The necessity of and strategies for improving confidence in the accuracy of western blots.	Ghosh R, Ghosh R, Gilda JE, Gomes AV.	Expert Rev Proteomics	2014	10.1586/14789450.2014.939635	PMC4791038
+bustin2009	OK	The MIQE guidelines: minimum information for publication of quantitative real-time PCR experiments.	Bustin SA, Benes V, Garson JA, Hellemans J, Huggett J, Kubis	Clin Chem	2009	10.1373/clinchem.2008.112797	
+livak2001	OK	Analysis of relative gene expression data using real-time quantitative PCR and the 2(-Delta Delta C(T)) Method.	Livak KJ, Schmittgen TD.	Methods	2001	10.1006/meth.2001.1262	
+vandesompele2002	OK	Accurate normalization of real-time quantitative RT-PCR data by geometric averaging of multiple internal control genes.	Vandesompele J, De Preter K, Pattyn F, Poppe B, Van Roy N, D	Genome Biol	2002	10.1186/gb-2002-3-7-research0034	PMC126239
+cossarizza2019	OK	Guidelines for the use of flow cytometry and cell sorting in immunological studies (second edition).	Cossarizza A, Chang HD, Radbruch A, Acs A, Adam D, Adam-Klag	Eur J Immunol	2019	10.1002/eji.201970107	PMC7350392
+lee2008miflow	OK	MIFlowCyt: the minimum information about a Flow Cytometry Experiment.	Lee JA, Spidlen J, Boyce K, Cai J, Crosbie N, Dalphin M, Fur	Cytometry A	2008	10.1002/cyto.a.20623	PMC2773297
+maecker2006	OK	Selecting fluorochrome conjugates for maximum sensitivity.	Maecker HT, Frey T, Nomura LE, Trotter J.	Cytometry A	2004	10.1002/cyto.a.20092	
+roederer2001	OK	Spectral compensation for flow cytometry: visualization artifacts, limitations, and caveats.	Roederer M.	Cytometry	2001	10.1002/1097-0320(20011101)45:3<194::aid-cyto1163>3.0.co;2-c	
+lee_kitaoka2018	OK	A beginner's guide to rigor and reproducibility in fluorescence imaging experiments.	Lee JY, Kitaoka M.	Mol Biol Cell	2018	10.1091/mbc.e17-05-0276	PMC6080651
+jonkman2020	OK	Tutorial: guidance for quantitative confocal microscopy.	Jonkman J, Brown CM, Wright GD, Anderson KI, North AJ.	Nat Protoc	2020	10.1038/s41596-020-0313-9	
+aaron2018	OK	Image co-localization - co-occurrence versus correlation.	Aaron JS, Taylor AB, Chew TL.	J Cell Sci	2018	10.1242/jcs.211847	
+dunn2011	OK	A practical guide to evaluating colocalization in biological microscopy.	Dunn KW, Kamocka MM, McDonald JH.	Am J Physiol Cell Physiol	2011	10.1152/ajpcell.00462.2010	PMC3074624
+bolte2006	OK	A guided tour into subcellular colocalization analysis in light microscopy.	Bolte S, Cordelières FP.	J Microsc	2006	10.1111/j.1365-2818.2006.01706.x	
+jambor2021	OK	Creating clear and informative image-based figures for scientific publications.	Jambor H, Antonietti A, Alicea B, Audisio TL, Auer S, Bhardw	PLoS Biol	2021	10.1371/journal.pbio.3001161	PMC8041175
+senft2023	OK	A biologist's guide to planning and performing quantitative bioimaging experiments.	Senft RA, Diaz-Rohrer B, Colarusso P, Swift L, Jamali N, Jam	PLoS Biol	2023	10.1371/journal.pbio.3002167	PMC10298797
+north2006	OK	Seeing is believing? A beginners' guide to practical pitfalls in image acquisition.	North AJ.	J Cell Biol	2006	10.1083/jcb.200507103	PMC2063524
+gibson2018	NOT_FOUND	Considerations for the Validation of Immunohistochemistry					
+bordeaux2010	OK	Restoring Trust in Commercial Antibody Validation.	Moroz A, Brooks CL.	Monoclon Antib Immunodiagn Immunother	2026	10.1177/21679436261494899	
+uhlen2016	OK	A proposal for validation of antibodies.	Uhlen M, Bandrowski A, Carr S, Edwards A, Ellenberg J, Lundb	Nat Methods	2016	10.1038/nmeth.3995	PMC10335836
+rich2010	OK	A practical guide to understanding Kaplan-Meier curves.	Rich JT, Neely JG, Paniello RC, Voelker CC, Nussenbaum B, Wa	Otolaryngol Head Neck Surg	2010	10.1016/j.otohns.2010.05.007	PMC3932959
+morris2019	OK	Proposals on Kaplan-Meier plots in medical research and a survey of stakeholder views: KMunicate.	Morris TP, Jarvis CI, Cragg W, Phillips PPJ, Choodari-Oskooe	BMJ Open	2019	10.1136/bmjopen-2019-030215	PMC6773317
+bland_altman_logrank	OK	A Powerful and Self-Adaptive Weighted Logrank Test.	Li Z, Wang X.	Stat Med	2026	10.1002/sim.70390	
+sebaugh2011	OK	Guidelines for accurate EC50/IC50 estimation.	Sebaugh JL.	Pharm Stat	2011	10.1002/pst.426	
+neubig2003	OK	International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology.	Neubig RR, Spedding M, Kenakin T, Christopoulos A, Internati	Pharmacol Rev	2003	10.1124/pr.55.4.4	
+ritz2015	OK	Dose-Response Analysis Using R.	Ritz C, Baty F, Streibig JC, Gerhard D.	PLoS One	2015	10.1371/journal.pone.0146021	PMC4696819
+love2014	OK	Moderated estimation of fold change and  dispersion for RNA-seq data with DESeq2.	Love MI, Huber W, Anders S.	Genome Biol	2014	10.1186/s13059-014-0550-8	PMC4302049
+squair2021	OK	Confronting false discoveries in single-cell differential expression.	Squair JW, Gautier M, Kathe C, Anderson MA, James ND, Hutson	Nat Commun	2021	10.1038/s41467-021-25960-2	PMC8479118
+li2012volcano	OK	Volcano plots in analyzing differential expressions with mRNA microarrays.	Li W.	J Bioinform Comput Biol	2012	10.1142/s0219720012310038	
+gehlenborg2012	OK	Points of View: Heat maps	Gehlenborg N, Wong B.	Nat Methods	2012	10.1038/nmeth.1902	
+wilkinson2009	NOT_FOUND	The history of the cluster heat map					
+becht2019	OK	Dimensionality reduction for visualizing single-cell data using UMAP.	Becht E, McInnes L, Healy J, Dutertre CA, Kwok IWH, Ng LG, G	Nat Biotechnol	2018	10.1038/nbt.4314	
+kobak2019	OK	The art of using t-SNE for single-cell transcriptomics.	Kobak D, Berens P.	Nat Commun	2019	10.1038/s41467-019-13056-x	PMC6882829
+chari2023	OK	Correction: The specious art of single-cell genomics.	PLOS Computational Biology Staff.	PLoS Comput Biol	2025	10.1371/journal.pcbi.1013655	PMC12585010
+luecken2019	OK	Current best practices in single-cell RNA-seq analysis: a tutorial.	Luecken MD, Theis FJ.	Mol Syst Biol	2019	10.15252/msb.20188746	PMC6582955
+heumos2023	OK	Best practices for single-cell analysis across modalities.	Heumos L, Schaar AC, Lance C, Litinetskaya A, Drost F, Zappi	Nat Rev Genet	2023	10.1038/s41576-023-00586-w	PMC10066026
+subramanian2005	OK	Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles.	Subramanian A, Tamayo P, Mootha VK, Mukherjee S, Ebert BL, G	Proc Natl Acad Sci U S A	2005	10.1073/pnas.0506580102	PMC1239896
+timmons2015	OK	Multiple sources of bias confound functional enrichment analysis of global -omics data.	Timmons JA, Szkop KJ, Gallagher IJ.	Genome Biol	2015	10.1186/s13059-015-0761-7	PMC4561415
+wijesooriya2022	OK	Urgent need for consistent standards in functional enrichment analysis.	Wijesooriya K, Jadaan SA, Perera KL, Kaur T, Ziemann M.	PLoS Comput Biol	2022	10.1371/journal.pcbi.1009935	PMC8936487
+young2010goseq	OK	Gene ontology analysis for RNA-seq: accounting for selection bias.	Young MD, Wakefield MJ, Smyth GK, Oshlack A.	Genome Biol	2010	10.1186/gb-2010-11-2-r14	PMC2872874
+landt2012	OK	ChIP-seq guidelines and practices of the ENCODE and modENCODE consortia.	Landt SG, Marinov GK, Kundaje A, Kheradpour P, Pauli F, Batz	Genome Res	2012	10.1101/gr.136184.111	PMC3431496
+robinson2011igv	OK	Clinical Variant Interpretation with the Integrative Genomics Viewer (IGV) for Molecular Pathologists.	Halper-Stromberg E, Narayan S, Laufer V, Limson M, Busse T, 	J Vis Exp	2026	10.3791/71808	
+nakato2017	OK	Methods for ChIP-seq analysis: A practical workflow and advanced applications.	Nakato R, Sakata T.	Methods	2021	10.1016/j.ymeth.2020.03.005	
+amemiya2019	OK	The ENCODE Blacklist: Identification of Problematic Regions of the Genome.	Amemiya HM, Kundaje A, Boyle AP.	Sci Rep	2019	10.1038/s41598-019-45839-z	PMC6597582
+yang2012	OK	Molecular phylogenetics: principles and practice.	Yang Z, Rannala B.	Nat Rev Genet	2012	10.1038/nrg3186	
+gregory2008	OK	Perception and conception in understanding evolutionary trees.	Novick LR, Fuselier LC.	Cognition	2019	10.1016/j.cognition.2019.06.013	
+kalyaanamoorthy2017	OK	ModelFinder: fast model selection for accurate phylogenetic estimates.	Kalyaanamoorthy S, Minh BQ, Wong TKF, von Haeseler A, Jermii	Nat Methods	2017	10.1038/nmeth.4285	PMC5453245
+hoang2018	OK	UFBoot2: Improving the Ultrafast Bootstrap Approximation.	Hoang DT, Chernomor O, von Haeseler A, Minh BQ, Vinh LS.	Mol Biol Evol	2018	10.1093/molbev/msx281	PMC5850222
+schneider1990	OK	Sequence logos: a new way to display consensus sequences.	Schneider TD, Stephens RM.	Nucleic Acids Res	1990	10.1093/nar/18.20.6097	PMC332411
+crooks2004	OK	WebLogo: a sequence logo generator.	Crooks GE, Hon G, Chandonia JM, Brenner SE.	Genome Res	2004	10.1101/gr.849004	PMC419797
+wlodawer2008	OK	Protein crystallography for non-crystallographers, or how to get the best (but not more) from published macromolecular structures.	Wlodawer A, Minor W, Dauter Z, Jaskolski M.	FEBS J	2008	10.1111/j.1742-4658.2007.06178.x	PMC4465431
+henderson2012	OK	Outcome of the first electron microscopy validation task force meeting.	Henderson R, Sali A, Baker ML, Carragher B, Devkota B, Downi	Structure	2012	10.1016/j.str.2011.12.014	PMC3328769
+rosenthal2003	OK	Optimal determination of particle orientation, absolute hand, and contrast loss in single-particle electron cryomicroscopy.	Rosenthal PB, Henderson R.	J Mol Biol	2003	10.1016/j.jmb.2003.07.013	
+jumper2021	OK	Highly accurate protein structure prediction with AlphaFold.	Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberg	Nature	2021	10.1038/s41586-021-03819-2	PMC8371605
+terwilliger2024	OK	AlphaFold predictions are valuable hypotheses and accelerate but do not replace experimental structure determination.	Terwilliger TC, Liebschner D, Croll TI, Williams CJ, McCoy A	Nat Methods	2024	10.1038/s41592-023-02087-4	PMC10776388
+gore2017	OK	Validation of Structures in the Protein Data Bank.	Gore S, Sanz García E, Hendrickx PMS, Gutmanas A, Westbrook 	Structure	2017	10.1016/j.str.2017.10.009	PMC5718880
+li2014mageck	OK	MAGeCK enables robust identification of essential  genes from genome-scale CRISPR/Cas9 knockout  screens.	Li W, Xu H, Xiao T, Cong L, Love MI, Zhang F, Irizarry RA, L	Genome Biol	2014	10.1186/s13059-014-0554-4	PMC4290824
+hart2015	OK	High-Resolution CRISPR Screens Reveal Fitness Genes and Genotype-Specific Cancer Liabilities.	Hart T, Chandrashekhar M, Aregger M, Steinhart Z, Brown KR, 	Cell	2015	10.1016/j.cell.2015.11.015	
+bock2022	OK	High-Content CRISPR Screening: Methods and Applications.	Zhang Y, Zhang Y, Tang X, Deng X, Zhou Y, Wu Y, Luo J.	MedComm (2020)	2026	10.1002/mco2.70964	PMC13551093
+doench2018	OK	Am I ready for CRISPR? A user's guide to genetic screens.	Doench JG.	Nat Rev Genet	2018	10.1038/nrg.2017.97	
+clement2019	OK	CRISPResso2 provides accurate and rapid genome editing sequence analysis.	Clement K, Rees H, Canver MC, Gehrke JM, Farouni R, Hsu JY, 	Nat Biotechnol	2019	10.1038/s41587-019-0032-3	PMC6533916
+tsai2015	OK	GUIDE-seq enables genome-wide profiling of off-target cleavage by CRISPR-Cas nucleases.	Tsai SQ, Zheng Z, Nguyen NT, Liebers M, Topkar VV, Thapar V,	Nat Biotechnol	2015	10.1038/nbt.3117	PMC4320685
+kosicki2018	OK	Repair of double-strand breaks induced by CRISPR-Cas9 leads to large deletions and complex rearrangements.	Kosicki M, Tomberg K, Bradley A.	Nat Biotechnol	2018	10.1038/nbt.4192	PMC6390938
+saito2015	OK	The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets.	Saito T, Rehmsmeier M.	PLoS One	2015	10.1371/journal.pone.0118432	PMC4349800
+weber2019	OK	Essential guidelines for computational method benchmarking.	Weber LM, Saelens W, Cannoodt R, Soneson C, Hapfelmeier A, G	Genome Biol	2019	10.1186/s13059-019-1738-8	PMC6584985
+kapoor2023	OK	Leakage and the reproducibility crisis in machine-learning-based science.	Kapoor S, Narayanan A.	Patterns (N Y)	2023	10.1016/j.patter.2023.100804	PMC10499856
+walsh2021	OK	DOME: recommendations for supervised machine learning validation in biology.	Walsh I, Fishman D, Garcia-Gasulla D, Titma T, Pollastri G, 	Nat Methods	2021	10.1038/s41592-021-01205-4	
+kass2005	OK	Statistical issues in the analysis of neuronal data.	Kass RE, Ventura V, Brown EN.	J Neurophysiol	2005	10.1152/jn.00648.2004	
+pachitariu2017	OK	Suite2p: beyond 10,000 neurons with standard two-photon microscopy	Pachitariu M, Stringer C, Dipoppa M, Schröder S, Rossi LF, D		2016	10.1101/061507	
+stringer2019	OK	Computational processing of neural recordings from calcium imaging data.	Stringer C, Pachitariu M.	Curr Opin Neurobiol	2019	10.1016/j.conb.2018.11.005	
+chen2013	OK	Ultrasensitive fluorescent proteins for imaging neuronal activity.	Chen TW, Wardill TJ, Sun Y, Pulver SR, Renninger SL, Baohan 	Nature	2013	10.1038/nature12354	PMC3777791
+huang2021	OK	Relationship between simultaneously recorded spiking activity and fluorescence signal in GCaMP6 transgenic mice.	Huang L, Ledochowitsch P, Knoblich U, Lecoq J, Murphy GJ, Re	Elife	2021	10.7554/elife.51675	PMC8060029
+simpson2024	OK	Lights, fiber, action! A primer on in vivo fiber photometry.	Simpson EH, Akam T, Patriarchi T, Blanco-Pozo M, Burgeno LM,	Neuron	2024	10.1016/j.neuron.2023.11.016	PMC10939905
+vorhees2006	OK	Morris water maze: procedures for assessing spatial and related forms of learning and memory.	Vorhees CV, Williams MT.	Nat Protoc	2006	10.1038/nprot.2006.116	PMC2895266
+crabbe1999	OK	Genetics of mouse behavior: interactions with laboratory environment.	Crabbe JC, Wahlsten D, Dudek BC.	Science	1999	10.1126/science.284.5420.1670	
+mathis2018	OK	DeepLabCut: markerless pose estimation of user-defined body parts with deep learning.	Mathis A, Mamidanna P, Cury KM, Abe T, Murthy VN, Mathis MW,	Nat Neurosci	2018	10.1038/s41593-018-0209-y	
+krakauer2017	OK	Neuroscience Needs Behavior: Correcting a Reductionist Bias.	Krakauer JW, Ghazanfar AA, Gomez-Marin A, MacIver MA, Poeppe	Neuron	2017	10.1016/j.neuron.2016.12.041	
+hill2011	OK	Quality metrics to accompany spike sorting of extracellular signals.	Hill DN, Mehta SB, Kleinfeld D.	J Neurosci	2011	10.1523/jneurosci.0971-11.2011	PMC3123734
+harris2016	OK	Improving data quality in neuronal population recordings.	Harris KD, Quiroga RQ, Freeman J, Smith SL.	Nat Neurosci	2016	10.1038/nn.4365	PMC5244825
+button2013	OK	Power failure: why small sample size undermines the reliability of neuroscience.	Button KS, Ioannidis JP, Mokrysz C, Nosek BA, Flint J, Robin	Nat Rev Neurosci	2013	10.1038/nrn3475	
+nieuwenhuis2011	OK	Erroneous analyses of interactions in neuroscience: a problem of significance.	Nieuwenhuis S, Forstmann BU, Wagenmakers EJ.	Nat Neurosci	2011	10.1038/nn.2886	
+hamill1981	OK	Improved patch-clamp techniques for high-resolution current recording from cells and cell-free membrane patches.	Hamill OP, Marty A, Neher E, Sakmann B, Sigworth FJ.	Pflugers Arch	1981	10.1007/bf00656997	
+saelens2019	OK	A comparison of single-cell trajectory inference methods.	Saelens W, Cannoodt R, Todorov H, Saeys Y.	Nat Biotechnol	2019	10.1038/s41587-019-0071-9	
+bergen2021	OK	RNA velocity-current challenges and future perspectives.	Bergen V, Soldatov RA, Kharchenko PV, Theis FJ.	Mol Syst Biol	2021	10.15252/msb.202110282	PMC8388041
+lazic2018	OK	Four simple ways to increase power without increasing the sample size.	Lazic SE.	Lab Anim	2018	10.1177/0023677218767478	
+makin2019	OK	Ten common statistical mistakes to watch out for when writing or reviewing a manuscript.	Makin TR, Orban de Xivry JJ.	Elife	2019	10.7554/elife.48175	PMC6785265
+nuzzo2014	OK	Scientific method: statistical errors.	Nuzzo R.	Nature	2014	10.1038/506150a	
+gelman2006	NOT_FOUND	The difference between significant and not significant is not itself statistically significant					
+kilkenny_lazic	NOT_FOUND	Experimental design: Power calculations					
+holmes2016	OK	Ten Simple Rules for Effective Statistical Practice.	Kass RE, Caffo BS, Davidian M, Meng XL, Yu B, Reid N.	PLoS Comput Biol	2016	10.1371/journal.pcbi.1004961	PMC4900655
+cox_assumptions	NOT_FOUND	Statistics notes: The logrank test					
+lewis2005	NOT_FOUND	Thinking about controls					
+hoffman_ip	NOT_FOUND	Studying protein-protein interactions with co-immunoprecipitation					
+lin2017	OK	Protocol for detecting cytosol-retained proopiomelanocortin by fractionation and co-immunoprecipitation assay.	Mun SH, Hwang CS.	STAR Protoc	2026	10.1016/j.xpro.2026.104662	PMC13316517
+tjur_ipcontrols	OK	Phenotypic Analysis of Mice with Conditional Knockout of PPP2CA in Colonic Tissues.	Liu Z, Fang C, Li J.	Dig Dis Sci	2026	10.1007/s10620-026-09756-2	
+lalonde_ihc	OK	DAXX and ATRX Expression in Canine Prostate and Bladder Cancer Identified by Immunohistochemistry-A Digital Quantitative Pilot Study.	Spitzer A, Aupperle-Lellbach H, Spitzer M, Weidle S, Aeschli	Vet Sci	2025	10.3390/vetsci12121209	PMC12737483
+schindelin2012	OK	Fiji: an open-source platform for biological-image analysis.	Schindelin J, Arganda-Carreras I, Frise E, Kaynig V, Longair	Nat Methods	2012	10.1038/nmeth.2019	PMC3855844
+marx_fiber	OK	Lights, fiber, action! A primer on in vivo fiber photometry.	Simpson EH, Akam T, Patriarchi T, Blanco-Pozo M, Burgeno LM,	Neuron	2024	10.1016/j.neuron.2023.11.016	PMC10939905
+gaspar2020	OK	Comparison of dimension reduction techniques applied to the analysis of airborne radionuclide activity concentration.	Russo A, Borras A.	J Environ Radioact	2022	10.1016/j.jenvrad.2022.106813	
+krzywinski_errbars	OK	Points of significance: error bars.	Krzywinski M, Altman N.	Nat Methods	2013	10.1038/nmeth.2659	
+krzywinski_pvalues	NOT_FOUND	Points of significance: Significance, P values and t-tests					
+lever2016	NOT_FOUND	Points of significance: Classification evaluation					
+krzywinski_replicates	OK	Points of significance: replication.	Blainey P, Krzywinski M, Altman N.	Nat Methods	2014	10.1038/nmeth.3091	
+blainey2014	OK	Points of significance: replication.	Blainey P, Krzywinski M, Altman N.	Nat Methods	2014	10.1038/nmeth.3091	
+altman_survival	NOT_FOUND	Points of significance: Survival analysis					
+lever_logistic	NOT_FOUND	Points of significance: model selection and overfitting					
