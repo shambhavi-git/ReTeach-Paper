@@ -1,9 +1,9 @@
-# PaperLens: project context
+# ReTeach Paper: project context
 
 Read this first in every session. It is the project's working memory.
 
 ## What this is
-PaperLens (working name) is the founder's personal project. It is separate from Derici & Co work, it does not live on OneDrive, and it pushes to the founder's personal GitHub, **shambhavi-git**. No remote is connected yet.
+ReTeach Paper is the founder's personal project. It is separate from Derici & Co work, it does not live on OneDrive, and it pushes to the founder's personal GitHub, **shambhavi-git**. The repo is [shambhavi-git/ReTeach-Paper](https://github.com/shambhavi-git/ReTeach-Paper). Commit as `shambhavi-git <mail.shambhavijha@gmail.com>`, never with a work email or a noreply address.
 
 The tool reads a scientific paper the way a senior researcher with 20+ years of experience would, then **teaches the whole paper** to the user, figures included. The user understands the paper without reading all 40 pages.
 
@@ -37,3 +37,9 @@ The tool reads a scientific paper the way a senior researcher with 20+ years of 
 - Brainstorm as a real partner. Think like an experienced researcher, don't fall back on generic AI-tool patterns, and don't assume.
 - Don't ask the founder for inputs you can get yourself, such as sample papers. Go and do the work.
 - Save context into this repo so nothing is lost between sessions.
+
+## Name
+The product is **ReTeach Paper**, chosen on 2026-12-01. Its working names were PaperLens and then Research-pal.
+- reteachpaper.com, .ai and .app were unregistered when we checked.
+- Plain "ReTeach" belongs to other education companies: reteach.com in Berlin, reteach.app (an AI teaching assistant) and reteach.org.uk. Always use the full name "ReTeach Paper", never "ReTeach" alone.
+- No formal trademark search has been done yet.

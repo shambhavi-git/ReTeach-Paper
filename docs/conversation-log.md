@@ -222,3 +222,7 @@ I'll attach the project folder to this window so the chat stays open, save the p
 
 ## Note added in session 2 (2026-12-01)
 The founder confirmed message 7 above was their last message in that session. A message before it was cut off at "So, they can be reminded of the important parts about the paper and,". Session 2 picked up from message 7: saving this context and starting the research agents.
+
+## Later decisions (session 2, 2026-12-01)
+- **Name:** the product is **ReTeach Paper**. The repo was renamed from Research-pal to `shambhavi-git/ReTeach-Paper`. We rejected Research Pal (ResearchPal exists), Pocket PI (domains and products taken) and plain ReTeach (three edtech companies use it).
+- **Git identity:** commits are authored as `shambhavi-git <mail.shambhavijha@gmail.com>`, never with the work email.

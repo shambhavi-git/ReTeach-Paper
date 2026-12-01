@@ -3,7 +3,7 @@
 ## Context
 Read [../CLAUDE.md](../CLAUDE.md) and [../docs/PRODUCT.md](../docs/PRODUCT.md) first.
 
-PaperLens teaches a whole biology paper step by step, every figure panel included, the way a senior PI walks a student through it. We need a grounded picture of what real papers look like before we build the pipeline that reads them.
+ReTeach Paper teaches a whole biology paper step by step, every figure panel included, the way a senior PI walks a student through it. We need a grounded picture of what real papers look like before we build the pipeline that reads them.
 
 ## The questions we're answering
 1. **Anatomy:** how long are papers, how many main and supplementary figures, how many panels per figure, how long are captions, and how many abbreviations?
@@ -25,7 +25,7 @@ PaperLens teaches a whole biology paper step by step, every figure panel include
 - Be polite to APIs: batch requests, add small delays, and use a generic User-Agent without personal details.
 
 ## Output (each agent writes into `research/<your-area>/`)
-- `REPORT.md`: findings with numbers, concrete examples (DOI plus figure or panel), and a final section called **Implications for PaperLens**.
+- `REPORT.md`: findings with numbers, concrete examples (DOI plus figure or panel), and a final section called **Implications for ReTeach Paper**.
 - `papers.csv`: one row per paper with these columns: `id, doi, title, journal, year, area, open_access, word_count, n_main_figs, n_panels_main, n_supp_figs, caption_words_avg, n_abbreviations, figure_types, difficulty_1to5, difficulty_notes`. Leave a column empty if you can't get the value, and never guess.
 - Optionally `figure_examples.md` and the scripts.
 

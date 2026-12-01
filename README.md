@@ -1,4 +1,4 @@
-# PaperLens (working name)
+# ReTeach Paper
 
 A tool that helps scientists read research papers faster and understand them properly, figures included.
 

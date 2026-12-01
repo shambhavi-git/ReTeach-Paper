@@ -1,4 +1,4 @@
-# PaperLens: product concept
+# ReTeach Paper: product concept
 
 Living document. Last updated 2026-12-01.
 
