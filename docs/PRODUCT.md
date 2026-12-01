@@ -10,7 +10,11 @@ The tool reads a scientific paper as a senior researcher would, then teaches it 
 2. **The paper is an argument.** We rebuild it as question → experiment → evidence → conclusion, in the order a reader needs.
 3. **Simpler, not longer.** Plain language at about the same length as the original. We rewrite sentences; we don't add to them.
 4. **Everything is traceable.** Each statement links to its source in the paper. Facts we can't trace are not shown.
-5. **Understand once, teach many ways.** The expensive analysis of a paper is done once and cached. Personalisation is a cheap layer on top.
+5. **Paper first, never assume.** Every answer comes from the paper itself, and from the papers it cites where we have them. If the paper doesn't say something, we tell the user plainly. We never fill the gap with guesses.
+   - **Web answers are opt-in.** When the paper can't answer, we ask: *"The paper doesn't cover this. Do you want me to look it up on the web?"* We search only after the user says yes.
+   - **Web answers are labelled.** They are kept visually separate from paper content, cite their sources, and prefer peer-reviewed papers, then preprints, then reputable reference sites.
+   - We never silently blend web knowledge into what the paper says.
+6. **Understand once, teach many ways.** The expensive analysis of a paper is done once and cached. Personalisation is a cheap layer on top.
 
 ## The user experience
 

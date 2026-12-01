@@ -30,6 +30,7 @@ The tool reads a scientific paper the way a senior researcher with 20+ years of 
   - Full coverage, not compression.
   - Every statement traceable to the paper.
   - Understand once, teach many ways.
+  - **Paper first, never assume.** Answers come only from the paper. If it doesn't say something, the tool tells the user so. The tool may offer a web lookup, but only with the user's yes, and the result is always labelled as web-sourced, cites its sources, and is kept separate from the paper's own content. This was a pain point the founder named with ChatGPT and other AIs, which assume things and present them as fact.
 - **Committed USPs beyond the core** (see [docs/USP.md](docs/USP.md), section A):
   - Rebuilding the full protocol by following chains of "as described previously".
   - A diagram of the experimental design.
