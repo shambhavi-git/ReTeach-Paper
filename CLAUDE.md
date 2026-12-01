@@ -35,7 +35,9 @@ The tool reads a scientific paper the way a senior researcher with 20+ years of 
   - A diagram of the experimental design.
   - What happened after publication: retractions, corrections, PubPeer, and whether later work supported or contradicted it.
   - A reviewer's eye: critical appraisal of the paper.
-- **Audience:** students and also senior researchers (PIs with 15–20+ years of experience), through an expert mode. This is being researched in research/market/.
+- **Also committed:** journal-club mode, remembering what the reader already knows, and ramping up in a new field.
+- **Audience:** everyone from undergraduates reading their first paper (learning the skill, finding sources, help with assignments without writing them) to PhD students, postdocs, and senior PIs with 15–20+ years of experience (expert mode). Being researched in research/market/.
+- **Build philosophy:** build **everything**, step by step. Each stage must pass a quality gate before the next one starts, so nothing is mediocre. See the stage table in [docs/USP.md](docs/USP.md). Don't argue for cutting features. Argue for the sequence and the quality bar.
 - **Getting papers:** legal sources only (open-access copies, PubMed Central, preprints, institutional access through a browser extension, emailing the author). We do not build on Sci-Hub.
 - **Form factor:** not locked to a web app. Choose what suits the problem; the step-by-step format works on phones.
 

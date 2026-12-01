@@ -30,7 +30,7 @@ All four are **confirmed as part of the product**. The research still checks how
   No summary tool tells you this, and it's what decides whether you can cite the paper safely.
 - **A reviewer's eye (critical appraisal).** Missing controls, n and how it's counted, wrong statistical tests, overclaimed conclusions, confounders. This teaches people *how to read critically*, a skill PhD students are expected to have but are rarely taught.
 
-### B. Reasons people come back
+### B. Reasons people come back: committed by the founder on 2026-12-01
 - **Journal-club mode.** "I'm presenting this paper on Friday." The tool produces a slide outline, a figure-by-figure talking script, and the likely questions with answers. This is a weekly, high-stress task for PhD students and postdocs, and a natural first moment for someone to try the tool.
 - **A memory of what you know.** The tool tracks which techniques and concepts you've already learned. Once you've learned how to read a gating strategy, it stops explaining it. Each paper gets faster to read, and the tool feels like it knows you, which generic chatbots don't.
 - **Ramping up on a new field.** For example, "I'm rotating into a neuro lab." The tool gives a reading path from foundational papers to current ones, with a map of what you need to know first.
@@ -61,5 +61,26 @@ The founder wants experts to use it too, not just students. Evidence is being co
 - **Keeping up.** "These 30 new papers in your area this month: the 3 that actually change something, and why."
 - **Constraint:** **unpublished manuscripts** under peer review must not go into AI tools (NIH bans it, and many journals restrict it). Any review-assist feature must work on published papers only, or process everything locally. We need to research this properly before building anything here.
 
-## Risk
-All of this together is far too much for one product. We rank it by **evidence of real pain** (research/market/) and by **how much it strengthens the core**. We build the core first, then one or two of these that compound it.
+### F. Undergraduates reading their first papers
+This comes from the founder's own experience. As an undergraduate, professors simply started asking them to read papers, with no guidance, and it was boring and tedious. Students deserve real help getting started.
+- **Learning to read a paper:** the first walkthroughs also teach the *skill*. What an abstract is for, why methods come before results, how to read a figure, and what a control is. This gradually fades as the "remembers what you know" profile shows the student has learned it.
+- **Finding sources:** "I need 5 good sources on X for my assignment." The tool suggests credible, relevant papers, says why each one is relevant, and explains which ones are reviews and which are primary research.
+- **Assignments, the right way:** understanding papers, building a reading list, evidence cards with correct citations, and help structuring their own argument. The tool **helps students learn, it doesn't write the assignment for them**. That keeps it on the right side of academic integrity, and it's how professors and universities can endorse it rather than ban it.
+- This links up with **section E**: a professor can share a walkthrough with a class.
+
+## How we build it: step by step, every stage excellent
+We build **everything** in the stages below. Each stage is **finished to a high bar before the next one starts**, so nothing ships mediocre. A stage is done only when it passes its **quality gate**: a measurable test on real papers and real users. A stage that doesn't pass gets more work, not a release.
+
+| Stage | What we build | Quality gate (to be finalised once the research is in) |
+|---|---|---|
+| 0. Gold standard | A walkthrough of one real paper made by hand, plus the figure reading guides | Judged complete and correct by an expert |
+| 1. Core engine | Ingest, panel-level figure understanding, coverage map, verification, walkthrough | On about 20 test papers: every panel covered, close to zero untraceable claims, and readers can explain the key figures afterwards |
+| 2. Reading profile and "I didn't get this" | Including the undergraduate "learning to read papers" layer and expert mode | Re-explanations are rated clearer and no longer than the original |
+| 3. Reviewer's eye and post-publication context | Critical appraisal, retractions, PubPeer, later papers that support or contradict it | Catches known problems in a seeded test set |
+| 4. Protocol reconstruction and experimental design diagram | Following "as described previously" chains | Rebuilt protocols checked against the originals |
+| 5. Reasons to come back | Journal-club mode, remembering what you know, ramping up in a new field, library and revision | Real users come back without being prompted |
+| 6. Narration and access | Watch and listen modes, dyslexia support, first language, mobile | Tested with users who need them |
+| 7. Expert and lab features | What's new, integrity checks, supervision, keeping up, finding sources | Senior researchers rate it worth their time |
+| 8. Writing and comparing | Evidence cards to literature-review paragraphs, comparison matrix, browser extension | Citations checked correct |
+
+The order follows dependencies. Every later feature reuses the core engine's understanding of the paper. That's why stage 1 must be excellent: if it is, every feature built on it is excellent too.
