@@ -1,0 +1,65 @@
+# ReTeach Paper: what makes it different (USP work)
+
+Living document, started 2026-12-01. Evidence for the gaps is collected in [../research/market/](../research/market/).
+
+## The honest starting point
+The idea of AI explaining papers is not new. Existing tools include Explainpaper, SciSpace, Elicit, NotebookLM, ResearchPod, JournalJams, PaperRounds and Semantic Reader. **The real competitor is plain Claude, ChatGPT or Gemini with the paper uploaded.** Every USP has to beat that baseline, not just the startups.
+
+Our bet is that these tools work on the *text*, while the evidence in biology lives in the *figures*, the *supplements*, the *methods chain* and *what happened after publication*. Nobody pulls those together and teaches them completely.
+
+## The core (already planned), made stronger
+1. **Teaching at the level of each panel.** Annotated callouts on the real figure. Combine the image, the matching piece of the caption, the paragraphs that cite the panel, the methods behind it, and the reading guide for that figure type.
+   - *Stronger:* use **source data** where journals publish it, so values are exact and not read off the plot. Where it helps, **re-plot the data** more clearly, for example showing individual points instead of a bar chart that hides the spread.
+2. **A coverage guarantee.** "18/18 panels explained, including Supp. Fig. 4 because Fig. 3 depends on it."
+   - *Stronger:* include the supplements. Key controls often live there, and nobody reads them.
+3. **Verification.** Every statement links to its source, and anything that can't be traced is dropped. Numbers from source data are marked exact; numbers read off a plot are marked approximate.
+4. **Reading guides for biology figure types.** Expert knowledge, slow for others to copy.
+
+## New USP candidates
+
+### A. Things no tool does well: committed by the founder on 2026-12-01
+All four are **confirmed as part of the product**. The research still checks how well competitors cover each one, which shapes *how* we build them, not *whether* we do.
+- **Reconstructing the full protocol.** Methods say "as described previously [23]", and [23] says the same about [41]. The tool follows that chain and rebuilds the complete protocol: reagents, concentrations, timings and equipment. This is a real pain for anyone at the bench, and it uses the citation-following we already planned.
+- **A diagram of the experimental design.** The tool draws each experiment as a timeline: "mice → AAV injection in the hippocampus → wait 4 weeks → behaviour → perfusion → imaging." Papers rarely show this clearly, and it's what makes methods click.
+- **What happened after publication.**
+  - Has the paper been **retracted or corrected**? (Crossref, Retraction Watch)
+  - Is it being **questioned on PubPeer**?
+  - Have later papers **supported or contradicted** it?
+  - How does the **preprint differ from the published version**?
+
+  No summary tool tells you this, and it's what decides whether you can cite the paper safely.
+- **A reviewer's eye (critical appraisal).** Missing controls, n and how it's counted, wrong statistical tests, overclaimed conclusions, confounders. This teaches people *how to read critically*, a skill PhD students are expected to have but are rarely taught.
+
+### B. Reasons people come back
+- **Journal-club mode.** "I'm presenting this paper on Friday." The tool produces a slide outline, a figure-by-figure talking script, and the likely questions with answers. This is a weekly, high-stress task for PhD students and postdocs, and a natural first moment for someone to try the tool.
+- **A memory of what you know.** The tool tracks which techniques and concepts you've already learned. Once you've learned how to read a gating strategy, it stops explaining it. Each paper gets faster to read, and the tool feels like it knows you, which generic chatbots don't.
+- **Ramping up on a new field.** For example, "I'm rotating into a neuro lab." The tool gives a reading path from foundational papers to current ones, with a map of what you need to know first.
+- **From reading to writing.** Evidence cards become paragraphs for a literature review, with correct citations and a check that each claim matches what the cited paper actually says. This prevents miscitation.
+
+### C. Access
+- **The AI is built in.** The user never picks a model or needs a Claude, ChatGPT or Gemini subscription. Behind the scenes, we use the best model for each job: a strong reasoning model for analysis, a vision model for figures, and a cheaper model for re-explanations. Each paper is analysed once, cached and shared across users, which keeps a free tool affordable.
+- Dyslexia support, narration, explanations in the user's first language, and phone-first reading (already planned).
+- **Links to data and code.** The tool links GEO, SRA and PDB entries and code repositories, and explains whether the data can be reused. This matters a lot to bioinformatics readers.
+
+### D. Lab and social features (later)
+- **Shared lab walkthroughs.** The PI or a senior lab member adds notes, and the walkthrough becomes the lab's shared reading of a paper.
+
+### E. Senior researchers (professors and PIs with 15–20+ years of experience)
+The founder wants experts to use it too, not just students. Evidence is being collected in research/market/SENIOR_RESEARCHERS.md. Our first hypotheses:
+- **Expert mode.** Experts don't want to be "taught" the basics. Expert mode is dense, puts the critique first, and focuses on what's new: what this paper adds beyond prior work, what's actually new and what's restated. Same engine, different output.
+- **What changed since what you already know.** "You know the 2019 model. This paper changes X and leaves Y untouched." Built from the PI's own papers and library.
+- **Reading outside their own field.** A neuro PI facing a single-cell or structural paper is a student again for that one paper, which is exactly the walkthrough's strength. This happens constantly on grant panels and interdisciplinary projects.
+- **Integrity and problem checks.**
+  - Duplicated or manipulated images.
+  - Statistical inconsistencies.
+  - Overclaiming.
+  - Citations that don't support the claim.
+  - Retraction and PubPeer status.
+
+  Specialist tools exist for parts of this, and none puts it into the reading flow.
+- **Supervision.** Share a walkthrough with a student and see which steps they struggled with. A journal-club pack the PI can hand out. Turning a paper into lecture material.
+- **Keeping up.** "These 30 new papers in your area this month: the 3 that actually change something, and why."
+- **Constraint:** **unpublished manuscripts** under peer review must not go into AI tools (NIH bans it, and many journals restrict it). Any review-assist feature must work on published papers only, or process everything locally. We need to research this properly before building anything here.
+
+## Risk
+All of this together is far too much for one product. We rank it by **evidence of real pain** (research/market/) and by **how much it strengthens the core**. We build the core first, then one or two of these that compound it.

@@ -30,6 +30,12 @@ The tool reads a scientific paper the way a senior researcher with 20+ years of 
   - Full coverage, not compression.
   - Every statement traceable to the paper.
   - Understand once, teach many ways.
+- **Committed USPs beyond the core** (see [docs/USP.md](docs/USP.md), section A):
+  - Rebuilding the full protocol by following chains of "as described previously".
+  - A diagram of the experimental design.
+  - What happened after publication: retractions, corrections, PubPeer, and whether later work supported or contradicted it.
+  - A reviewer's eye: critical appraisal of the paper.
+- **Audience:** students and also senior researchers (PIs with 15–20+ years of experience), through an expert mode. This is being researched in research/market/.
 - **Getting papers:** legal sources only (open-access copies, PubMed Central, preprints, institutional access through a browser extension, emailing the author). We do not build on Sci-Hub.
 - **Form factor:** not locked to a web app. Choose what suits the problem; the step-by-step format works on phones.
 
