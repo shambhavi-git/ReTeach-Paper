@@ -1,0 +1,13 @@
+# Downloaded papers and raw API data (untrusted, large, may be copyrighted)
+research/*/raw/
+research/samples/
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local settings and secrets
+.env
+.claude/settings.local.json
