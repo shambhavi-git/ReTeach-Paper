@@ -1,0 +1,410 @@
+id,article_type,journal_xml,author_manuscript,license,methods_words,main_text_words,abstract_words,n_refs,n_figs_xml_total,n_main_fig_elements,n_unlabelled_figs,n_supp_fig_elements,supp_source,supp_refs_S,supp_refs_Supp,supp_refs_ED,supp_refs_eLife,supp_refs_PLoS,n_supp_material_files,has_source_data,das_present,das_repos,das_on_request,key_resources_table,acronyms_used_2plus,acronym_tokens_per_1000w,caption_acr_undef_rate,panel_parse_failures,figs_with_graphic
+PMC10013928,research-article,PLOS Biology,False,,3297,6944,183,60,11,11,0,0,text_refs,0,2,0,0,9,10,False,True,DABI/other,False,False,14,10.0,0.867,1,11
+PMC10097595,research-article,Nature Neuroscience,False,,6093,7689,154,40,14,4,0,10,xml_fig,0,5,10,0,0,4,False,True,GitHub;OSF,False,False,22,26.5,0.583,1,4
+PMC10101647,research-article,PLOS Biology,False,,2868,4482,178,79,5,5,0,0,text_refs,3,5,0,0,5,19,False,True,figshare;GitHub,False,False,19,48.5,1.0,0,5
+PMC10156177,research-article,Cell,False,,10099,6326,150,159,17,7,1,9,xml_fig,9,0,0,0,0,3,False,True,,True,True,19,39.7,0.887,0,7
+PMC10212562,research-article,eLife,False,,1186,13636,252,164,12,6,0,6,xml_fig,0,0,0,6,0,6,True,True,GitHub,False,True,89,41.1,0.492,0,6
+PMC10284381,research-article,PLOS Biology,False,,5790,7954,195,73,6,6,0,0,text_refs,3,0,0,0,10,44,False,True,,False,False,70,71.4,0.969,0,6
+PMC10287156,research-article,eLife,False,,2665,9385,151,72,15,7,0,8,xml_fig,6,3,0,8,0,12,True,True,GitHub;GEO,False,True,88,65.3,0.848,0,7
+PMC10354834,research-article,Cell,True,,5228,4851,150,109,7,7,0,0,text_refs,7,0,0,0,0,15,False,True,,True,True,26,32.0,0.971,0,7
+PMC10409279,research-article,PLOS Biology,False,,2600,5760,180,62,8,8,0,0,text_refs,0,0,0,0,7,14,False,True,,False,False,43,44.8,0.91,0,8
+PMC10409506,research-article,eLife,False,,3818,8614,207,76,16,8,0,8,xml_fig,0,2,0,8,0,16,True,True,,False,False,72,77.7,0.715,0,8
+PMC10421593,research-article,eLife,False,,1954,8587,183,50,9,6,0,3,xml_fig,0,0,0,3,0,16,True,True,,False,True,44,39.1,0.589,0,6
+PMC10514716,research-article,Cell reports,True,,3454,4546,147,123,7,7,0,0,text_refs,7,0,0,0,0,2,False,True,,True,True,39,71.4,0.988,0,7
+PMC10552647,research-article,Neuron,False,,4676,5252,164,34,8,7,1,0,text_refs,4,0,0,0,0,4,False,True,,False,True,7,19.8,0.708,0,7
+PMC10576831,research-article,Nature Communications,False,,2162,8463,161,82,7,7,0,0,text_refs,0,8,0,0,0,16,False,True,,False,False,52,26.3,0.935,0,7
+PMC10589277,research-article,Nature Communications,False,,2651,3388,149,70,4,4,0,0,,0,0,0,0,0,7,False,True,GEO,True,False,25,67.3,0.552,0,4
+PMC10611775,research-article,Nature Communications,False,,3604,13602,188,118,10,10,0,0,text_refs,0,10,0,0,0,16,False,True,Dryad,False,False,66,55.5,0.575,0,10
+PMC10615848,research-article,Current Biology,False,,4089,8256,190,101,7,7,0,0,text_refs,7,0,0,0,0,4,False,True,,False,True,37,52.5,0.945,0,7
+PMC10616105,research-article,Nature Communications,False,,3646,5773,150,102,9,9,0,0,text_refs,0,10,0,0,0,7,False,True,GEO,True,False,25,37.1,0.958,0,9
+PMC10617757,research-article,Current Biology,False,,2673,4695,148,94,8,7,1,0,text_refs,5,0,0,0,0,3,False,True,,False,True,27,65.2,1.0,0,7
+PMC10617988,research-article,eLife,False,,2097,10161,212,69,16,9,0,5,xml_fig,0,0,0,5,0,22,True,True,,False,False,48,38.8,0.864,0,9
+PMC10629661,research-article,Current Biology,False,,3667,6260,232,49,5,5,0,0,text_refs,5,0,0,0,0,4,False,True,,False,True,15,30.0,0.975,0,5
+PMC10657204,research-article,Cell reports,True,,3301,7740,141,90,7,7,0,0,text_refs,7,0,0,0,0,2,False,True,Mendeley,True,True,96,98.8,0.82,4,7
+PMC10686415,research-article,Cell,False,,4073,8711,166,92,15,6,1,8,xml_fig,8,0,0,0,0,10,False,True,,False,True,51,28.7,0.7,0,6
+PMC10689238,research-article,Nature Neuroscience,False,,2204,4793,162,40,12,6,0,6,xml_fig,0,0,6,0,0,26,False,True,,False,False,20,41.8,0.692,1,6
+PMC10689240,research-article,Nature Neuroscience,False,,3159,5553,152,59,17,8,0,9,xml_fig,0,0,9,0,0,17,False,True,Zenodo,True,False,40,72.2,0.969,0,8
+PMC10689242,research-article,Nature Neuroscience,False,,2877,6441,160,92,8,3,0,5,text_refs,0,6,5,0,0,4,False,False,,False,False,31,26.5,0.803,1,3
+PMC10689244,research-article,Nature Neuroscience,False,,8955,6479,161,77,17,7,0,10,xml_fig,0,1,10,0,0,36,False,True,Zenodo,True,False,27,37.7,0.978,0,7
+PMC10689245,research-article,Nature Neuroscience,False,,7260,10726,159,96,18,8,0,10,xml_fig,0,9,10,0,0,48,False,True,GEO,True,False,87,72.2,0.942,0,8
+PMC10711727,research-article,The Journal of Neuroscience,False,,3226,6124,337,90,4,4,0,0,,0,0,0,0,0,0,False,True,Zenodo,False,False,42,41.9,1.0,0,4
+PMC10711728,research-article,The Journal of Neuroscience,False,,2797,4625,349,101,10,10,0,0,,0,0,0,0,0,0,False,False,,False,False,12,45.8,0.82,3,10
+PMC10727120,research-article,The Journal of Neuroscience,False,,1620,4988,279,51,6,6,0,0,,0,0,0,0,0,0,False,False,,False,False,46,30.4,1.0,1,6
+PMC10727176,research-article,The Journal of Neuroscience,False,,1851,5023,330,53,8,8,0,0,text_refs,0,0,7,0,0,1,False,False,,False,False,24,61.3,0.92,0,8
+PMC10727190,research-article,The Journal of Neuroscience,False,,1571,5564,328,62,5,5,0,0,,0,0,0,0,0,0,False,False,,False,False,28,39.5,0.82,0,5
+PMC10728550,research-article,Current Biology,False,,2916,8620,163,112,8,7,1,0,text_refs,7,0,0,0,0,4,False,True,,False,True,26,32.1,1.0,0,7
+PMC10748339,research-article,eNeuro,False,,1948,4251,236,64,10,10,0,0,text_refs,0,0,10,0,0,14,False,False,,False,False,11,29.0,1.0,6,10
+PMC10754148,research-article,Cell,False,,7077,9872,166,108,15,7,1,7,xml_fig,7,0,0,0,0,2,False,True,,True,True,74,60.7,0.94,0,7
+PMC10755643,research-article,eNeuro,False,,2412,9225,130,105,7,7,0,0,,0,0,0,0,0,0,False,True,GitHub,True,False,70,24.8,1.0,0,7
+PMC10755645,research-article,eNeuro,False,,1943,7982,255,109,5,5,0,0,text_refs,0,0,4,0,0,4,False,False,,False,False,104,71.3,0.875,0,5
+PMC10774417,research-article,Nature Communications,False,,3167,6488,153,79,7,7,0,0,text_refs,0,9,0,0,0,16,False,True,figshare,True,False,65,60.8,0.81,0,7
+PMC10783638,research-article,Neuron,False,,3605,6947,165,63,9,8,1,0,text_refs,8,0,0,0,0,6,False,True,,False,True,27,48.4,0.831,0,8
+PMC10834496,research-article,Nature Communications,False,,3995,5233,156,104,7,7,0,0,text_refs,0,13,0,0,0,4,False,True,GEO,True,False,39,67.0,0.845,0,7
+PMC10857791,research-article,eLife,False,,4875,8615,151,84,16,6,0,10,xml_fig,7,0,0,10,0,8,True,True,,False,False,80,43.3,0.94,0,6
+PMC10914681,research-article,Neuron,False,,10557,5800,152,80,6,5,1,0,text_refs,14,0,0,0,0,2,False,True,,False,True,7,6.9,1.0,0,5
+PMC10948142,research-article,eLife,False,,1410,4873,294,47,6,6,0,0,,0,0,0,0,0,12,True,True,,False,False,43,56.3,0.679,0,6
+PMC10959371,research-article,PLOS Biology,False,,5403,15776,293,118,9,9,0,0,text_refs,0,8,0,0,11,78,False,True,Zenodo,False,False,54,45.2,0.972,2,9
+PMC11095940,research-article,eLife,False,,3242,5263,206,86,18,4,0,13,xml_fig,1,0,0,13,0,1,False,True,GitHub,False,True,11,17.0,0.9,0,4
+PMC11106717,research-article,Cell,False,,10060,5941,149,212,13,7,1,5,xml_fig,5,0,0,0,0,9,False,True,Zenodo;GitHub,True,True,24,32.0,0.948,0,7
+PMC11188017,research-article,Neuron,True,,7273,5190,156,69,7,7,0,0,text_refs,7,0,0,0,0,2,False,True,,True,True,26,55.4,0.952,0,7
+PMC11217952,research-article,Current biology : CB,True,,2731,7663,245,84,7,7,0,0,text_refs,8,0,0,0,0,10,False,True,Zenodo;GitHub,True,True,55,24.8,0.958,0,7
+PMC11239238,research-article,PLOS Biology,False,,4110,12507,181,167,10,10,0,0,text_refs,0,0,0,0,23,52,True,True,,False,False,118,47.0,0.913,1,10
+PMC11251723,research-article,eLife,False,,1673,5510,260,58,15,9,0,5,xml_fig,0,3,0,5,0,9,True,True,,False,True,80,89.6,0.582,0,9
+PMC11359089,brief-report,Current Biology,False,,2428,3959,197,45,5,4,1,0,text_refs,4,0,0,0,0,4,False,True,,True,True,11,24.5,0.933,1,4
+PMC11377155,research-article,Neuron,True,,14211,12081,149,128,8,8,0,0,text_refs,10,0,0,0,0,20,False,True,Zenodo;Mendeley,True,True,159,52.7,0.874,0,8
+PMC11404089,research-article,Current biology : CB,False,,937,5486,243,64,7,7,0,0,text_refs,6,0,0,0,0,1,False,True,,True,True,61,93.2,1.0,0,7
+PMC11444420,research-article,PLOS Biology,False,,1102,7636,173,101,6,6,0,0,text_refs,2,0,0,0,8,22,True,True,,False,False,59,34.6,0.985,2,6
+PMC11446607,brief-report,Neuron,False,,4440,3029,147,57,5,4,1,0,text_refs,7,0,0,0,0,4,False,True,,True,True,22,62.7,0.719,0,4
+PMC11455614,research-article,Cell,True,,7913,5566,152,126,6,6,0,0,text_refs,6,0,0,0,0,5,False,True,GitHub;GEO,True,True,28,25.7,0.939,0,6
+PMC11471772,research-article,Nature Communications,False,,2981,7109,179,121,5,5,0,0,text_refs,21,0,0,0,0,10,False,True,,True,False,26,34.7,0.835,0,5
+PMC11512679,research-article,Current Biology,False,,3525,4150,150,64,8,7,1,0,text_refs,6,0,0,0,0,2,False,True,figshare;GitHub,True,True,14,31.9,0.81,0,7
+PMC11544588,research-article,Cell reports,True,,5881,2677,121,87,4,4,0,0,text_refs,4,0,0,0,0,1,False,True,GitHub,True,True,20,27.9,0.927,0,4
+PMC11546603,research-article,Neuron,False,,6008,8501,163,80,7,6,1,0,text_refs,10,0,0,0,0,4,False,True,GitHub,True,True,65,78.0,0.928,0,6
+PMC11563576,research-article,eLife,False,,1171,8615,233,84,8,5,0,3,xml_fig,3,0,0,3,0,14,True,True,,False,False,86,59.4,0.954,0,5
+PMC11573138,research-article,PLOS Biology,False,,3331,5768,207,119,5,5,0,0,text_refs,0,0,0,0,9,13,False,True,,False,False,43,59.9,0.978,0,5
+PMC11577008,research-article,Nature Communications,False,,4201,8842,150,86,6,6,0,0,text_refs,14,14,0,0,0,8,False,True,Zenodo,False,True,48,49.8,0.846,0,6
+PMC11602199,research-article,Neuron,False,,5536,9929,171,83,9,8,1,0,text_refs,11,0,0,0,0,4,False,True,Zenodo,True,True,37,29.6,0.633,0,8
+PMC11614738,research-article,Nature Neuroscience,False,,4213,4656,138,58,18,8,0,10,xml_fig,0,0,10,0,0,5,False,True,Dryad;GEO,False,False,57,86.8,0.9,0,8
+PMC11614739,research-article,Nature Neuroscience,False,,2778,7220,151,67,7,7,0,0,text_refs,0,10,0,0,0,10,False,True,GEO,False,False,121,68.8,0.871,0,7
+PMC11614740,research-article,Nature Neuroscience,False,,2869,6075,151,69,12,8,0,4,xml_fig,0,1,4,0,0,34,False,True,,True,True,40,46.1,0.923,0,8
+PMC11614741,research-article,Nature Neuroscience,False,,7587,5763,155,97,15,5,0,10,xml_fig,0,4,10,0,0,2,False,True,GitHub,False,False,14,18.6,0.867,0,5
+PMC11614743,research-article,Nature Neuroscience,False,,2657,7113,168,63,10,8,0,2,text_refs,0,39,2,0,0,24,False,True,GitHub,False,False,14,26.5,0.587,3,8
+PMC11614744,research-article,Nature Neuroscience,False,,4823,7131,159,82,14,4,0,10,xml_fig,0,0,10,0,0,4,False,True,GEO,True,False,63,66.4,0.887,0,4
+PMC11622175,research-article,The Journal of Neuroscience,False,,2323,7071,234,63,6,6,0,0,,0,0,0,0,0,0,False,False,,False,False,22,10.1,0.767,2,6
+PMC11622176,research-article,The Journal of Neuroscience,False,,3475,5576,204,53,10,10,0,0,,0,0,0,0,0,0,False,False,,False,False,26,15.4,1.0,1,10
+PMC11622180,research-article,The Journal of Neuroscience,False,,3397,5151,249,84,11,11,0,0,,0,0,0,0,0,0,False,False,,False,False,23,39.3,0.974,0,11
+PMC11638810,research-article,The Journal of Neuroscience,False,,2271,5393,253,91,8,8,0,0,text_refs,0,0,7,0,0,4,False,False,,False,False,68,51.2,0.976,4,8
+PMC11638811,research-article,The Journal of Neuroscience,False,,1804,4889,255,43,5,5,0,0,,0,0,0,0,0,0,False,False,,False,False,16,17.3,1.0,4,5
+PMC11638812,research-article,The Journal of Neuroscience,False,,2330,4219,243,63,6,6,0,0,text_refs,0,0,4,0,0,7,False,False,,False,False,24,84.9,0.971,0,6
+PMC11644823,research-article,Cell reports,True,,1313,4580,157,59,6,6,0,0,text_refs,3,0,0,0,0,1,False,False,,False,True,35,114.2,0.987,0,6
+PMC11661794,research-article,eLife,False,,4270,21078,200,108,6,5,0,1,xml_fig,0,0,0,0,0,2,False,True,GitHub,False,False,32,7.6,0.4,0,5
+PMC11680506,research-article,eNeuro,False,,2842,11228,153,99,7,7,0,0,text_refs,0,0,5,0,0,18,False,False,,False,False,74,44.0,0.858,0,7
+PMC11693435,research-article,eNeuro,False,,1953,7379,240,47,6,6,0,0,text_refs,0,0,6,0,0,24,False,True,GitHub,False,False,52,48.2,0.917,0,6
+PMC11775439,research-article,eNeuro,False,,1084,4597,237,55,8,5,0,0,text_refs,0,0,4,0,0,10,False,False,,False,False,17,64.1,0.826,1,5
+PMC11833509,research-article,Cell,False,,5106,9878,148,139,7,7,0,0,text_refs,7,0,0,0,0,18,False,True,,True,True,105,44.1,0.913,0,7
+PMC11913778,brief-report,Neuron,False,,3418,4605,166,61,5,4,1,0,text_refs,7,0,0,0,0,4,False,True,,False,True,17,30.2,0.805,0,4
+PMC12002793,research-article,eLife,False,,1131,7589,212,94,10,7,0,3,xml_fig,0,3,0,3,0,2,False,True,Zenodo,False,False,104,95.8,0.624,0,7
+PMC12080562,research-article,Cell reports,True,,5324,6926,148,80,4,4,0,0,text_refs,6,0,0,0,0,2,False,True,Zenodo;GitHub,True,True,75,71.8,0.84,0,4
+PMC12151539,research-article,eLife,False,,8587,7806,125,63,25,7,0,18,xml_fig,17,0,0,18,0,6,True,True,,False,False,67,35.8,0.408,0,7
+PMC12161772,research-article,Cell reports,True,,3088,4537,122,62,7,7,0,0,text_refs,10,0,0,0,0,4,False,True,,True,True,29,31.3,0.75,0,7
+PMC12309856,research-article,Cell reports,True,,6987,5244,153,101,7,7,0,0,text_refs,7,0,0,0,0,1,False,True,Zenodo,True,True,28,52.8,0.949,0,7
+PMC12370197,research-article,PLOS Biology,False,,3223,6182,216,87,9,9,0,0,text_refs,1,0,0,0,7,16,False,True,,False,False,11,23.9,0.821,1,9
+PMC12371101,research-article,Nature Communications,False,,4329,6534,149,93,6,6,0,0,text_refs,0,9,0,0,0,9,False,True,,True,False,50,55.7,0.841,0,6
+PMC12380431,research-article,eLife,False,,3370,10794,234,111,15,4,0,10,xml_fig,6,0,0,10,0,2,False,True,Zenodo;GEO,False,True,117,60.6,0.726,0,4
+PMC12419199,research-article,Current biology : CB,True,,1972,2338,133,47,4,4,0,0,text_refs,3,0,0,0,0,1,False,True,Mendeley,True,True,9,49.8,0.791,0,4
+PMC12456964,research-article,Cell,False,,7023,7039,144,104,15,7,1,7,xml_fig,7,0,0,0,0,14,False,True,GEO,True,True,52,63.6,0.882,1,7
+PMC12458795,research-article,Cell,True,,7679,9190,150,92,7,7,0,0,,0,0,0,0,0,8,False,True,GEO,True,True,73,62.5,0.795,1,7
+PMC12485024,research-article,Nature Communications,False,,5346,6727,165,55,6,6,0,0,text_refs,0,21,0,0,0,6,False,True,,True,False,27,66.6,0.974,0,6
+PMC12520659,research-article,eLife,False,,2786,8884,248,90,7,6,0,1,xml_fig,0,0,0,1,0,10,True,True,,False,True,80,59.7,0.628,1,6
+PMC12588113,research-article,Cell reports,True,,2355,7247,151,43,6,6,0,0,text_refs,10,0,0,0,0,1,False,True,Zenodo;GitHub,True,True,45,140.8,0.985,0,6
+PMC12594053,research-article,Neuron,False,,5649,7224,160,46,8,7,1,0,text_refs,5,0,0,0,0,8,False,True,OSF,True,True,11,10.0,0.667,0,7
+PMC12604857,research-article,eLife,False,,3106,6206,181,134,17,8,0,8,xml_fig,7,1,0,8,0,1,False,True,GitHub;Dryad,False,False,27,46.3,0.871,1,8
+PMC12616578,research-article,Cell,True,,14136,6930,164,153,7,7,0,0,text_refs,7,0,0,0,0,4,False,True,Zenodo;GitHub,True,True,50,60.2,0.963,0,7
+PMC12638043,research-article,eLife,False,,1112,5800,248,52,12,7,0,5,xml_fig,0,2,0,5,0,32,True,True,,False,True,49,32.9,0.821,0,7
+PMC12668486,research-article,PLOS Biology,False,,1219,6804,250,123,8,8,0,0,text_refs,0,0,0,0,7,8,False,True,,False,False,38,60.7,0.842,0,8
+PMC12671805,research-article,PLOS Biology,False,,2229,6823,179,63,6,6,0,0,text_refs,0,0,0,0,4,12,False,True,,False,False,61,80.1,0.915,0,6
+PMC12672373,research-article,Nature Neuroscience,False,,3112,6722,161,70,16,7,0,9,xml_fig,0,0,9,0,0,8,False,True,GEO,False,False,62,61.6,0.81,0,7
+PMC12672374,research-article,Nature Neuroscience,False,,9069,6418,149,98,17,8,0,9,xml_fig,0,0,9,0,0,13,False,True,GEO,False,False,37,75.5,0.917,0,8
+PMC12677117,research-article,The Journal of Neuroscience,False,,3744,5246,190,82,5,5,0,0,text_refs,5,0,0,0,0,0,False,False,,False,False,23,13.6,1.0,1,5
+PMC12677130,research-article,The Journal of Neuroscience,False,,4034,4667,136,66,5,5,0,0,text_refs,5,0,0,0,0,0,False,True,OSF,False,False,5,5.2,1.0,0,5
+PMC12677133,research-article,The Journal of Neuroscience,False,,3095,5166,238,35,5,5,0,0,text_refs,4,0,0,0,0,0,False,False,,False,False,32,49.4,0.787,0,5
+PMC12696617,research-article,The Journal of Neuroscience,False,,3307,6423,256,76,4,4,0,0,,0,0,0,0,0,0,False,False,,False,False,49,55.5,0.598,0,4
+PMC12696618,research-article,The Journal of Neuroscience,False,,1980,6960,258,50,10,10,0,0,text_refs,7,0,0,0,0,0,False,False,,False,False,45,59.9,0.901,0,10
+PMC12696621,research-article,The Journal of Neuroscience,False,,1521,5040,254,29,6,6,0,0,text_refs,1,0,0,0,0,0,False,False,,False,False,29,72.7,0.894,0,6
+PMC12707685,research-article,PLOS Biology,False,,3409,9257,249,100,8,8,0,0,text_refs,0,0,0,0,5,6,False,True,Zenodo,False,False,31,62.1,0.671,0,8
+PMC12711331,research-article,eNeuro,False,,2085,9601,204,97,6,6,0,0,,0,0,0,0,0,0,False,False,,False,False,75,46.3,0.819,0,6
+PMC12712896,research-article,Neuron,True,,5007,8038,155,77,6,6,0,0,text_refs,6,0,0,0,0,2,False,True,GitHub,False,True,82,67.4,1.0,3,6
+PMC12721876,research-article,eNeuro,False,,2368,4851,230,87,4,4,0,0,text_refs,0,0,4,0,0,11,False,True,OSF,False,False,1,0.4,0,0,4
+PMC12747469,research-article,eNeuro,False,,2769,5839,241,33,4,4,0,0,,0,0,0,0,0,4,False,False,,False,False,25,14.3,1.0,1,4
+PMC12749485,research-article,Nature Communications,False,,2704,7641,179,80,6,6,0,0,text_refs,10,1,0,0,0,8,False,True,,False,False,31,57.3,0.888,0,6
+PMC12757508,research-article,eNeuro,False,,3125,2567,254,17,5,5,0,0,text_refs,0,0,5,0,0,9,False,True,GitHub,False,False,12,17.0,0.607,0,5
+PMC12821072,research-article,Cell reports,True,,3240,5315,155,65,7,7,0,0,text_refs,6,0,0,0,0,1,False,True,,True,True,26,67.3,1.0,1,7
+PMC12834227,research-article,Neuron,True,,6146,6341,150,148,8,8,0,0,text_refs,8,0,0,0,0,9,False,True,Zenodo;GEO,True,True,85,98.3,0.899,0,8
+PMC12877189,research-article,Nature Communications,False,,6699,5202,143,55,6,6,0,0,text_refs,6,9,0,0,0,4,False,True,Zenodo,True,False,26,47.1,0.802,0,6
+PMC12919930,research-article,PLOS Biology,False,,2951,5817,156,81,5,5,0,0,text_refs,6,0,0,0,20,23,False,True,Zenodo;GitHub,False,False,11,31.5,1.0,0,5
+PMC12935283,research-article,Neuron,True,,5165,8890,145,103,8,8,0,0,text_refs,8,0,0,0,0,2,False,True,GitHub,False,True,97,56.8,0.926,4,8
+PMC12981004,research-article,Neuron,True,,9216,8725,151,101,7,7,0,0,text_refs,20,0,0,0,0,4,False,True,DANDI;figshare;Zenodo;GitHub,True,True,67,43.3,0.852,0,7
+PMC12987384,research-article,Cell reports,True,,4827,10073,153,134,7,7,0,0,text_refs,6,0,0,0,0,2,False,True,,False,True,90,57.2,0.873,0,7
+PMC13156930,research-article,Current biology : CB,True,,2238,4970,181,73,6,6,0,0,text_refs,6,0,0,0,0,2,False,True,,True,True,39,83.1,0.912,0,6
+PMC13178472,research-article,Cell reports,True,,7672,3428,124,37,7,7,0,0,text_refs,13,0,0,0,0,2,False,True,,True,True,52,93.2,0.901,0,7
+PMC13250448,research-article,Current biology : CB,True,,2895,4853,149,60,7,7,0,0,text_refs,7,0,0,0,0,1,False,True,GitHub,True,False,35,45.4,0.948,0,7
+PMC13289887,research-article,PLOS Biology,False,,1827,8679,206,67,7,7,0,0,text_refs,0,6,0,0,8,26,False,True,Zenodo,False,False,34,18.6,1.0,0,7
+PMC13331568,research-article,Current biology : CB,True,,4796,8465,145,85,5,5,0,0,text_refs,3,0,0,0,0,4,False,True,OSF,False,True,42,18.7,0.893,0,5
+PMC13379002,research-article,PLOS Biology,False,,2724,5979,172,72,7,7,0,0,,0,0,0,0,0,5,True,True,,False,False,17,10.1,0.916,0,7
+PMC13387613,research-article,PLOS Biology,False,,2098,6802,159,108,5,5,0,0,text_refs,0,0,0,0,8,20,False,True,Zenodo,False,False,70,32.8,0.91,0,5
+PMC13393572,research-article,Current biology : CB,True,,5784,6255,242,149,7,7,0,0,text_refs,7,0,0,0,0,2,False,True,GitHub,True,True,15,17.9,0.964,0,7
+PMC13411057,research-article,Cell,True,,6558,5152,150,81,7,7,0,0,text_refs,7,0,0,0,0,1,False,True,GEO,True,True,46,88.3,0.911,0,7
+PMC13426080,research-article,Neuron,True,,3067,6489,154,117,7,7,0,0,text_refs,7,0,0,0,0,3,False,True,Zenodo;GEO,True,True,31,34.3,0.881,0,7
+PMC13436961,research-article,eLife,False,,3064,10764,176,110,12,9,0,3,xml_fig,0,0,0,3,0,10,True,True,GEO,False,True,93,32.5,0.87,0,9
+PMC13446465,research-article,Cell,True,,8298,5850,148,137,7,7,0,0,text_refs,13,0,0,0,0,2,False,True,Zenodo;GitHub;GEO,True,True,74,77.7,0.967,0,7
+PMC13466540,research-article,eLife,False,,3762,6878,182,86,11,4,0,7,xml_fig,6,0,0,7,0,16,False,True,Dryad,True,False,85,61.6,0.823,0,4
+PMC13470625,research-article,eNeuro,False,,4156,10046,250,47,10,10,0,0,,0,0,0,0,0,0,False,False,,False,False,20,10.3,1.0,3,10
+PMC13472629,research-article,eLife,False,,2818,6582,223,75,8,5,0,3,xml_fig,0,0,0,3,0,8,True,True,,True,True,87,54.8,0.713,0,5
+PMC13484472,research-article,Nature Communications,False,,5285,8924,155,115,6,6,0,0,text_refs,0,11,0,0,0,10,False,True,GEO,False,False,58,48.4,0.874,0,6
+PMC13537306,research-article,Cell,True,,7072,5438,149,75,7,7,0,0,text_refs,16,0,0,0,0,1,False,True,GEO;Mendeley,True,True,65,65.5,0.892,0,7
+PMC13565020,research-article,Neuron,True,,8246,8932,151,119,8,8,0,0,text_refs,10,0,0,0,0,2,False,False,,False,True,81,42.6,0.972,0,8
+PMC13575122,research-article,Nature Communications,False,,4836,7764,146,110,8,8,0,0,text_refs,5,0,0,0,0,8,False,True,,True,False,22,53.9,0.922,0,8
+PMC13592531,research-article,Neuron,True,,8493,9111,153,125,6,6,0,0,text_refs,16,0,0,0,0,4,False,True,DANDI;GitHub;GEO,False,True,103,63.5,0.867,0,6
+PMC13630386,research-article,eLife,False,,2005,8088,241,102,15,6,0,9,xml_fig,0,0,0,9,0,2,False,True,figshare;GitHub,False,False,58,61.2,0.892,0,6
+PMC13656317,research-article,Cell reports,True,,3167,10063,150,111,7,7,0,0,text_refs,3,0,0,0,0,2,False,True,,False,True,87,33.8,0.877,0,7
+PMC13666832,research-article,Neuron,False,,5105,11192,180,129,8,7,1,0,text_refs,7,0,0,0,0,22,False,True,,True,True,65,35.3,0.94,0,7
+PMC13675009,research-article,eLife,False,,2629,4504,172,42,11,4,0,4,xml_fig,4,0,0,4,0,2,False,True,GEO,False,False,33,32.3,1.0,0,4
+PMC13710536,research-article,Nature Communications,False,,3373,6397,147,93,6,6,0,0,text_refs,8,0,0,0,0,6,False,True,figshare,True,False,32,51.0,0.89,0,6
+PMC13719166,research-article,eLife,False,,2674,4801,155,84,14,5,0,5,xml_fig,4,0,0,5,0,14,True,True,GitHub,False,True,31,45.8,0.67,0,5
+PMC13720044,research-article,Nature Communications,False,,3199,5480,163,117,6,6,0,0,text_refs,7,0,0,0,0,4,False,True,,True,False,20,16.3,0.919,0,6
+PMC13724273,research-article,Nature Neuroscience,False,,5078,6635,162,105,18,8,0,10,xml_fig,0,0,10,0,0,14,False,True,GitHub,False,False,28,29.9,0.898,0,8
+PMC13724276,research-article,Nature Neuroscience,False,,8357,7983,164,76,14,6,0,8,text_refs,0,16,8,0,0,14,False,True,,True,False,28,24.7,1.0,0,6
+PMC13724280,research-article,Nature Neuroscience,False,,3892,9058,165,84,16,6,0,10,text_refs,0,12,10,0,0,66,False,True,,True,False,31,35.2,0.932,0,6
+PMC13757251,research-article,The Journal of Neuroscience,False,,3396,3362,193,72,5,5,0,0,text_refs,5,0,0,0,0,0,False,True,OSF,False,False,11,17.2,0.886,0,5
+PMC13757253,research-article,The Journal of Neuroscience,False,,1494,7042,262,66,5,5,0,0,text_refs,0,5,0,0,0,0,False,True,GitHub;OpenNeuro,False,False,32,19.4,0.75,0,5
+PMC13775838,research-article,Current biology : CB,True,,2785,7908,168,84,7,7,0,0,text_refs,7,0,0,0,0,4,False,False,,False,True,65,70.6,0.94,0,7
+PMC13783503,research-article,The Journal of Neuroscience,False,,2555,4172,219,48,7,5,0,0,text_refs,0,1,0,0,0,0,False,False,,False,False,24,36.2,0.907,1,5
+PMC13783512,research-article,The Journal of Neuroscience,False,,2582,5270,248,78,7,7,0,0,text_refs,0,3,0,0,0,0,False,False,,False,False,31,69.6,0.986,0,7
+PMC13783515,research-article,The Journal of Neuroscience,False,,5098,5613,249,62,7,7,0,0,text_refs,0,1,0,0,0,0,False,False,,False,False,5,9.2,0.914,0,7
+PMC13788753,research-article,Cell,True,,5024,7596,144,105,6,6,0,0,text_refs,16,0,0,0,0,1,False,True,Zenodo,True,True,50,65.8,0.976,0,6
+PMC13803433,research-article,eNeuro,False,,1617,6325,191,61,5,5,0,0,text_refs,15,15,10,0,0,24,False,False,,False,False,13,7.7,0.481,2,5
+PMC13803434,research-article,eNeuro,False,,2223,4280,17,38,6,5,1,0,,0,0,0,0,0,0,False,True,GitHub,True,False,13,13.0,0.7,0,5
+PMC13803462,research-article,eNeuro,False,,1945,5278,221,50,6,6,0,0,text_refs,0,0,5,0,0,10,False,False,,False,False,36,33.6,0.898,3,6
+PMC13808774,research-article,The Journal of Neuroscience,False,,2553,5361,168,73,6,6,0,0,text_refs,0,5,0,0,0,0,False,True,GitHub;OSF,False,False,9,28.6,0.883,0,6
+PMC13808777,research-article,eNeuro,False,,4341,8106,10,97,7,6,1,0,text_refs,0,0,5,0,0,12,False,False,,False,False,54,37.1,0.939,0,6
+PMC13814390,research-article,Neuron,True,,11565,7581,168,89,6,6,0,0,text_refs,12,0,0,0,0,8,False,True,,False,True,76,39.7,0.874,0,6
+PMC13815880,research-article,Cell reports,True,,3436,8301,150,80,7,7,0,0,text_refs,14,0,0,0,0,8,False,True,Zenodo;GitHub;GEO,True,True,52,48.9,0.964,0,7
+PMC5790377,research-article,eLife,False,http://creativecommons.org/licenses/by/4.0/,1729,4623,145,67,13,7,0,6,xml_fig,0,0,0,6,0,1,False,False,,False,False,30,27.5,0.958,0,7
+PMC5847171,research-article,Cell,False,,4614,6913,135,41,14,7,1,6,xml_fig,6,0,0,0,0,14,False,False,,False,True,50,77.6,0.992,0,7
+PMC5964317,research-article,Nature Communications,False,OpenAccess,3347,4734,153,68,7,7,0,0,text_refs,0,6,0,0,0,11,False,True,,False,False,22,13.3,0.694,0,7
+PMC5973539,research-article,Current biology : CB,True,open-access,3038,5130,149,78,4,4,0,0,text_refs,4,0,0,0,0,2,False,False,,False,True,20,36.9,0.917,0,4
+PMC5988562,research-article,Current Biology,False,CC BY-NC-ND,2268,4862,251,56,4,4,0,0,text_refs,4,0,0,0,0,2,False,False,,False,True,32,89.0,0.958,0,4
+PMC5990494,research-article,Cell Reports,False,,881,4761,158,34,7,6,1,0,text_refs,5,0,0,0,0,4,False,False,,False,False,22,15.2,0.886,0,6
+PMC6008053,research-article,eLife,False,,4109,7413,152,59,17,6,0,11,xml_fig,0,0,0,11,0,28,True,True,,False,False,44,20.4,0.935,0,6
+PMC6014725,research-article,eLife,False,http://creativecommons.org/licenses/by/4.0/,1863,3562,196,53,15,4,0,6,xml_fig,0,0,0,6,0,10,True,True,,False,False,5,8.2,0.589,0,4
+PMC6018400,research-article,Nature Communications,False,OpenAccess,1749,3260,149,69,5,5,0,0,,0,0,0,0,0,1,False,True,,True,False,9,28.2,0.915,0,5
+PMC6029811,research-article,PLoS Biology,False,http://creativecommons.org/licenses/by/4.0/,3943,7810,216,83,10,10,0,0,text_refs,0,0,0,0,10,13,False,True,figshare;GEO,False,False,38,20.6,0.969,4,10
+PMC6063995,research-article,Cell,False,,11552,7953,155,128,15,7,1,7,xml_fig,7,0,0,0,0,16,False,False,,False,True,35,31.8,0.949,0,7
+PMC6067750,research-article,PLoS Biology,False,,1021,5840,168,62,6,6,0,0,,0,0,0,0,0,12,False,True,,False,False,23,12.5,1.0,0,6
+PMC6082575,research-article,PLoS Biology,False,http://creativecommons.org/licenses/by/4.0/,908,4522,262,105,8,8,0,0,text_refs,0,0,0,0,6,7,False,True,,False,False,60,99.3,0.973,4,8
+PMC6088228,research-article,Cell Reports,False,,1177,5183,152,57,8,7,1,0,text_refs,7,0,0,0,0,16,False,False,,False,False,20,28.7,1.0,0,7
+PMC6092419,research-article,Cell,False,CC BY-NC-ND,4222,4808,148,89,13,7,1,5,xml_fig,5,0,0,0,0,3,False,False,,False,True,35,56.5,0.78,0,7
+PMC6137820,brief-report,Cell Reports,False,CC BY,1281,3084,146,42,6,5,1,0,text_refs,7,0,0,0,0,3,False,False,,False,True,31,58.5,0.956,0,5
+PMC6173057,research-article,Cell,False,CC BY,7993,4536,151,72,15,7,1,7,xml_fig,7,0,0,0,0,6,False,False,,False,True,41,61.4,0.933,0,7
+PMC6175576,research-article,eLife,False,,3267,8658,191,72,18,11,0,7,xml_fig,0,3,0,7,0,10,True,True,,False,True,109,99.4,0.975,1,11
+PMC6185108,research-article,eLife,False,,3039,8272,153,88,15,7,0,8,xml_fig,0,0,0,8,0,8,False,True,,False,True,85,42.4,0.863,0,7
+PMC6185912,research-article,Nature Communications,False,OpenAccess,1704,4477,144,61,7,7,0,0,text_refs,0,4,0,0,0,2,False,True,,True,False,40,84.8,0.95,0,7
+PMC6195680,research-article,Neuron,False,,5260,8574,153,73,7,7,0,0,text_refs,8,0,0,0,0,16,False,False,,False,True,13,7.3,0.833,0,7
+PMC6226578,research-article,Neuron,False,CC BY,3255,6686,141,103,7,6,1,0,text_refs,9,0,0,0,0,2,False,False,,False,True,12,14.2,0.944,0,6
+PMC6231761,research-article,eLife,False,http://creativecommons.org/licenses/by/4.0/,1249,7030,149,89,18,8,0,10,xml_fig,0,0,0,10,0,1,False,True,,False,False,31,43.7,1.0,0,8
+PMC6243198,research-article,eNeuro,False,open-access,1464,4293,2,49,10,9,1,0,,0,0,0,0,0,0,False,False,,False,False,20,24.9,1.0,0,9
+PMC6246886,research-article,The Journal of Neuroscience,False,,3739,5188,298,47,8,8,0,0,,0,0,0,0,0,4,False,True,,True,False,30,18.6,1.0,3,8
+PMC6246887,research-article,The Journal of Neuroscience,False,,4707,6176,335,81,4,4,0,0,,0,0,0,0,0,0,False,False,,False,False,47,26.4,1.0,0,4
+PMC6261686,research-article,Nature neuroscience,True,,3993,4791,150,50,4,4,0,0,text_refs,0,15,0,0,0,20,False,False,,False,False,21,36.4,0.843,3,4
+PMC6262148,research-article,The Journal of Neuroscience,False,,1813,6644,318,60,9,9,0,0,,0,0,0,0,0,0,False,False,,False,False,66,75.6,0.866,0,9
+PMC6276991,research-article,Nature neuroscience,False,,4284,5956,151,54,8,8,0,0,text_refs,0,8,0,0,0,8,False,False,,False,False,20,11.3,0.0,0,8
+PMC6277817,research-article,Neuron,False,CC BY,5637,5851,157,77,6,6,0,0,text_refs,8,0,0,0,0,2,False,False,,False,True,31,54.9,0.974,0,6
+PMC6277851,research-article,Neuron,False,CC BY,4104,3945,152,97,8,7,1,0,text_refs,6,0,0,0,0,4,False,False,,False,True,33,66.6,0.943,0,7
+PMC6284111,research-article,The Journal of Neuroscience,False,,1186,3352,358,26,4,4,0,0,,0,0,0,0,0,0,False,False,,False,False,15,18.3,0.333,3,4
+PMC6290295,research-article,The Journal of Neuroscience,False,open-access,1353,3861,363,52,4,4,0,0,,0,0,0,0,0,0,False,False,,False,False,9,19.9,0.958,0,4
+PMC6292977,research-article,Neuron,False,CC BY-NC-ND,4971,3954,151,48,7,7,0,0,text_refs,8,0,0,0,0,6,False,False,,False,True,11,16.1,0.933,0,7
+PMC6302093,research-article,Nature Communications,False,,3828,6905,149,60,8,8,0,0,text_refs,0,6,0,0,0,4,False,True,,True,False,33,63.7,0.978,1,8
+PMC6303192,research-article,Current Biology,False,,1002,6370,254,50,7,7,0,0,text_refs,3,0,0,0,0,4,False,False,,False,True,17,41.8,0.94,0,7
+PMC6307982,research-article,Neuron,False,,4593,8277,171,64,8,8,0,0,text_refs,8,0,0,0,0,6,False,False,,False,True,22,11.5,0.819,0,8
+PMC6324823,research-article,PLoS Biology,False,,2918,14304,216,128,8,8,0,0,text_refs,0,0,0,0,8,18,False,True,,False,False,115,86.2,0.993,0,8
+PMC6325532,research-article,eNeuro,False,open-access,1688,3117,184,48,14,6,0,0,,0,0,0,0,0,0,False,False,,False,False,4,8.8,1.0,1,6
+PMC6325533,research-article,eNeuro,False,,2704,5210,261,60,5,5,0,0,,0,0,0,0,0,0,False,False,,False,False,49,41.9,0.676,1,5
+PMC6325556,research-article,eNeuro,False,,1043,10252,255,59,8,8,0,0,,0,0,0,0,0,8,False,False,,False,False,53,44.7,0.973,1,8
+PMC6333918,research-article,Cell,False,CC BY,3969,4655,150,69,13,7,1,5,xml_fig,5,0,0,0,0,5,False,False,,False,True,53,64.7,0.949,0,7
+PMC6424821,research-article,Cell,False,CC BY,5071,4731,155,39,15,7,1,7,xml_fig,7,0,0,0,0,1,False,False,,False,True,38,133.0,0.966,0,7
+PMC6430207,research-article,Nature neuroscience,True,,2092,9714,156,74,3,3,0,0,text_refs,14,14,0,0,0,8,False,True,,False,False,129,68.1,0.75,2,3
+PMC6445349,research-article,Nature neuroscience,False,,3260,6946,150,79,5,5,0,0,text_refs,0,5,0,0,0,20,False,False,,False,False,54,44.5,0.794,5,5
+PMC6499537,research-article,eLife,False,http://creativecommons.org/licenses/by/4.0/,2079,3573,125,51,15,7,0,3,xml_fig,0,0,0,3,0,1,False,True,GitHub,False,True,12,15.7,0.903,0,7
+PMC6506276,research-article,Cell,False,CC BY,7615,5073,155,60,14,7,1,6,xml_fig,6,0,0,0,0,1,False,False,,False,True,1,0.4,0.929,0,7
+PMC6509281,research-article,Current Biology,False,,4267,6407,244,86,5,4,1,0,text_refs,4,0,0,0,0,4,False,True,Zenodo,False,True,27,38.9,0.944,0,4
+PMC6541437,research-article,eLife,False,http://creativecommons.org/licenses/by/4.0/,2683,4348,143,62,18,7,0,8,xml_fig,0,0,0,8,0,1,False,True,GitHub,False,True,38,95.7,0.864,0,7
+PMC6557841,research-article,Nature Communications,False,,3292,5424,154,69,5,5,0,0,text_refs,0,10,0,0,0,6,False,True,,True,False,27,40.7,0.853,0,5
+PMC6576792,research-article,PLoS Biology,False,,2046,9554,208,128,8,8,0,0,text_refs,0,0,0,0,7,20,False,True,,False,False,71,35.4,1.0,1,8
+PMC6579485,research-article,Cell,False,,4612,10457,149,102,13,6,1,6,xml_fig,6,0,0,0,0,12,False,True,GEO,False,True,80,48.7,0.979,0,6
+PMC6580657,research-article,The Journal of Neuroscience,False,,2020,6371,362,59,5,5,0,0,,0,0,0,0,0,0,False,False,,False,False,43,37.9,0.88,0,5
+PMC6629371,research-article,eLife,False,http://creativecommons.org/licenses/by/4.0/,2191,6144,148,57,14,6,0,8,xml_fig,0,0,0,8,0,10,True,True,,False,True,15,31.3,0.979,0,6
+PMC6658127,research-article,Cell reports,True,open-access,1099,5165,151,58,7,7,0,0,text_refs,2,0,0,0,0,1,False,False,,False,True,37,79.8,0.935,0,7
+PMC6694133,research-article,Nature Communications,False,OpenAccess,2861,4967,150,69,7,7,0,0,text_refs,0,12,0,0,0,3,False,True,,False,False,16,29.9,1.0,0,7
+PMC6707163,research-article,Nature Communications,False,,1543,7127,158,74,6,6,0,0,text_refs,0,7,0,0,0,16,False,True,,True,False,25,12.5,0.711,0,6
+PMC6726197,research-article,PLoS Biology,False,http://creativecommons.org/licenses/by/4.0/,2350,5250,148,50,7,7,0,0,text_refs,0,0,0,0,5,15,False,True,,False,False,31,70.6,0.966,0,7
+PMC6752948,research-article,eLife,False,,2451,6322,136,42,13,6,0,7,xml_fig,5,1,0,7,0,26,True,True,GitHub,False,True,49,67.4,0.81,0,6
+PMC6821132,research-article,PLoS Biology,False,http://creativecommons.org/licenses/by/4.0/,4508,6090,249,82,8,8,0,0,text_refs,0,0,0,0,9,14,False,True,,False,False,22,17.8,0.954,0,8
+PMC6837583,research-article,PLoS Biology,False,http://creativecommons.org/licenses/by/4.0/,4674,4415,164,73,5,5,0,0,text_refs,3,0,0,0,9,19,False,True,,False,False,36,47.2,0.986,0,5
+PMC6839404,research-article,Current Biology,False,,2362,5043,187,60,8,7,1,0,text_refs,7,0,0,0,0,6,False,True,,False,True,19,44.4,0.962,1,7
+PMC6839619,research-article,Neuron,False,CC BY,4192,6213,150,80,7,7,0,0,text_refs,7,0,0,0,0,5,False,True,,False,True,59,116.9,0.961,0,7
+PMC6859477,brief-report,Current Biology,False,,3082,3431,267,52,4,4,0,0,text_refs,4,0,0,0,0,12,False,True,,True,True,13,12.7,0.958,0,4
+PMC6859713,research-article,Neuron,False,CC BY-NC-ND,1915,3112,148,42,5,4,1,0,text_refs,5,0,0,0,0,2,False,True,,False,True,29,42.3,0.972,0,4
+PMC6860986,research-article,eNeuro,False,open-access,2441,5261,253,56,6,6,0,0,text_refs,0,0,2,0,0,3,False,False,,False,False,31,69.8,1.0,0,6
+PMC6860987,research-article,eNeuro,False,open-access,3148,4679,246,58,10,10,0,0,,0,0,0,0,0,0,False,False,,False,False,18,49.1,0.95,0,10
+PMC6867807,research-article,The Journal of Neuroscience,False,open-access,2912,5317,327,62,8,8,0,0,,0,0,0,0,0,0,False,False,,False,False,8,8.2,1.0,1,8
+PMC6868177,research-article,eNeuro,False,,2632,12943,14,124,15,14,1,0,text_refs,0,0,3,0,0,4,False,True,,True,False,91,44.7,0.895,0,14
+PMC6868477,research-article,eNeuro,False,,3599,8919,176,49,11,11,0,0,text_refs,0,0,4,0,0,6,False,False,,False,False,26,22.9,1.0,2,11
+PMC6872593,research-article,Nature Communications,False,,2476,6392,160,61,6,6,0,0,text_refs,0,6,0,0,0,6,False,True,,False,False,52,69.9,0.988,0,6
+PMC6875777,research-article,Nature neuroscience,True,,4366,6262,147,60,7,7,0,0,text_refs,0,15,0,0,0,32,False,True,GitHub,False,False,35,33.2,0.703,0,7
+PMC6884695,research-article,Nature neuroscience,True,,2513,2022,74,32,1,1,0,0,text_refs,6,0,0,0,0,4,False,False,,False,False,17,77.8,0.6,0,1
+PMC6884697,research-article,Nature neuroscience,True,,3805,5414,150,50,14,7,0,7,text_refs,0,11,7,0,0,1,False,False,,False,False,27,78.4,1.0,0,7
+PMC6885014,research-article,Nature neuroscience,False,http://www.nature.com/authors/editorial_policies/license.htm,2257,3877,149,66,10,5,0,5,xml_fig,0,0,5,0,0,10,False,False,,False,False,29,71.3,0.833,0,5
+PMC6891052,research-article,The Journal of Neuroscience,False,open-access,4447,3708,55,71,4,4,0,0,,0,0,0,0,0,0,False,False,,False,False,6,9.8,1.0,0,4
+PMC6891065,research-article,The Journal of Neuroscience,False,,1855,8227,67,105,14,14,0,0,,0,0,0,0,0,0,False,False,,False,False,120,88.1,0.943,5,14
+PMC6897360,research-article,Nature neuroscience,True,,2577,4569,126,64,7,7,0,0,text_refs,0,14,0,0,0,9,False,True,,True,False,4,11.5,0.821,7,7
+PMC6899440,research-article,Neuron,False,CC BY-NC-ND,3110,4628,151,89,8,7,1,0,text_refs,5,0,0,0,0,7,False,True,,True,True,10,8.8,0.852,0,7
+PMC6924958,research-article,eLife,False,http://creativecommons.org/licenses/by/4.0/,2895,5595,151,69,16,6,0,10,xml_fig,0,0,0,10,0,9,False,True,GEO,False,True,24,26.6,0.972,1,6
+PMC6926483,research-article,Neuron,False,CC BY,3935,4932,149,116,6,6,0,0,text_refs,4,0,0,0,0,3,False,True,,False,True,48,63.6,0.95,0,6
+PMC6926484,research-article,Neuron,False,,4022,7127,112,57,7,7,0,0,text_refs,7,0,0,0,0,4,False,True,,True,True,15,21.5,0.925,0,7
+PMC6927742,research-article,eLife,False,,2622,6642,158,43,27,7,0,9,xml_fig,0,0,0,9,0,22,True,True,,False,True,47,53.1,0.972,1,7
+PMC6941223,research-article,Cell Reports,False,CC BY-NC-ND,1840,4503,151,38,8,7,1,0,text_refs,5,0,0,0,0,4,False,True,,False,True,29,47.1,0.903,1,7
+PMC6941234,research-article,Cell Reports,False,CC BY,2969,6136,152,84,8,7,1,0,text_refs,4,0,0,0,0,2,False,True,,False,True,15,26.9,1.0,0,7
+PMC6964913,research-article,PLoS Biology,False,http://creativecommons.org/licenses/by/4.0/,2485,4859,161,100,6,6,0,0,text_refs,0,0,0,0,10,18,False,True,GEO,False,False,38,70.1,1.0,1,6
+PMC6978801,research-article,Cell,False,,4439,8986,170,104,15,7,1,7,xml_fig,7,0,0,0,0,12,False,True,GitHub,True,True,52,25.4,0.854,0,7
+PMC6978936,research-article,The Journal of Neuroscience,False,,1438,5026,258,55,5,5,0,0,,0,0,0,0,0,0,False,False,,False,False,26,20.2,1.0,3,5
+PMC6978939,research-article,The Journal of Neuroscience,False,,2687,5162,390,72,4,4,0,0,,0,0,0,0,0,0,False,False,,False,False,30,27.6,0.95,1,4
+PMC6978951,research-article,The Journal of Neuroscience,False,,2785,7572,326,72,9,9,0,0,,0,0,0,0,0,0,False,False,,False,False,78,48.6,1.0,0,9
+PMC7029879,research-article,PLoS Biology,False,,1948,5979,227,87,5,5,0,0,text_refs,0,0,0,0,2,10,False,True,,False,False,57,52.0,1.0,0,5
+PMC7089768,research-article,eLife,False,,1388,4965,145,24,9,7,0,2,xml_fig,0,0,0,2,0,2,False,True,,False,True,27,21.1,0.839,0,7
+PMC7116148,research-article,Cell,False,CC BY,7754,5201,151,98,15,7,1,7,xml_fig,7,0,0,0,0,1,False,True,,True,True,19,19.4,0.905,0,7
+PMC7146643,research-article,Cell reports,True,,5125,8650,153,74,7,7,0,0,text_refs,8,0,0,0,0,4,False,True,GitHub,False,True,84,55.9,0.854,0,7
+PMC7181881,research-article,Nature Communications,False,OpenAccess,2861,4727,145,68,9,9,0,0,text_refs,0,11,0,0,0,7,False,True,GEO,False,False,33,77.8,1.0,0,9
+PMC7198976,research-article,Current Biology,False,CC BY,8833,4027,142,79,8,7,1,0,text_refs,7,0,0,0,0,2,False,True,,True,True,36,34.8,0.921,0,7
+PMC7199460,research-article,Current biology : CB,True,open-access,2104,2831,198,41,6,6,0,0,text_refs,6,0,0,0,0,2,False,True,,False,True,21,31.4,0.672,0,6
+PMC7297539,research-article,eLife,False,,1754,10975,155,104,16,7,0,8,xml_fig,1,0,0,8,0,6,False,True,,False,False,132,68.8,0.977,0,7
+PMC7357345,research-article,Cell reports,True,,4568,9902,139,125,5,5,0,0,text_refs,6,0,0,0,0,10,False,True,GEO,True,True,150,69.0,0.973,0,5
+PMC7360370,research-article,eLife,False,,2866,8701,153,70,21,7,0,14,xml_fig,0,0,0,14,0,2,False,True,,False,True,62,66.4,0.921,0,7
+PMC7378834,research-article,Nature Communications,False,,1710,6340,158,64,5,5,0,0,text_refs,0,8,0,0,0,6,False,True,DABI/other,False,False,19,15.9,0.933,0,5
+PMC7427333,research-article,Cell,False,CC BY-NC-ND,6831,5103,150,109,15,7,1,7,xml_fig,7,0,0,0,0,10,False,True,GEO;Mendeley,False,True,14,34.8,0.947,0,7
+PMC7440914,research-article,eLife,False,,3243,7791,152,46,15,7,0,7,xml_fig,0,0,0,7,0,10,True,True,GEO,False,True,33,25.9,1.0,1,7
+PMC7443704,research-article,Current Biology,False,CC BY,1461,4099,244,67,7,6,1,0,text_refs,6,0,0,0,0,6,False,True,Zenodo;GitHub,True,True,39,108.7,0.976,0,6
+PMC7443706,research-article,Current Biology,False,CC BY,4447,4623,236,104,8,7,1,0,text_refs,7,0,0,0,0,8,False,True,GitHub,True,True,57,94.3,0.852,0,7
+PMC7467290,research-article,PLoS Biology,False,http://creativecommons.org/licenses/by/4.0/,3408,6480,156,99,6,6,0,0,text_refs,4,0,0,0,4,10,True,True,GitHub,False,False,34,68.9,0.901,0,6
+PMC7467931,research-article,Nature Communications,False,,2169,8626,156,77,8,8,0,0,text_refs,0,7,0,0,0,6,False,True,,True,False,62,66.2,0.933,0,8
+PMC7470825,research-article,eLife,False,http://creativecommons.org/licenses/by/4.0/,3578,2096,90,47,16,3,0,4,xml_fig,0,0,0,4,0,11,True,True,,False,True,4,6.4,0.889,0,3
+PMC7555533,research-article,Nature Communications,False,,2039,7666,157,54,7,7,0,0,text_refs,0,9,0,0,0,6,False,True,,False,False,37,47.4,1.0,0,7
+PMC7610668,research-article,Nature neuroscience,False,,1969,7653,141,50,17,7,0,10,xml_fig,0,0,10,0,0,34,False,True,,False,False,16,14.1,0.929,0,7
+PMC7615112,research-article,Neuron,False,,0,1500,52,15,1,1,0,0,,0,0,0,0,0,0,False,False,,False,False,2,2.6,1.0,1,1
+PMC7615379,research-article,The Journal of neuroscience : the official journal of the Society for Neuroscience,False,,6327,5566,247,79,7,7,0,0,,0,0,0,0,0,0,False,True,GitHub,True,False,13,17.0,0.901,0,7
+PMC7615469,research-article,Neuron,False,,2010,10866,144,134,9,8,0,0,text_refs,12,0,0,0,0,14,False,True,,False,True,102,30.4,1.0,1,8
+PMC7615560,research-article,Cell,False,,6854,5427,150,145,7,7,0,0,text_refs,7,0,0,0,0,9,False,True,,False,True,15,43.4,0.986,0,7
+PMC7616703,research-article,Neuron,False,,6397,4597,148,62,6,6,0,0,text_refs,6,0,0,0,0,1,False,True,,False,True,30,91.9,0.774,0,6
+PMC7617160,research-article,Nature neuroscience,False,,3421,6445,165,50,8,8,0,0,text_refs,0,1,0,0,0,6,False,False,,False,False,30,29.2,0.917,0,8
+PMC7617994,research-article,Current biology : CB,False,,3473,11594,222,121,8,7,0,0,text_refs,11,0,0,0,0,4,False,True,Zenodo,True,True,111,29.0,0.971,0,7
+PMC7618225,research-article,Neuron,False,,13370,6754,146,111,8,8,0,0,text_refs,7,0,0,0,0,1,False,True,,False,False,26,52.3,0.88,1,8
+PMC7618421,research-article,Current biology : CB,False,,2170,1758,249,49,4,4,0,0,text_refs,4,0,0,0,0,1,False,True,,False,True,10,76.7,0.923,0,4
+PMC7619154,research-article,Neuron,False,,8103,6363,144,94,5,4,0,0,text_refs,4,0,0,0,0,2,False,True,,True,True,45,20.9,0.748,0,4
+PMC7619535,research-article,Cell,False,,5595,8570,147,137,8,7,0,0,text_refs,8,0,0,0,0,6,False,True,,False,True,52,64.7,0.894,0,7
+PMC7658809,research-article,Current Biology,False,,1551,6198,182,68,8,7,1,0,text_refs,7,0,0,0,0,4,False,True,,True,True,38,50.5,0.991,1,7
+PMC7665705,research-article,PLoS Biology,False,,2633,6054,258,66,5,5,0,0,text_refs,0,0,0,0,4,14,False,True,,False,False,45,48.2,1.0,0,5
+PMC7675145,research-article,eNeuro,False,open-access,2482,3908,190,40,8,8,0,0,,0,0,0,0,0,0,False,False,,False,False,32,82.5,0.859,1,8
+PMC7686232,research-article,Nature neuroscience,True,,2782,1578,68,23,10,3,0,7,xml_fig,0,0,7,0,0,0,False,True,GitHub,False,False,8,62.6,0.933,0,3
+PMC7688305,research-article,eNeuro,False,open-access,2742,3037,153,54,3,3,0,0,,0,0,0,0,0,0,False,False,,False,False,12,32.9,1.0,0,3
+PMC7723404,research-article,eLife,False,,1675,6954,155,54,6,5,0,1,xml_fig,0,0,0,1,0,2,False,True,,False,False,39,65.6,1.0,0,5
+PMC7724141,research-article,The Journal of Neuroscience,False,,2204,4935,282,77,5,5,0,0,,0,0,0,0,0,0,False,True,OSF,False,False,49,59.0,0.95,1,5
+PMC7724145,research-article,The Journal of Neuroscience,False,,1782,7556,329,64,7,7,0,0,text_refs,0,0,7,0,0,18,False,False,,False,False,64,86.5,0.964,0,7
+PMC7724146,research-article,The Journal of Neuroscience,False,,2295,3942,378,46,4,4,0,0,,0,0,0,0,0,0,False,False,,False,False,38,35.2,0.868,0,4
+PMC7726533,research-article,The Journal of Neuroscience,False,open-access,2854,5888,319,79,11,11,0,0,,0,0,0,0,0,0,False,True,GitHub,False,False,4,3.1,1.0,0,11
+PMC7726543,research-article,The Journal of Neuroscience,False,,3338,7511,363,84,5,5,0,0,text_refs,0,0,7,0,0,38,False,False,,False,False,79,70.1,1.0,0,5
+PMC7726546,research-article,The Journal of Neuroscience,False,open-access,1862,3866,345,76,5,5,0,0,,0,0,0,0,0,0,False,False,,False,False,5,4.0,0.917,0,5
+PMC7736619,research-article,Neuron,False,CC BY,4473,5624,142,80,5,5,0,0,text_refs,5,0,0,0,0,2,False,True,GitHub;OSF,False,True,2,1.0,0.8,0,5
+PMC7736620,research-article,Neuron,False,CC BY-NC-ND,7464,5830,154,98,8,7,1,0,text_refs,11,0,0,0,0,5,False,True,GEO,False,True,42,57.0,0.948,0,7
+PMC7736621,research-article,Neuron,False,CC BY,5255,7399,132,83,8,7,1,0,text_refs,7,0,0,0,0,5,False,True,,True,True,42,43.6,0.832,0,7
+PMC7754708,research-article,Cell,False,CC BY,3620,5658,122,106,11,5,1,5,xml_fig,5,0,0,0,0,0,False,True,,True,True,9,5.5,1.0,0,5
+PMC7768286,research-article,eNeuro,False,open-access,2844,5531,2,77,11,10,1,0,,0,0,0,0,0,0,False,False,,False,False,31,62.9,0.938,0,10
+PMC7769122,research-article,Nature neuroscience,True,,3003,6079,140,55,17,7,0,10,xml_fig,0,0,10,0,0,16,False,True,GEO,True,False,50,72.7,1.0,7,7
+PMC7772055,brief-report,Neuron,False,,4463,4315,137,54,4,4,0,0,text_refs,4,0,0,0,0,4,False,True,,True,True,12,31.9,0.731,0,4
+PMC7772056,research-article,Neuron,False,,4026,5677,160,45,7,7,0,0,text_refs,7,0,0,0,0,4,False,True,,False,True,7,9.3,0.869,0,7
+PMC7773890,research-article,eNeuro,False,,5918,7394,258,37,6,6,0,0,,0,0,0,0,0,0,False,False,,False,False,41,32.8,0.967,2,6
+PMC7846278,research-article,Current Biology,False,CC BY,2947,4029,172,72,8,7,1,0,text_refs,6,0,0,0,0,2,False,True,GitHub,True,True,24,28.6,0.861,0,7
+PMC7938888,research-article,Cell,False,,8379,9362,164,131,13,6,1,6,xml_fig,6,0,0,0,0,4,False,True,figshare,False,True,65,69.4,0.902,0,6
+PMC7954527,research-article,eLife,False,,2435,5412,146,55,10,6,0,4,xml_fig,0,0,1,4,0,16,True,True,,False,True,67,53.3,0.937,0,6
+PMC8054220,research-article,Nature neuroscience,True,,3294,4431,149,57,11,5,0,6,xml_fig,0,0,6,0,0,10,False,True,figshare,True,False,5,3.3,0.753,0,5
+PMC8075581,research-article,eLife,False,,1058,5353,148,84,12,4,0,8,xml_fig,0,0,0,8,0,1,False,True,GitHub,False,False,5,12.7,0.0,0,4
+PMC8346290,research-article,PLoS Biology,False,,1648,3697,155,63,8,8,0,0,text_refs,5,0,0,0,5,7,False,True,,False,False,15,40.5,1.0,0,8
+PMC8346564,research-article,Nature Communications,False,,2411,7465,155,87,6,6,0,0,text_refs,0,3,0,0,0,12,False,True,GitHub,False,False,49,36.9,0.704,0,6
+PMC8357425,research-article,Cell,False,,5015,8045,157,88,14,7,1,6,xml_fig,6,0,0,0,0,2,False,True,GitHub,True,True,30,13.3,0.92,0,7
+PMC8381591,research-article,Cell reports,True,,2055,2980,147,30,4,4,0,0,text_refs,3,0,0,0,0,1,False,True,GitHub,True,True,18,73.2,0.906,0,4
+PMC8410795,research-article,Nature Communications,False,,3983,9013,158,65,8,8,0,0,text_refs,0,10,0,0,0,12,False,True,,True,False,34,26.7,0.864,0,8
+PMC8415616,research-article,PLoS Biology,False,,3124,5186,152,163,7,7,0,0,text_refs,10,0,0,0,10,12,False,True,GitHub,False,False,32,52.5,1.0,0,7
+PMC8445025,research-article,Cell,False,,7389,6306,150,118,14,7,1,6,xml_fig,6,0,0,0,0,1,False,True,,True,True,36,26.5,0.886,0,7
+PMC8445323,research-article,Current Biology,False,,1690,8130,135,98,7,6,1,0,text_refs,6,0,0,0,0,4,False,True,,False,True,16,6.2,1.0,0,6
+PMC8445327,research-article,Current Biology,False,,3075,5704,243,67,8,7,1,0,text_refs,4,0,0,0,0,22,False,True,,True,True,11,13.6,0.971,0,7
+PMC8484468,research-article,Nature Communications,False,,6022,5501,133,104,7,7,0,0,text_refs,0,15,0,0,0,9,False,True,GEO,False,False,47,66.2,0.906,0,7
+PMC8494358,research-article,PLoS Biology,False,,3230,4520,143,93,7,7,0,0,text_refs,39,0,0,0,8,11,False,True,CRCNS,False,False,7,24.4,1.0,0,7
+PMC8497060,research-article,eLife,False,,5755,13760,151,111,17,7,0,10,xml_fig,9,0,0,10,0,18,True,True,GEO,False,True,122,49.9,0.738,1,7
+PMC8501082,research-article,Nature Communications,False,,1845,5244,184,67,5,5,0,0,text_refs,7,0,0,0,0,16,False,True,GitHub,False,False,29,24.1,0.654,0,5
+PMC8523056,research-article,PLoS Biology,False,,1916,5762,174,117,4,4,0,0,text_refs,0,0,0,0,7,8,False,True,,False,False,35,43.1,0.958,0,4
+PMC8527836,research-article,Cell,False,,4208,5928,141,74,16,7,1,8,text_refs,14,0,0,0,0,5,False,True,,False,True,52,42.0,0.8,0,7
+PMC8553627,research-article,Nature Neuroscience,False,,3542,7237,166,70,14,7,0,7,xml_fig,0,6,7,0,0,26,False,True,GEO,True,False,70,57.5,0.901,0,7
+PMC8565927,research-article,eLife,False,,3402,9810,151,100,8,8,0,0,text_refs,4,0,0,0,0,16,True,True,,False,True,71,48.8,0.466,0,8
+PMC8594917,research-article,eLife,False,,3086,7565,150,123,17,7,0,10,xml_fig,0,0,0,10,0,1,False,True,,False,True,36,77.0,0.88,0,7
+PMC8609967,research-article,eNeuro,False,,1236,7611,2,93,11,10,1,0,,0,0,0,0,0,0,False,False,,False,False,15,11.0,0.967,0,10
+PMC8609968,research-article,eNeuro,False,,1205,5357,209,16,6,6,0,0,,0,0,0,0,0,2,False,False,,False,False,37,37.2,1.0,1,6
+PMC8612644,research-article,The Journal of Neuroscience,False,,4017,6552,319,111,13,13,0,0,,0,0,0,0,0,0,False,False,,False,False,27,31.7,0.926,2,13
+PMC8631347,research-article,Cell reports,True,,3653,3924,148,71,4,4,0,0,text_refs,4,0,0,0,0,1,False,True,GitHub;BIL,True,True,8,20.9,0.917,0,4
+PMC8638678,research-article,eNeuro,False,,1640,4308,255,29,5,5,0,0,text_refs,0,0,4,0,0,18,False,True,GitHub,False,False,25,32.2,0.95,0,5
+PMC8638679,research-article,eNeuro,False,,1072,4903,184,40,8,8,0,0,,0,0,0,0,0,0,False,False,,False,False,8,25.4,1.0,4,8
+PMC8638686,research-article,The Journal of Neuroscience,False,,1968,8734,346,67,9,9,0,0,text_refs,0,0,6,0,0,12,False,False,,False,False,98,67.5,0.756,0,9
+PMC8639707,research-article,Nature neuroscience,True,,4000,5873,150,69,17,7,0,10,xml_fig,0,0,10,0,0,1,False,True,,True,False,38,56.3,0.895,0,7
+PMC8639773,research-article,Nature neuroscience,True,,2968,5078,150,87,17,7,0,10,xml_fig,0,5,10,0,0,19,True,True,GEO,False,False,54,132.2,0.962,1,7
+PMC8639786,research-article,Neuron,False,,3829,6333,151,79,8,8,0,0,text_refs,8,0,0,0,0,2,False,True,,False,True,17,52.0,0.927,2,8
+PMC8639805,research-article,Nature neuroscience,True,,4249,5445,147,81,15,8,0,7,xml_fig,0,0,7,0,0,26,True,True,,True,False,23,43.8,0.919,0,8
+PMC8640223,research-article,Cell Reports,False,,3218,5717,151,83,8,7,1,0,text_refs,7,0,0,0,0,3,False,True,,False,True,14,34.8,0.964,0,7
+PMC8651295,research-article,eLife,False,,3212,6400,143,159,13,7,0,6,xml_fig,0,0,0,6,0,37,True,True,,False,True,28,30.3,0.498,1,7
+PMC8660049,research-article,The Journal of Neuroscience,False,,1729,4169,285,47,7,7,0,0,,0,0,0,0,0,0,False,True,,True,False,12,39.5,0.905,0,7
+PMC8672689,research-article,The Journal of Neuroscience,False,,5458,7076,372,82,10,10,0,0,text_refs,0,0,6,0,0,2,False,False,,False,False,18,63.0,1.0,0,10
+PMC8672691,research-article,The Journal of Neuroscience,False,,3569,7897,319,73,6,6,0,0,text_refs,0,0,6,0,0,30,False,True,OpenNeuro,False,False,49,20.1,0.639,1,6
+PMC8672698,research-article,The Journal of Neuroscience,False,,2889,6483,400,89,4,4,0,0,,0,0,0,0,0,0,False,False,,False,False,62,40.1,1.0,4,4
+PMC8691949,research-article,Neuron,False,,5732,8824,152,124,6,6,0,0,text_refs,7,0,0,0,0,4,False,True,,False,True,30,13.5,0.708,1,6
+PMC8691950,research-article,Neuron,False,,3715,12009,160,116,9,8,1,0,text_refs,7,0,0,0,0,4,False,True,,True,True,59,60.2,0.94,0,8
+PMC8691951,research-article,Neuron,False,,5817,10665,161,98,8,8,0,0,text_refs,8,0,0,0,0,4,False,True,,False,True,25,22.4,0.87,0,8
+PMC8691952,research-article,Neuron,False,,6948,8153,150,104,8,7,1,0,text_refs,7,0,0,0,0,2,False,True,,False,True,7,3.7,1.0,1,7
+PMC8761068,research-article,Nature neuroscience,True,,4038,5499,148,51,16,6,0,10,xml_fig,0,9,10,0,0,1,False,True,GitHub,False,False,12,15.2,0.722,0,6
+PMC8837777,research-article,Nature Communications,False,,3037,9240,150,95,5,5,0,0,text_refs,0,26,0,0,0,3,False,True,,False,False,20,53.9,0.6,0,5
+PMC8857049,research-article,Cell,True,,4659,4992,150,90,7,7,0,0,text_refs,7,0,0,0,0,7,False,True,Mendeley,True,True,52,49.0,0.852,0,7
+PMC8917208,research-article,Nature Communications,False,,1639,4190,155,51,4,4,0,0,text_refs,0,2,0,0,0,6,False,True,,False,False,21,35.9,0.922,1,4
+PMC8926842,research-article,Current Biology,False,,3771,7153,171,76,5,4,1,0,text_refs,4,0,0,0,0,4,False,True,,False,True,14,22.9,0.919,0,4
+PMC8962654,research-article,Cell reports,True,,3302,5593,146,73,7,7,0,0,text_refs,8,0,0,0,0,1,False,True,Zenodo;GEO,True,True,30,24.2,1.0,0,7
+PMC8990337,research-article,Cell,True,,0,11516,144,124,7,7,0,0,text_refs,8,0,0,0,0,14,False,True,DANDI,True,True,98,47.2,0.931,6,7
+PMC9178783,research-article,Current biology : CB,True,,0,3795,243,44,5,5,0,0,text_refs,2,0,0,0,0,1,False,False,,False,False,12,23.3,0.884,0,5
+PMC9255775,research-article,PLoS Biology,False,,2132,5156,154,85,8,8,0,0,text_refs,0,0,0,0,6,8,False,True,,False,False,30,44.6,0.944,0,8
+PMC9286736,research-article,eLife,False,,2513,3047,243,50,8,6,0,2,xml_fig,0,0,0,2,0,9,True,True,OSF,False,False,18,42.6,0.713,1,6
+PMC9452556,research-article,Nature Communications,False,,3522,5616,146,71,9,9,0,0,text_refs,13,13,0,0,0,3,False,True,,True,False,25,50.0,0.707,0,9
+PMC9514842,research-article,eLife,False,,1797,4143,147,49,3,3,0,0,,0,0,0,0,0,8,True,True,,False,False,23,24.0,0.631,0,3
+PMC9520588,research-article,Cell reports,True,,2687,4862,154,65,7,7,0,0,text_refs,7,0,0,0,0,2,False,True,,True,True,27,92.3,0.93,0,7
+PMC9563101,research-article,Cell,True,,11303,9279,149,84,7,7,0,0,text_refs,10,0,0,0,0,10,False,True,,True,True,73,42.9,0.753,0,7
+PMC9586953,research-article,Nature Communications,False,,2802,4991,140,55,7,7,0,0,text_refs,0,5,0,0,0,3,False,True,,True,False,6,14.0,1.0,0,7
+PMC9616736,research-article,Current Biology,False,,4266,5002,149,165,8,7,1,0,text_refs,7,0,0,0,0,5,False,True,,False,True,42,28.3,0.851,0,7
+PMC9616738,research-article,Current Biology,False,,2199,6212,257,70,5,5,0,0,text_refs,5,0,0,0,0,8,False,True,,False,True,14,9.9,0.49,0,5
+PMC9624398,research-article,PLOS Biology,False,,1630,5697,157,69,4,4,0,0,text_refs,0,0,0,0,4,12,False,True,,False,False,58,62.5,0.943,0,4
+PMC9630096,research-article,Nature Neuroscience,False,,2959,4772,156,134,6,6,0,0,text_refs,0,13,0,0,0,3,False,True,GitHub,False,False,15,13.4,0.958,1,6
+PMC9630119,research-article,Nature Neuroscience,False,,4671,4306,134,72,15,6,0,9,xml_fig,0,0,9,0,0,4,False,True,GEO,False,False,25,50.9,0.772,0,6
+PMC9640189,research-article,eLife,False,,1670,4867,151,92,10,6,0,4,xml_fig,0,0,0,4,0,1,False,True,GEO,False,True,27,67.0,0.375,0,6
+PMC9647025,research-article,Neuron,False,,3230,5974,151,56,9,8,1,0,text_refs,4,0,0,0,0,2,False,True,,True,True,42,50.8,1.0,0,8
+PMC9653283,research-article,The Journal of Neuroscience,False,,2006,5430,277,84,7,7,0,0,,0,0,0,0,0,2,False,True,,False,False,45,24.7,0.85,2,7
+PMC9671368,research-article,PLOS Biology,False,,1536,6882,235,70,7,7,0,0,text_refs,5,0,0,0,7,22,False,True,GEO,False,False,57,48.9,0.99,0,7
+PMC9698660,research-article,eNeuro,False,,1490,9844,159,77,2,2,0,0,text_refs,0,0,4,0,0,12,False,False,,False,False,57,19.9,1.0,0,2
+PMC9704804,research-article,eLife,False,,5473,7573,236,95,22,4,0,18,xml_fig,0,0,4,18,0,2,False,True,GitHub,False,False,65,28.7,0.208,0,4
+PMC9708565,research-article,Nature Neuroscience,False,,4479,5418,152,74,17,7,0,10,xml_fig,0,0,10,0,0,2,False,True,figshare,False,False,13,34.3,0.786,0,7
+PMC9708566,research-article,Nature Neuroscience,False,,4387,7062,147,70,17,7,0,10,xml_fig,0,0,10,0,0,8,False,True,,True,False,50,50.9,0.897,0,7
+PMC9718351,research-article,eNeuro,False,,1881,5526,187,63,4,4,0,0,,0,0,0,0,0,0,False,False,,False,False,39,28.2,1.0,0,4
+PMC9721308,research-article,eNeuro,False,,3337,3229,250,76,7,7,0,0,,0,0,0,0,0,0,False,False,,False,False,7,27.9,1.0,1,7
+PMC9721309,research-article,eNeuro,False,,985,7084,187,30,13,13,0,0,,0,0,0,0,0,0,False,True,GitHub,False,False,8,10.0,0.667,1,13
+PMC9732829,research-article,The Journal of Neuroscience,False,,4099,8010,357,75,10,10,0,0,text_refs,10,0,0,0,0,0,False,False,,False,False,44,20.8,1.0,1,10
+PMC9732834,research-article,The Journal of Neuroscience,False,,2027,6886,386,107,11,11,0,0,,0,0,0,0,0,0,False,False,,False,False,113,89.2,0.965,5,11
+PMC9747182,research-article,Neuron,False,,5795,8553,167,62,9,8,1,0,text_refs,6,0,0,0,0,8,False,True,,False,True,32,20.3,0.909,1,8
+PMC9761678,research-article,The Journal of Neuroscience,False,,3133,5993,380,90,6,6,0,0,,0,0,0,0,0,0,False,False,,False,False,49,27.6,1.0,3,6
+PMC9761682,research-article,The Journal of Neuroscience,False,,4125,5240,362,32,10,10,0,0,,0,0,0,0,0,0,False,True,figshare,False,False,11,21.8,0.983,0,10
+PMC9761691,research-article,The Journal of Neuroscience,False,,3807,8618,272,130,9,9,0,0,,0,0,0,0,0,3,False,True,GitHub,False,False,52,54.6,0.922,0,9
+PMC9789380,research-article,Cell,True,,6570,8167,138,107,7,7,0,0,text_refs,7,0,0,0,0,6,False,True,,True,True,113,42.9,0.893,0,7
+PMC9796814,research-article,Neuron,False,,2594,4512,146,76,7,7,0,0,text_refs,9,0,0,0,0,3,False,True,,False,True,34,96.4,0.88,0,7
+PMC9796815,research-article,Neuron,False,,4020,6122,149,78,9,8,1,0,text_refs,3,0,0,0,0,2,False,True,,False,True,44,68.6,0.875,0,8
+PMC9797193,research-article,eLife,False,,1899,7735,288,76,7,6,0,0,,0,0,0,0,0,6,True,True,,False,False,46,22.2,0.64,2,6
+PMC9805313,research-article,Cell reports,True,,1691,3760,151,59,4,4,0,0,text_refs,4,0,0,0,0,1,False,True,,True,True,17,24.5,1.0,0,4
+PMC9822265,research-article,eLife,False,,3127,9607,236,105,15,11,0,4,xml_fig,0,0,0,4,0,12,True,True,GitHub,False,True,71,53.5,0.594,0,11
+PMC9946443,research-article,eLife,False,,2619,9131,198,99,18,4,0,7,xml_fig,4,0,0,7,0,2,False,True,Dryad,False,False,90,36.4,0.914,0,4
+PMC9989824,research-article,Cell Reports,False,,1428,5974,179,68,8,7,1,0,text_refs,8,0,0,0,0,14,False,True,,True,True,23,14.1,0.87,0,7
+PPR1227427,preprint,bioRxiv : the preprint server for biology,False,,1961,4602,139,57,5,5,0,0,text_refs,6,0,0,0,0,1,False,True,,True,False,14,26.8,0.848,0,5
+PPR1230989,preprint,bioRxiv : the preprint server for biology,False,,1554,5592,216,106,7,7,0,0,text_refs,6,0,0,0,0,1,False,False,,False,False,31,54.2,0.795,0,7
+PPR1231511,preprint,bioRxiv : the preprint server for biology,False,,2117,5131,198,71,7,7,0,0,text_refs,7,0,0,0,0,1,False,True,GEO,False,False,23,19.3,0.603,0,7
+PPR1233831,preprint,bioRxiv : the preprint server for biology,False,,6316,6210,152,80,7,7,0,0,text_refs,3,0,0,0,0,1,False,True,,False,False,30,23.6,0.933,0,7
+PPR1251476,preprint,bioRxiv : the preprint server for biology,False,,3545,4203,173,60,13,5,0,8,xml_fig,0,0,8,0,0,0,False,False,,False,False,10,20.3,0.498,0,5
+PPR1261132,preprint,bioRxiv : the preprint server for biology,False,,6127,8984,150,127,7,7,0,0,text_refs,7,0,0,0,0,3,False,True,,True,False,53,49.0,0.986,0,7
+PPR1276028,preprint,bioRxiv : the preprint server for biology,False,,1344,3267,219,39,4,2,0,2,text_refs,0,13,0,0,0,1,False,False,,False,False,20,53.9,0.614,1,2
+PPR1281355,preprint,bioRxiv : the preprint server for biology,False,,3018,4593,248,62,6,5,0,0,text_refs,8,8,0,0,0,1,False,True,,False,False,27,28.1,0.719,0,5
