@@ -1,0 +1,28 @@
+{
+ "pct_main_caps_refers_methods": 17.2,
+ "pct_main_caps_refers_supplement": 9.6,
+ "pct_main_caps_refers_other_main_fig": 8.0,
+ "pct_main_caps_same_as_panel": 5.9,
+ "pct_main_caps_colour_semantics": 50.5,
+ "pct_main_caps_log_scale": 14.2,
+ "pct_main_caps_zscore_scaled": 16.1,
+ "pct_main_caps_latex_or_math_markup": 0.9,
+ "pct_main_caps_n_cells": 1.8,
+ "pct_main_caps_n_bio_units": 3.2,
+ "pct_main_caps_gws_threshold": 1.6,
+ "pct_papers_text_terms": {
+  "fdr_any": 39.1,
+  "effect_size": 32.9,
+  "confidence_interval": 25.1,
+  "permutation": 18.9,
+  "bonferroni": 18.1,
+  "cross_validation": 14.8,
+  "bootstrap": 12.8,
+  "benjamini_hochberg": 8.2,
+  "gws_5e8": 8.2,
+  "q_value_storey": 6.6
+ },
+ "disp_formula_median": 0,
+ "pct_papers_ge10_disp_formulas": 10.3,
+ "n_main": 1189
+}

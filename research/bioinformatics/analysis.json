@@ -1,0 +1,609 @@
+{
+ "n_papers": 243,
+ "n_main_figs": {
+  "n": 243,
+  "median": 5,
+  "q1": 4.0,
+  "q3": 6.0,
+  "mean": 4.9,
+  "min": 0,
+  "max": 11
+ },
+ "n_ext_figs_inline": 338,
+ "by_journal_n": {
+  "Genome Biology": 23,
+  "Nucleic Acids Research": 24,
+  "Bioinformatics": 23,
+  "Nature Methods": 24,
+  "Cell Systems": 16,
+  "Nature Genetics": 24,
+  "Genome Research": 17,
+  "Nature Communications": 18,
+  "PLoS Computational Biology": 17,
+  "Nature Biotechnology": 14,
+  "Genome Medicine": 11,
+  "Cell Genomics": 4,
+  "bioRxiv": 28
+ },
+ "article_types": {
+  "research-article": 203,
+  "brief-report": 12,
+  "article": 25,
+  "preprint": 3
+ },
+ "word_count": {
+  "n": 243,
+  "median": 7310,
+  "q1": 4743.0,
+  "q3": 9535.0,
+  "mean": 7446.3,
+  "min": 945,
+  "max": 20903
+ },
+ "methods_words": {
+  "n": 243,
+  "median": 2733,
+  "q1": 1321.0,
+  "q3": 3988.0,
+  "mean": 2948.2,
+  "min": 0,
+  "max": 15935
+ },
+ "n_panels_main": {
+  "n": 243,
+  "median": 21,
+  "q1": 11.0,
+  "q3": 32.0,
+  "mean": 22.5,
+  "min": 0,
+  "max": 71
+ },
+ "caption_words_avg": {
+  "n": 239,
+  "median": 160.8,
+  "q1": 110.8,
+  "q3": 253.0,
+  "mean": 175.1,
+  "min": 9.0,
+  "max": 539.0
+ },
+ "n_abbreviations": {
+  "n": 243,
+  "median": 18,
+  "q1": 11.0,
+  "q3": 29.0,
+  "mean": 21.2,
+  "min": 1,
+  "max": 76
+ },
+ "n_caps_tokens_unique": {
+  "n": 243,
+  "median": 87,
+  "q1": 53.0,
+  "q3": 139.0,
+  "mean": 100.8,
+  "min": 8,
+  "max": 314
+ },
+ "n_caps_tokens_undefined": {
+  "n": 243,
+  "median": 70,
+  "q1": 41.0,
+  "q3": 117.0,
+  "mean": 83.7,
+  "min": 5,
+  "max": 273
+ },
+ "n_abbr_used_far_from_def": {
+  "n": 243,
+  "median": 6,
+  "q1": 2.0,
+  "q3": 11.0,
+  "mean": 7.6,
+  "min": 0,
+  "max": 38
+ },
+ "caption_undefined_abbr_avg": {
+  "n": 239,
+  "median": 4.2,
+  "q1": 2.2,
+  "q3": 6.4,
+  "mean": 4.7,
+  "min": 0.0,
+  "max": 17.0
+ },
+ "max_supp_fig_ref": {
+  "n": 243,
+  "median": 7,
+  "q1": 0.0,
+  "q3": 12.0,
+  "mean": 8.1,
+  "min": 0,
+  "max": 40
+ },
+ "max_ext_fig_ref": {
+  "n": 243,
+  "median": 0,
+  "q1": 0.0,
+  "q3": 0.0,
+  "mean": 1.5,
+  "min": 0,
+  "max": 11
+ },
+ "max_supp_table_ref": {
+  "n": 243,
+  "median": 3,
+  "q1": 0.0,
+  "q3": 8.0,
+  "mean": 5.7,
+  "min": 0,
+  "max": 41
+ },
+ "supp_refs_in_text": {
+  "n": 243,
+  "median": 29,
+  "q1": 9.0,
+  "q3": 50.0,
+  "mean": 33.1,
+  "min": 0,
+  "max": 160
+ },
+ "main_fig_refs_in_text": {
+  "n": 243,
+  "median": 31,
+  "q1": 14.0,
+  "q3": 57.0,
+  "mean": 39.0,
+  "min": 0,
+  "max": 146
+ },
+ "n_refs": {
+  "n": 243,
+  "median": 62,
+  "q1": 42.0,
+  "q3": 84.0,
+  "mean": 65.1,
+  "min": 5,
+  "max": 187
+ },
+ "n_tables": {
+  "n": 243,
+  "median": 0,
+  "q1": 0.0,
+  "q3": 1.0,
+  "mean": 0.7,
+  "min": 0,
+  "max": 9
+ },
+ "n_supp_material_elems": {
+  "n": 243,
+  "median": 3,
+  "q1": 1.0,
+  "q3": 8.0,
+  "mean": 5.1,
+  "min": 0,
+  "max": 25
+ },
+ "panels_per_main_fig": {
+  "n": 1189,
+  "median": 4,
+  "q1": 2.0,
+  "q3": 6.0,
+  "mean": 4.6,
+  "min": 1,
+  "max": 19
+ },
+ "caption_words_per_main_fig": {
+  "n": 1189,
+  "median": 158,
+  "q1": 95.0,
+  "q3": 249.0,
+  "mean": 179.5,
+  "min": 0,
+  "max": 759
+ },
+ "panel_method": {
+  "paren": 268,
+  "bold": 679,
+  "none": 240,
+  "initial": 2
+ },
+ "pct_main_figs_no_letters": 20.2,
+ "pct_main_figs_gap_in_letters": 2.1,
+ "pct_main_figs_positional_words": 47.9,
+ "pct_no_letter_figs_with_positional": 26.2,
+ "pct_main_figs_ge10_panels": 7.8,
+ "pct_main_caption_lt20_words": 4.0,
+ "pct_main_caption_gt250_words": 24.6,
+ "graphics_per_fig": {
+  "2": 83,
+  "1": 1106
+ },
+ "fig_types": {
+  "schematic": {
+   "pct_main_figs": 33.3,
+   "pct_papers": 76.1
+  },
+  "heatmap": {
+   "pct_main_figs": 17.8,
+   "pct_papers": 46.9
+  },
+  "box_violin": {
+   "pct_main_figs": 16.7,
+   "pct_papers": 39.9
+  },
+  "scatter": {
+   "pct_main_figs": 16.3,
+   "pct_papers": 42.8
+  },
+  "density_hist": {
+   "pct_main_figs": 16.2,
+   "pct_papers": 46.5
+  },
+  "bar": {
+   "pct_main_figs": 16.2,
+   "pct_papers": 42.8
+  },
+  "umap_tsne": {
+   "pct_main_figs": 15.4,
+   "pct_papers": 35.0
+  },
+  "enrichment": {
+   "pct_main_figs": 14.3,
+   "pct_papers": 35.0
+  },
+  "spatial_map": {
+   "pct_main_figs": 14.3,
+   "pct_papers": 24.3
+  },
+  "microscopy": {
+   "pct_main_figs": 12.2,
+   "pct_papers": 25.5
+  },
+  "line_curve": {
+   "pct_main_figs": 9.6,
+   "pct_papers": 27.6
+  },
+  "network": {
+   "pct_main_figs": 7.6,
+   "pct_papers": 23.0
+  },
+  "benchmark": {
+   "pct_main_figs": 7.4,
+   "pct_papers": 24.7
+  },
+  "genome_browser": {
+   "pct_main_figs": 6.4,
+   "pct_papers": 18.5
+  },
+  "dot_plot": {
+   "pct_main_figs": 5.9,
+   "pct_papers": 18.1
+  },
+  "hic_contact": {
+   "pct_main_figs": 5.0,
+   "pct_papers": 8.6
+  },
+  "venn_upset": {
+   "pct_main_figs": 4.4,
+   "pct_papers": 16.5
+  },
+  "phylo_tree": {
+   "pct_main_figs": 4.0,
+   "pct_papers": 11.5
+  },
+  "pca": {
+   "pct_main_figs": 3.5,
+   "pct_papers": 11.5
+  },
+  "roc_pr": {
+   "pct_main_figs": 3.5,
+   "pct_papers": 12.8
+  },
+  "trajectory": {
+   "pct_main_figs": 3.4,
+   "pct_papers": 11.5
+  },
+  "locus_zoom": {
+   "pct_main_figs": 2.8,
+   "pct_papers": 9.5
+  },
+  "manhattan": {
+   "pct_main_figs": 2.1,
+   "pct_papers": 7.4
+  },
+  "circos_ideogram": {
+   "pct_main_figs": 2.0,
+   "pct_papers": 6.6
+  },
+  "volcano": {
+   "pct_main_figs": 1.7,
+   "pct_papers": 7.4
+  },
+  "survival": {
+   "pct_main_figs": 1.3,
+   "pct_papers": 3.7
+  },
+  "western_gel": {
+   "pct_main_figs": 1.2,
+   "pct_papers": 4.5
+  },
+  "structure": {
+   "pct_main_figs": 0.8,
+   "pct_papers": 3.3
+  },
+  "sankey": {
+   "pct_main_figs": 0.6,
+   "pct_papers": 2.5
+  },
+  "qq_plot": {
+   "pct_main_figs": 0.3,
+   "pct_papers": 1.6
+  },
+  "seq_logo": {
+   "pct_main_figs": 0.3,
+   "pct_papers": 1.6
+  },
+  "sequence_alignment": {
+   "pct_main_figs": 0.3,
+   "pct_papers": 1.6
+  },
+  "oncoplot": {
+   "pct_main_figs": 0.1,
+   "pct_papers": 0.4
+  }
+ },
+ "pct_main_figs_no_type": 13.7,
+ "types_per_fig": {
+  "n": 1189,
+  "median": 2,
+  "q1": 1.0,
+  "q3": 4.0,
+  "mean": 2.5,
+  "min": 0,
+  "max": 10
+ },
+ "caption_stats_pct_main_figs": {
+  "p_value": 25.9,
+  "test_named": 20.9,
+  "n_reported": 18.7,
+  "error_bars": 14.6,
+  "multiple_testing": 13.2,
+  "box_def": 8.2,
+  "stars": 7.1,
+  "threshold": 2.5
+ },
+ "of_figs_with_p_pct_naming_test": 60.1,
+ "of_figs_with_p_pct_mentioning_mt": 36.7,
+ "of_figs_with_p_pct_reporting_n": 44.1,
+ "of_boxplot_figs_pct_defining_box": 49.5,
+ "of_bar_line_figs_pct_defining_error": 35.5,
+ "pct_papers_text_mention_fdr": 60.1,
+ "pct_has_data_avail": 84.4,
+ "pct_has_code_avail": 54.7,
+ "pct_github": 78.2,
+ "pct_zenodo": 44.9,
+ "pct_geo_sra": 55.6,
+ "pct_source_data": 30.5,
+ "pct_docker_conda": 59.3,
+ "pct_upon_request": 16.9,
+ "pct_papers_supp_refs_ge10": 74.9,
+ "supp_to_main_ref_ratio": {
+  "n": 238,
+  "median": 0.7,
+  "q1": 0.5,
+  "q3": 1.3,
+  "mean": 1.1,
+  "min": 0.0,
+  "max": 11.666666666666666
+ },
+ "pct_papers_more_supp_than_main_refs": 32.5,
+ "pct_supp_figs_not_in_xml": 97.2,
+ "per_journal": {
+  "Bioinformatics": {
+   "n": 23,
+   "words_med": 4468,
+   "main_figs_med": 5,
+   "panels_med": 9,
+   "panels_per_fig_med": 1,
+   "cap_words_med": 76,
+   "abbr_med": 8,
+   "supp_fig_max_med": 0,
+   "supp_refs_med": 5,
+   "pct_github": 78.3,
+   "pct_no_letter_figs": 52.5
+  },
+  "Cell Genomics": {
+   "n": 4,
+   "words_med": 12314.5,
+   "main_figs_med": 6.5,
+   "panels_med": 20.5,
+   "panels_per_fig_med": 4.0,
+   "cap_words_med": 176.5,
+   "abbr_med": 35.5,
+   "supp_fig_max_med": 22.0,
+   "supp_refs_med": 57.0,
+   "pct_github": 100.0,
+   "pct_no_letter_figs": 34.6
+  },
+  "Cell Systems": {
+   "n": 16,
+   "words_med": 9623.5,
+   "main_figs_med": 6.0,
+   "panels_med": 29.0,
+   "panels_per_fig_med": 4.0,
+   "cap_words_med": 208.5,
+   "abbr_med": 19.0,
+   "supp_fig_max_med": 7.0,
+   "supp_refs_med": 28.0,
+   "pct_github": 81.2,
+   "pct_no_letter_figs": 10.9
+  },
+  "Genome Biology": {
+   "n": 23,
+   "words_med": 11353,
+   "main_figs_med": 5,
+   "panels_med": 17,
+   "panels_per_fig_med": 3.0,
+   "cap_words_med": 157.5,
+   "abbr_med": 24,
+   "supp_fig_max_med": 10,
+   "supp_refs_med": 48,
+   "pct_github": 78.3,
+   "pct_no_letter_figs": 22.5
+  },
+  "Genome Medicine": {
+   "n": 11,
+   "words_med": 7092,
+   "main_figs_med": 4,
+   "panels_med": 16,
+   "panels_per_fig_med": 3.5,
+   "cap_words_med": 143.5,
+   "abbr_med": 25,
+   "supp_fig_max_med": 10,
+   "supp_refs_med": 38,
+   "pct_github": 72.7,
+   "pct_no_letter_figs": 22.9
+  },
+  "Genome Research": {
+   "n": 17,
+   "words_med": 7152,
+   "main_figs_med": 6,
+   "panels_med": 29,
+   "panels_per_fig_med": 5,
+   "cap_words_med": 157,
+   "abbr_med": 12,
+   "supp_fig_max_med": 9,
+   "supp_refs_med": 29,
+   "pct_github": 70.6,
+   "pct_no_letter_figs": 9.9
+  },
+  "Nature Biotechnology": {
+   "n": 14,
+   "words_med": 10695.5,
+   "main_figs_med": 5.0,
+   "panels_med": 26.5,
+   "panels_per_fig_med": 6.0,
+   "cap_words_med": 224.5,
+   "abbr_med": 28.0,
+   "supp_fig_max_med": 11.5,
+   "supp_refs_med": 52.0,
+   "pct_github": 85.7,
+   "pct_no_letter_figs": 4.8
+  },
+  "Nature Communications": {
+   "n": 18,
+   "words_med": 8175.0,
+   "main_figs_med": 6.0,
+   "panels_med": 27.0,
+   "panels_per_fig_med": 5.0,
+   "cap_words_med": 181.0,
+   "abbr_med": 28.0,
+   "supp_fig_max_med": 11.0,
+   "supp_refs_med": 32.0,
+   "pct_github": 88.9,
+   "pct_no_letter_figs": 10.6
+  },
+  "Nature Genetics": {
+   "n": 24,
+   "words_med": 7433.0,
+   "main_figs_med": 5.0,
+   "panels_med": 23.0,
+   "panels_per_fig_med": 4.0,
+   "cap_words_med": 224.5,
+   "abbr_med": 26.0,
+   "supp_fig_max_med": 10.0,
+   "supp_refs_med": 59.0,
+   "pct_github": 100.0,
+   "pct_no_letter_figs": 10.9
+  },
+  "Nature Methods": {
+   "n": 24,
+   "words_med": 8292.5,
+   "main_figs_med": 4.5,
+   "panels_med": 26.5,
+   "panels_per_fig_med": 6.0,
+   "cap_words_med": 216.0,
+   "abbr_med": 18.0,
+   "supp_fig_max_med": 9.5,
+   "supp_refs_med": 31.0,
+   "pct_github": 91.7,
+   "pct_no_letter_figs": 5.8
+  },
+  "Nucleic Acids Research": {
+   "n": 24,
+   "words_med": 4899.0,
+   "main_figs_med": 4.0,
+   "panels_med": 13.5,
+   "panels_per_fig_med": 3.0,
+   "cap_words_med": 102.0,
+   "abbr_med": 14.5,
+   "supp_fig_max_med": 2.0,
+   "supp_refs_med": 5.0,
+   "pct_github": 45.8,
+   "pct_no_letter_figs": 34.4
+  },
+  "PLoS Computational Biology": {
+   "n": 17,
+   "words_med": 5091,
+   "main_figs_med": 4,
+   "panels_med": 8,
+   "panels_per_fig_med": 3.5,
+   "cap_words_med": 81.0,
+   "abbr_med": 16,
+   "supp_fig_max_med": 4,
+   "supp_refs_med": 10,
+   "pct_github": 82.4,
+   "pct_no_letter_figs": 32.3
+  },
+  "bioRxiv": {
+   "n": 28,
+   "words_med": 6114.5,
+   "main_figs_med": 6.0,
+   "panels_med": 26.0,
+   "panels_per_fig_med": 5,
+   "cap_words_med": 155,
+   "abbr_med": 21.5,
+   "supp_fig_max_med": 5.5,
+   "supp_refs_med": 15.0,
+   "pct_github": 64.3,
+   "pct_no_letter_figs": 21.9
+  }
+ },
+ "by_year": {
+  "2018-2020": {
+   "n": 75,
+   "words_med": 5875,
+   "panels_per_fig_med": 3,
+   "panels_per_paper_med": 14,
+   "supp_fig_max_med": 7,
+   "pct_github": 69.3,
+   "umap_pct_papers": 22.7
+  },
+  "2021-2023": {
+   "n": 86,
+   "words_med": 7495.5,
+   "panels_per_fig_med": 4.0,
+   "panels_per_paper_med": 22.0,
+   "supp_fig_max_med": 8.0,
+   "pct_github": 80.2,
+   "umap_pct_papers": 34.9
+  },
+  "2024-2026": {
+   "n": 82,
+   "words_med": 7953.0,
+   "panels_per_fig_med": 5.0,
+   "panels_per_paper_med": 25.0,
+   "supp_fig_max_med": 9.0,
+   "pct_github": 84.1,
+   "umap_pct_papers": 46.3
+  }
+ },
+ "difficulty_dist": {
+  "3": 60,
+  "4": 76,
+  "2": 54,
+  "5": 36,
+  "1": 17
+ }
+}
