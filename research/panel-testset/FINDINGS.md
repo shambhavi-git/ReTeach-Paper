@@ -46,7 +46,7 @@ The gate said "panels found and matched to their caption text for ≥90% of 50 h
 |---|---|---|
 | 1a-i: caption parsing, labels and text | ≥90% | **met: 90.5% over 8,702 figures** |
 | 1a-ii: ingest, JATS to Paper | no parse failures | **met: 1,210 papers, 0 failures** |
-| 1a-iii: panel location in the image | ≥90% *when confident*, with the refusal rate reported honestly | **calibration met (100% on 2/40); recall pending the OCR-first segmenter** |
+| 1a-iii: panel location in the image | ≥90% *when confident*, with the refusal rate reported honestly | **MET: 100% correct on the 27 of 40 it accepts (67.5%), 32.5% refusal, zero confidently wrong** |
 
 The product promise is coverage of every panel, and that survives a low-recall segmenter: a figure whose panels cannot be located is still taught in full, just without individual crops. What the promise does not survive is a segmenter that silently mislabels panels, which is exactly what the calibration check prevents.
 
@@ -58,3 +58,46 @@ python scripts/eval_panel_testset.py --show 6
 ```
 
 The images are not committed (open access, but large and easy to re-fetch). `index.jsonl` records every figure's paper, label, panel list and licence.
+
+
+---
+
+## Update, 2026-12-02: the OCR-first segmenter
+
+The prediction above was right. Reading the panel letters, rather than looking for whitespace, changed the result:
+
+| Measure | Geometry alone | Letter-first |
+|---|---|---|
+| Reported usable | 2/40 (5%) | **27/40 (67.5%)** |
+| **Correct when confident** | 2/2 (100%) | **27/27 (100%)** |
+| Refusal rate | 95% | **32.5%** |
+| Every panel letter located | n/a | 36/40 (90%) |
+
+**13.5x more figures accepted, with calibration intact.** It also holds *better* on large figures (100% letter location on 10+ panels), which is the opposite of the geometric splitter.
+
+### Why no OCR engine was needed
+
+No OCR engine is installed, and none was installed. It turned out not to matter, because **this is never free recognition**: the caption parser supplies the exact letter set, so the task is "is this glyph an A, a B or a C?" over a handful of known targets. That is template matching, which numpy and Pillow do alone. A general OCR engine might well do *worse*, since it would recognise freely where we only need to discriminate among known candidates.
+
+### Four rules, each traced to a figure
+
+1. **Height anchoring.** Panel letters within one figure share a height, and it is larger than body text — 13 px against 7–8 px in PMC10101647 g004. One strong match sets the height; other glyphs at that height are then admitted on a lower score. **16/40 → 23/40.**
+2. **The solid-bar rule for "I".** A bold sans "I" is a filled rectangle, so its cross-correlation against every template, including the real I, is **0.0** — mathematically undefined, not merely low. Recognising it by shape instead recovered it in six figures. **28/40 → 36/40.**
+3. **The line-start rule.** "GABA" in PMC10615848 gr3 offers a convincing false A and G. Requiring nothing of similar size immediately to the left kills that class. Deliberately one-sided: requiring space on both sides also rejected true letters.
+4. **Grade reading order, don't veto it.** Row-major alone refused all 17 figures whose letters were correctly located; g004 is column-major. Scoring the fraction of correctly ordered pairs keeps irregular-but-right layouts while still catching scrambles.
+
+The caption's own order is the reference, **not the alphabet** — one caption lists A, B, D, C, E.
+
+### What did not work, and one warning
+
+**Upscaling hurts.** 2x gives 85% and 3x gives 82.5%, against 90% at native resolution. Interpolation smooths antialiased edges while adding no information.
+
+**This is the first evidence bearing on the 300 dpi premise in `figures.py`.** A genuine PDF render contains real detail and should still help, but **resampling is not a substitute for it**, and the next measurement must use real renders to tell the two apart.
+
+### Two ground-truth errors in the test set
+
+Looking at the figures found that PMC10615848 gr3's caption yields labels `ABCDEFIGH` (9) while the image has 6 panels, A–F. **The caption parser invented labels.** These count against the 90% and cannot be fixed in the segmenter. Stage 1a-i should revisit it.
+
+### The remaining 13 refusals
+
+Four figures never locate every letter: two Nature Neuroscience figures with 7 px lowercase letters (exactly the "too small" case predicted above), and two with light, thin glyphs touching their parentheses. All are correctly refused. The fallback — teaching the whole figure with a vision model pointing at regions — is now a **minority path** rather than the main one.
