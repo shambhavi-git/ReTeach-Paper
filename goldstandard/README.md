@@ -36,14 +36,16 @@ The format held at 5/5 difficulty. Four things it got right that a summary could
 
 ## What both papers proved about the pipeline
 
-**The "missing narrative" problem is not an edge case. It hit both papers.**
-- PMC10689238: Results headings present, paragraphs replaced by captions.
-- PMC7754708: Introduction and Discussion completely empty, Results prose replaced by captions.
+**The "missing narrative" problem is real, but it was overstated here.**
 
-Our biotech corpus measured this at roughly a third of open Nature and Science papers. Two out of two here. **Detecting it is a stage 1a requirement, not a nicety.** The check is simple: does the text under a Results heading duplicate a figure caption?
+> **Correction, made in stage 1a.** The walkthroughs above say both papers lack Results prose. That was wrong, and it came from a throwaway extract script that lost the text. The real JATS reader finds full Results prose in **both** papers: 11,352 characters in PMC10689238 and 12,988 in PMC7754708, each with only about 28% caption overlap. What *is* genuinely missing is PMC10689238's Introduction. The ⚠ notices in the two walkthroughs overstate the gap and should be narrowed when those files are next revised.
+>
+> The lesson is the one the product is built on: **measure, don't assume.** A hand-written script that silently drops text produces exactly the kind of confident, wrong claim we are building the tool to avoid.
+
+The problem is still real at scale. Measured across 1,210 papers with the real reader: **19.5% of biotech papers and 33.1% of bioinformatics papers have no Results section at all.** Detecting it is a stage 1a requirement, and the check is now implemented: it compares the text under a Results heading against the figure captions and records a gap when they overlap.
 
 Other confirmed lessons, listed in [PMC10689238/STEP_MAP.md](PMC10689238/STEP_MAP.md):
-- Figure elements with no label, placed before Figure 1, break any pipeline that numbers by document order.
+- Figure elements placed before Figure 1 break any pipeline that numbers by document order. In PMC10689238 the first element is Extended Data Fig. 1, which *does* carry a label; the danger is ordering, not the missing label. (144 papers in the corpora do have unlabelled figures.)
 - Facts that exist only inside the image (`Nts^Cre male`) are invisible to a caption-only pipeline, and can be the difference between a general claim and a male-only one.
 - Panels that show the same data twice must be flagged, so readers don't double-count the evidence.
 - One step naturally covers 8–12 panels. Claims, not figures, are the right unit.

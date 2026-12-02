@@ -175,11 +175,24 @@ class Paper:
         figs = self.supplementary_figures() if supplementary else self.main_figures()
         return sum(len(f.panels) for f in figs)
 
+    def sections_of(self, kind: SectionKind) -> list[Section]:
+        """Every section of this kind, in document order.
+
+        Papers routinely split one logical part across several sections: the
+        vocalisation gold-standard paper has "Main" plus six sub-headings, all
+        of which are Results. Callers that want the whole part must use this,
+        not ``section``.
+        """
+        return [s for s in self.sections if s.kind is kind]
+
+    def section_text(self, kind: SectionKind) -> str:
+        """All the text of this kind, joined."""
+        return " ".join(s.text for s in self.sections_of(kind))
+
     def section(self, kind: SectionKind) -> Optional[Section]:
-        for sec in self.sections:
-            if sec.kind is kind:
-                return sec
-        return None
+        """The first section of this kind, or None."""
+        sections = self.sections_of(kind)
+        return sections[0] if sections else None
 
     def add_gap(self, kind: str, detail: str) -> None:
         self.gaps.append(Gap(kind=kind, detail=detail))

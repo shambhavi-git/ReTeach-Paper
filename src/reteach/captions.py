@@ -29,9 +29,12 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
-#: Single letters that are far more often statistical symbols than panels.
-#: Only accepted as a label when neighbouring letters make a run (…, b, c, n, p…).
-AMBIGUOUS_LETTERS = frozenset("nprtdfzFPRTN")
+#: Single letters that appear as statistical symbols as well as panel labels.
+#: A fragment introduced by one of these is only moved to the shared text when
+#: the letter is NOT part of the figure's own alphabetical run. Panels d and f
+#: are ordinary panels in most figures, and both routinely carry a P value, so
+#: membership here must never by itself demote a panel.
+AMBIGUOUS_LETTERS = frozenset("nprtzFPRTN")
 
 #: Species abbreviations whose leading letter looks like a panel label.
 SPECIES_PREFIX = re.compile(
@@ -51,8 +54,13 @@ _LABEL = r"[A-Za-z](?:[0-9]{1,2}|[ivx]{1,3}|['′])?"
 
 #: One label, or a range/group of them: "a", "b-e", "A, G", "c-f, k, l",
 #: "A and B", "A, B and C". Cell Press writes groups out in words.
-_JOIN = rf"(?:\s*(?:{_DASH_CLASS}|,)\s*|\s+and\s+|\s*,\s*and\s+|\s+to\s+)"
-_LABEL_GROUP = rf"{_LABEL}(?:{_JOIN}{_LABEL})*"
+#:
+#: A label may never follow a digit or a dash: "28-d social isolation" would
+#: otherwise swallow the real panel d, and "5-min trial" would start a group.
+#: A letter IS allowed before it, because Science and Cell deliver labels glued
+#: to the previous word ("...orthogonal enzymesA) Schematic...").
+_JOIN = rf"(?:\s*,\s*|{_DASH_CLASS}|\s+and\s+|\s*,\s*and\s+|\s+to\s+)"
+_LABEL_GROUP = rf"(?<![0-9{re.escape(DASHES)}]){_LABEL}(?:{_JOIN}{_LABEL})*"
 
 PATTERNS: dict[str, re.Pattern[str]] = {
     # (A) or (A-C) or (a, b)
@@ -66,6 +74,8 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     # "a, Caption..." at the start of the body or after a sentence end.
     # The label may also be glued to the previous sentence ("...mice.b, Next"),
     # which is what the delivered XML looks like once bold markup is stripped.
+    # The label group must not be preceded by a word character or a dash:
+    # "28-d social isolation" would otherwise consume the real panel d.
     "sentence": re.compile(
         rf"(?:^|(?<=[.;:])\s{{0,2}})(?P<labels>{_LABEL_GROUP}),\s+"
     ),
@@ -280,11 +290,22 @@ def parse_caption(caption: str) -> CaptionParse:
             ],
         )
 
+    # Letters that continue the figure's own alphabetical run are panels, even
+    # when they are also statistical symbols (d, f, n and t are all common
+    # panel letters). Only a letter that breaks the run can be statistics.
+    expected = {chr(c) for c in range(ord("a"), ord("a") + len(fragments) + 2)}
+    expected |= {ch.upper() for ch in expected}
+
     panels: dict[str, str] = {}
     shared_bits: list[str] = []
     for labels, fragment in fragments:
-        # A fragment that is only statistics belongs to the whole figure.
-        if len(labels) == 1 and labels[0] in AMBIGUOUS_LETTERS and _SHARED_CUES.search(fragment):
+        is_stat_symbol = (
+            len(labels) == 1
+            and labels[0] in AMBIGUOUS_LETTERS
+            and labels[0] not in expected
+            and _SHARED_CUES.search(fragment)
+        )
+        if is_stat_symbol:
             shared_bits.append(fragment)
             continue
         for lab in labels:
