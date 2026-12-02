@@ -177,11 +177,12 @@ Kill the ~160 Nts neurons in RAm, and a male mouse approaches a female normally 
 | Item | Status |
 |---|---|
 | Fig. 2 panels a–h | ✅ 8 of 8 explained |
-| Extended Data Fig. 3 | ✅ included, because Fig. 2's claim depends on it |
-| Supplementary Videos 1–2 | ✅ noted |
+| Extended Data Fig. 3 | ⚠ **caption read, figure not seen.** We know from its caption that ablation was selective and 868 neurons were counted across 4 mice per group. We did not see the image, and we did not report the percentage of neurons remaining, which the caption says is in panel c. |
+| Supplementary Videos 1–2 | ⚠ **named, not watched.** |
 | Source Data Fig. 2 | ⚠ listed in the paper, not retrieved |
-| Colour scale for g, h | ⚠ not in the figure; not interpretable |
-| Results prose for this section | ⚠ not in the open version of the paper |
+| Colour scale for g, h | ⚠ **narrower than first stated.** There is no colour bar, so absolute values cannot be read. The caption *does* give the direction: warmer colours mean louder. The original "not interpretable" was an overstatement, and contradicted this walkthrough's own correct reading of the panel. |
+| Results prose for this section | ✅ **present after all.** The original claim that it was missing was false; see the banner at the top. |
+| Statistical scrutiny | ⚠ **incomplete.** No check of multiple-comparison correction across the four tests, of whether a t-test suits count data with a floor at zero, of blinding, of exclusions, or of regression to the mean. A reviewer would raise all five. |
 
 ---
 
