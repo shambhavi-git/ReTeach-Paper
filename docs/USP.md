@@ -71,7 +71,9 @@ This comes from the founder's own experience. As an undergraduate, professors si
 ## How we build it: step by step, every stage excellent
 We build **everything** in the stages below. Each stage is **finished to a high bar before the next one starts**, so nothing ships mediocre. A stage is done only when it passes its **quality gate**: a measurable test on real papers and real users. A stage that doesn't pass gets more work, not a release.
 
-| Stage | What we build | Quality gate (to be finalised once the research is in) |
+**The quality gates are now finalised in [../research/SYNTHESIS.md](../research/SYNTHESIS.md) §5.** The table below is the original outline.
+
+| Stage | What we build | Quality gate (outline) |
 |---|---|---|
 | 0. Gold standard | A walkthrough of one real paper made by hand, plus the figure reading guides | Judged complete and correct by an expert |
 | 1. Core engine | Ingest, panel-level figure understanding, coverage map, verification, walkthrough | On about 20 test papers: every panel covered, close to zero untraceable claims, and readers can explain the key figures afterwards |
