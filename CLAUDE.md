@@ -52,3 +52,10 @@ The product is **ReTeach Paper**, chosen on 2026-12-01. Its working names were P
 - reteachpaper.com, .ai and .app were unregistered when we checked.
 - Plain "ReTeach" belongs to other education companies: reteach.com in Berlin, reteach.app (an AI teaching assistant) and reteach.org.uk. Always use the full name "ReTeach Paper", never "ReTeach" alone.
 - No formal trademark search has been done yet.
+
+## Stage 0 (in progress)
+The gold-standard walkthrough lives in [goldstandard/PMC10689238/](goldstandard/PMC10689238/):
+- `WALKTHROUGH.md` — step 3 written in full, the quality bar for everything else
+- `STEP_MAP.md` — the whole paper as 7 claim-level steps, the coverage map, and 10 lessons for the pipeline
+
+Awaiting the founder's sign-off on the format. The second gold standard (PMC7754708, difficulty 5/5) comes after that.
