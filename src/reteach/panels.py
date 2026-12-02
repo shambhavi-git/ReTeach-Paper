@@ -26,7 +26,10 @@ Known failure modes, all seen in the corpora and all detected here:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional, Sequence
+from typing import TYPE_CHECKING, Optional, Sequence
+
+if TYPE_CHECKING:  # pragma: no cover
+    from .glyphs import Glyph
 
 try:  # Pillow is required for real images, but the maths is testable without it.
     from PIL import Image
@@ -46,6 +49,11 @@ MIN_GUTTER = 0.012
 
 #: Below this, the caller must not rely on the boxes.
 LOW_CONFIDENCE = 0.5
+
+#: Share of adjacent letter pairs that must run in the caption's order before
+#: the located letters are believed to be the panel letters. Below it, the
+#: match is scrambled rather than merely irregular.
+MIN_ORDER_AGREEMENT = 0.8
 
 
 @dataclass
@@ -308,6 +316,240 @@ def _assign_labels(regions: list[Region], labels: Sequence[str]) -> None:
     flat = [r for row in rows for r in sorted(row, key=lambda r: r.box[0])]
     for region, label in zip(flat, labels):
         region.label = label
+
+
+def grow_regions(
+    glyphs: Sequence["Glyph"], width: int, height: int
+) -> list[Region]:
+    """Turn located panel letters into panel boxes.
+
+    A panel letter marks the top-left corner of its panel, so each panel runs
+    from its letter rightwards until the next letter on the same row, and
+    downwards until the first letter of the next row. That is the rule the
+    figures themselves follow: in PMC10101647 g004 the letters A, B, C sit at
+    x=5 down the left and D, E at x=477 down the right, and the panels are
+    exactly the blocks those letters open.
+
+    Rows are grouped by the letters' vertical positions rather than by
+    whitespace, which is the whole point: the gutters in these figures do not
+    line up (FINDINGS.md), but the letters do.
+    """
+    if not glyphs:
+        return []
+
+    marks = sorted(glyphs, key=lambda g: (g.box[1], g.box[0]))
+    # Group into rows by top edge. The tolerance is generous because a panel
+    # letter sits at the top of its panel, and panels in a row differ in height.
+    tolerance = max(8, int(np.median([g.height for g in marks]) * 2.0))
+    rows: list[list["Glyph"]] = []
+    for mark in marks:
+        for row in rows:
+            if abs(row[0].box[1] - mark.box[1]) <= tolerance:
+                row.append(mark)
+                break
+        else:
+            rows.append([mark])
+    for row in rows:
+        row.sort(key=lambda g: g.box[0])
+
+    regions: list[Region] = []
+    for index, row in enumerate(rows):
+        # The row ends where the next row's letters begin.
+        if index + 1 < len(rows):
+            bottom = min(g.box[1] for g in rows[index + 1])
+        else:
+            bottom = height
+        top = min(g.box[1] for g in row)
+        for position, mark in enumerate(row):
+            left = mark.box[0]
+            right = row[position + 1].box[0] if position + 1 < len(row) else width
+            if right - left < 4 or bottom - top < 4:
+                continue
+            regions.append(
+                Region(box=(max(0, left), max(0, top), min(width, right), min(height, bottom)),
+                       label=mark.label)
+            )
+    return regions
+
+
+def _letters_in_reading_order(glyphs: Sequence["Glyph"], labels: Sequence[str]) -> bool:
+    """True when the located letters lie in a consistent reading order.
+
+    If our matches put B above A, or scatter the letters at random, we have
+    matched the wrong marks and must not be trusted. But "reading order" has
+    two forms in real figures and both are common, so both are accepted:
+
+      row-major    : across each row, then down (PMC10284381 g001)
+      column-major : down each column, then across (PMC10101647 g004, where
+                     A, B, C run down the left at x=5 and D, E down the right
+                     at x=477)
+
+    Checking only row-major refused all 17 figures whose letters were located
+    correctly, which is how this bug was found.
+
+    The caption's own order is the reference, not the alphabet, because captions
+    do depart from it: PMC10615848 gr5 lists A, B, D, C, E.
+    """
+    order = {label: i for i, label in enumerate(labels)}
+    placed = [g for g in glyphs if g.label in order]
+    if len(placed) < 2:
+        return True
+    unit = max(1.0, float(np.median([g.height for g in placed])) * 2.0)
+
+    row_major = sorted(placed, key=lambda g: (round(g.box[1] / unit), g.box[0]))
+    column_major = sorted(placed, key=lambda g: (round(g.box[0] / unit), g.box[1]))
+    for arrangement in (row_major, column_major):
+        sequence = [order[g.label] for g in arrangement]
+        if sequence == sorted(sequence):
+            return True
+    return False
+
+
+def _reading_order_agreement(glyphs: Sequence["Glyph"], labels: Sequence[str]) -> float:
+    """How much of the caption's order the located letters respect, in 0..1.
+
+    The strict check above is a veto, and on real figures it vetoes too much:
+    PMC10284381 g002 has all eight letters located exactly right, but panel E
+    opens a new block below F and G, so neither pure reading direction holds.
+    Refusing that figure throws away a correct answer.
+
+    So the ordering is scored instead of judged. The fraction of adjacent pairs
+    that run the right way is a good measure: a layout that is merely irregular
+    keeps most pairs, while a scrambled match (a stray tick mark read as "I"
+    inside panel A, as in PMC10514716 f0002) breaks many.
+    """
+    order = {label: i for i, label in enumerate(labels)}
+    placed = [g for g in glyphs if g.label in order]
+    if len(placed) < 2:
+        return 1.0
+    unit = max(1.0, float(np.median([g.height for g in placed])) * 2.0)
+
+    best = 0.0
+    for key in (
+        lambda g: (round(g.box[1] / unit), g.box[0]),
+        lambda g: (round(g.box[0] / unit), g.box[1]),
+    ):
+        sequence = [order[g.label] for g in sorted(placed, key=key)]
+        pairs = len(sequence) - 1
+        kept = sum(1 for a, b in zip(sequence, sequence[1:]) if a < b)
+        best = max(best, kept / pairs)
+    return best
+
+
+def segment_by_letters(
+    image,
+    expected_labels: Sequence[str] = (),
+    caption_confidence: float = 0.0,
+) -> Segmentation:
+    """Locate panels by finding their letters, then growing regions around them.
+
+    This is the segmenter the measurement called for: geometry alone peaked at
+    5 of 40 real figures and a 60-point grid search never beat it, because
+    panels are grouped by a bold letter and a heading rather than by whitespace
+    (research/panel-testset/FINDINGS.md).
+
+    Three sources are reconciled, as SYNTHESIS.md section 4 sets out:
+
+      1. the caption's label set, which says how many panels there are;
+      2. the letters found in the image, which say where they are;
+      3. the geometric proposals from ``xy_cut``, which neither decides nor
+         vetoes but does raise confidence when it agrees.
+
+    The calibration contract is unchanged: when the three disagree, confidence
+    falls below ``LOW_CONFIDENCE`` and the caller teaches the whole figure.
+    """
+    from .glyphs import find_panel_letters  # local: keeps panels importable alone
+
+    gray = to_gray(image)
+    height, width = gray.shape
+    expected = list(expected_labels)
+    notes: list[str] = []
+
+    if not expected:
+        return Segmentation(
+            regions=[Region(box=b) for b in xy_cut(gray)],
+            confidence=0.0,
+            method="letters",
+            notes=["no panel labels from the caption, so regions cannot be named"],
+            expected_labels=expected,
+        )
+
+    glyphs, glyph_notes = find_panel_letters(gray, expected)
+    notes.extend(glyph_notes)
+
+    # Labels the caption gives that are not single letters (S1, M1, ii) are
+    # caption-parser artifacts or sub-panel callouts, not panels we can locate.
+    letter_labels = [l for l in expected if len(l) == 1 and l.isalpha()]
+    found = {g.label for g in glyphs}
+    missing = [l for l in letter_labels if l not in found]
+
+    if not glyphs:
+        return Segmentation(
+            regions=[Region(box=b) for b in xy_cut(gray)],
+            confidence=0.0,
+            method="letters",
+            notes=notes + ["no panel letters could be read, so panels are not located"],
+            expected_labels=expected,
+        )
+
+    regions = grow_regions(glyphs, width, height)
+
+    confidence = 0.0
+    if missing:
+        notes.append(
+            f"found {len(found)} of {len(letter_labels)} panel letters; "
+            f"{', '.join(missing)} could not be located"
+        )
+    elif _reading_order_agreement(glyphs, letter_labels) < MIN_ORDER_AGREEMENT:
+        notes.append(
+            "the letters found do not run in the caption's order, so they are "
+            "probably not the panel letters"
+        )
+    else:
+        confidence = 0.8
+        notes.append(f"all {len(letter_labels)} panel letters located")
+        if not _letters_in_reading_order(glyphs, letter_labels):
+            # Located but laid out irregularly: the crops are still right, the
+            # grid story is not. Worth saying, not worth refusing over.
+            confidence = 0.7
+            notes.append(
+                "the panels are not on a simple grid, so the regions follow the "
+                "letters rather than a row-and-column layout"
+            )
+        if len(letter_labels) < len(expected):
+            extra = [l for l in expected if l not in letter_labels]
+            confidence = 0.65
+            notes.append(
+                f"{', '.join(extra)} is not a panel letter in the image, so that "
+                "part of the caption is not covered by a region"
+            )
+        # The geometric proposal is a third opinion. Agreement on the count is
+        # weak evidence that the layout really is what we think it is.
+        proposals = xy_cut(gray)
+        if len(proposals) == len(regions):
+            confidence = min(0.9, confidence + 0.1)
+            notes.append("the whitespace split agrees on the number of panels")
+
+        # The weakest glyph drags the whole figure down: one bad letter means
+        # one wrong crop, and a wrong crop is worse than no crop.
+        weakest = min(g.score for g in glyphs)
+        if weakest < 0.7:
+            confidence = min(confidence, 0.45)
+            notes.append(
+                f"the weakest letter match scored {weakest:.2f}, which is too "
+                "low to rely on"
+            )
+
+    if caption_confidence:
+        confidence = min(confidence, caption_confidence)
+
+    return Segmentation(
+        regions=regions,
+        confidence=confidence,
+        method="letters",
+        notes=notes,
+        expected_labels=expected,
+    )
 
 
 def crop(image, region: Region, pad: int = 4):
