@@ -8,11 +8,17 @@
 
 ---
 
-## ⚠ What is missing from this paper's open version
+## 🛑 Correction: this document's premise was wrong
 
-**The Introduction and Discussion are empty, and the Results prose is missing.** The section headings are present, but the paragraphs beneath them have been replaced by figure-caption text. The entire open body is 2,600 words of captions and methods.
+**This walkthrough was written from a false premise and has not yet been rebuilt. Do not rely on it as a finished example.**
 
-So everything below is built from the captions, the STAR Methods, the figures themselves and the abstract. **We have no access to the authors' own reasoning or their stated caveats.** That is a real limitation, and it affects the last section of this step especially, where we question the paper's framing. We cannot know whether the authors addressed that point in their Discussion.
+It originally opened by stating that the Introduction, Results prose and Discussion were all missing from the open version. **That was wrong.** The claim came from a hand-written extraction script that silently dropped the text. The real reader finds **12,988 characters of Results prose** (28% caption overlap), a 4,315-character Introduction and a Discussion.
+
+This matters most for the critique below. That section argues the paper's title overclaims, and then says *"We cannot tell you how the authors addressed this, because the Discussion is not in the open version."* **The Discussion was available and was not read.** So the tool published a one-sided objection while asserting it could not check the authors' answer. That is the worst failure in this document.
+
+A reviewer also pointed out that the critique misses the obvious rebuttal: if the mouse behaves as though the reward is at the stimulation point, then licking *less* at the real reward zone is **predicted** by the authors' account, not contrary to it. The critique below does not consider that reading.
+
+This file stays as written, with this banner, because the error is more instructive than a quiet fix. See [../reviews/](../reviews/).
 
 ---
 
@@ -107,7 +113,9 @@ Each dot is a **session**, not a mouse.
 > **On effect size:** R² = 0.34 means about a third of the variation is explained. That is a real relationship, not a tight one.
 
 ### Panels J–L: the part that complicates the headline
-- ⑪ **Panel J:** change in licking **in the reward zone**. Reward-PC stimulation shows the **largest decrease** of all groups.
+- ⑪ **Panel J:** change in licking **in the reward zone**. **All four groups decrease, including the no-stimulation control.** Reward-PC's decrease is the largest and is the only one marked significant against the others, but the baseline drift is real: licking in the reward zone falls over a session even with no laser at all, presumably through satiety or waning motivation. So what Reward-PC stimulation adds is an *increment* on top of that drift, not the whole decrease.
+
+  > **Correction.** This callout originally read "Reward-PC stimulation shows the largest decrease of all groups" and said nothing about the other three bars. That omission made the drop look specific to Reward-PC stimulation when it is not, and the critique below was built on it. A PhD-student reviewer caught it by checking the panel. See the correction banner at the top of this file.
 - ⑫ **Panel K:** trial outcomes. Reward-PC stimulation causes more "too many licks" failures; Start-PC causes more running overshoots.
 - ⑬ **Panel L:** for Start-PC sessions, reward-zone licking drops further on overshoot trials.
 
@@ -127,13 +135,19 @@ Each dot is a **session**, not a mouse.
 
 The title says the stimulation **"Drives Memory-Guided Spatial Behavior"**. Read the panels carefully and a more careful statement emerges:
 
-| What the title suggests | What Figure 2 shows |
-|---|---|
-| The mouse behaves as if it were at the reward zone | The mouse licks more at the **stimulation point**, and **less at the actual reward zone** (panel J) |
-| The place-cell map is read out for navigation | Licking is **biased** toward where the laser fired |
-| A memory is recalled | Trials fail more often (panel K) |
+**What Figure 2 establishes:** stimulating reward-zone place cells **biases where the mouse licks**, adding licking at the stimulation point about 65 cm before the real reward. The effect needs place cells (not Non-PC) and the *right* place cells (not Start-PC), and the within-mouse comparison is significant.
 
-A sceptical reader would put it this way: **stimulation adds licking where the laser fires and takes it away from where the reward is.** Whether that is "recalling a place" or "injecting a signal that disrupts the normal read-out" is not settled by this figure. Panel J, which shows the decrease, is in the same figure as the increase, so the authors are not hiding it.
+**What "memory-guided" is doing in the title** is heavier lifting than that. A positional bias in anticipatory licking is not the same as recalling a place.
+
+**But here is the counter-argument, which this walkthrough originally missed.** If stimulation really does make the mouse behave as though it is *already at the reward zone*, then licking **less** when it reaches the true zone is exactly what you would expect: the anticipatory lick has already been spent. On that reading panel J **supports** the authors, rather than undermining them. Panel J does not discriminate between the two accounts.
+
+So the honest verdict is narrower than "the title overclaims":
+- Figure 2 shows a **positional bias in licking**, which is real and well controlled.
+- Whether that bias represents a *read-out of place* or an *injected signal perturbing the network* is **not settled by this figure**, in either direction.
+- The title describes the whole paper, and later figures (especially the map-shift result in step 5) are where "memory-guided" is presumably meant to be earned. Judging a title against one figure is a category error.
+- Panel J, which shows the decrease, sits in the same figure as the increase, so the authors are not hiding it.
+
+> **Correction.** This section originally presented panel J as straightforwardly contradicting the title, in a three-row table, and did not consider the rebuttal above. It also relied on a misreading of panel J (see ⑪) and on a false claim that the paper's Discussion was unavailable. Two reviewers, a PhD student and a PI, independently raised the same objection: a critique that ignores the obvious counter-argument is one-sided, which is a different failure from credulity but still a failure.
 
 Step 5 of the paper is relevant here: after stimulation, the map itself shifts, so part of what we see may be the network being perturbed rather than a memory being used.
 
@@ -174,8 +188,8 @@ Switching on the few neurons that represent the reward zone makes a mouse lick i
 | Item | Status |
 |---|---|
 | Fig. 2 panels A–L | ✅ 12 of 12 explained |
-| Supp. Fig. S1C, D–F, G, I–M | ✅ included, because Fig. 2's claims depend on them |
-| Supp. Fig. S4A–B | ✅ included |
+| Supp. Fig. S1C, D–F, G, I–M | ⚠ **named, not read.** We say these figures matter and why. We did **not** see them, so we cannot tell you what they found. The word "targeted" in the title depends on S1I–M, and that has not been checked. |
+| Supp. Fig. S4A–B | ⚠ **named, not read.** Same as above. |
 | Statistical tests per panel | ⚠ caption gives only `*`/`**`; tests are in STAR Methods |
 | Intro, Results prose, Discussion | ⚠ **not in the open version of the paper** |
 | Authors' own caveats | ⚠ not available, see above |

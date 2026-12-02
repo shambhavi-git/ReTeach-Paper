@@ -76,9 +76,41 @@ def _first(pattern: str, xml: str, flags: int = re.S) -> Optional[str]:
 
 
 def _blocks(tag: str, xml: str) -> Iterable[str]:
-    """Yield the inner XML of each <tag>...</tag>, nesting not supported."""
+    """Yield the inner XML of each <tag>...</tag>, nesting not supported.
+
+    Safe for leaf elements such as <p> and <label>. For <sec>, which nests,
+    use :func:`top_level_sections`.
+    """
     for m in re.finditer(rf"<{tag}\b[^>]*>(.*?)</{tag}>", xml, re.S):
         yield m.group(1)
+
+
+def top_level_sections(xml: str) -> list[str]:
+    """Inner XML of each outermost <sec>, with its subsections kept inside.
+
+    JATS nests sections, and a non-nesting regex stops at the first closing
+    tag, so an outer section ends up holding only the text before its first
+    subsection. Methods suffer most: "Methods" contains "AAV injection",
+    "Behaviour" and so on, each holding the paragraphs. Reading only the outer
+    level loses almost all of it, which is how both gold-standard walkthroughs
+    came to claim the Methods as a source while having nothing from them.
+
+    This walks the tags and tracks depth, so each outermost section is
+    returned whole.
+    """
+    out: list[str] = []
+    depth = 0
+    start = 0
+    for m in re.finditer(r"<sec\b[^>]*>|</sec\s*>", xml, re.S):
+        if m.group(0).startswith("</"):
+            depth -= 1
+            if depth == 0:
+                out.append(xml[start : m.start()])
+        else:
+            if depth == 0:
+                start = m.end()
+            depth += 1
+    return out
 
 
 def split_sentences(text: str) -> list[str]:
@@ -302,10 +334,14 @@ def read_jats(xml: str, paper_id: str = "") -> Paper:
         )
 
     body = _first(r"<body>(.*?)</body>", xml) or ""
-    for sec_xml in _blocks("sec", body):
+    for sec_xml in top_level_sections(body):
         title_text = _first(r"<title>(.*?)</title>", sec_xml)
         title = strip_markup(title_text) if title_text else ""
         kind = classify_section(title)
+        # Paragraphs from this section AND every subsection beneath it.
+        # Methods are nested ("Methods" > "AAV injection" > <p>), so reading
+        # only the outer level silently loses the injection volumes,
+        # coordinates and thresholds that make a protocol reproducible.
         paragraphs = [strip_markup(p) for p in _blocks("p", sec_xml)]
         text = " ".join(p for p in paragraphs if p)
         if not text:

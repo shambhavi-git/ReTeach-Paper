@@ -8,13 +8,18 @@
 
 ---
 
-## ⚠ What is missing from this paper's open version
+## 🛑 Correction: this document's premise was wrong
 
-**The Results text is not in the open full text.** The section headings are there, but the paragraphs underneath are not; the figure captions were deposited in their place. We checked: the body text is 3,266 words, and all of it is the abstract, the methods and the captions.
+**This walkthrough was written from a false premise and has not yet been rebuilt. Do not rely on it as a finished example.**
 
-**What this means for you:** everything below is built from the captions, the methods, the figures themselves and the abstract. Where the authors' own reasoning for a step would normally come from the Results text, we say so instead of guessing.
+It originally opened by stating that the paper's Results text was missing from the open version, and that everything below was therefore built from captions and methods alone. **That was wrong.** The claim came from a hand-written extraction script that silently dropped the text. The real reader finds **11,352 characters of Results prose**, with only 28% caption overlap.
 
-*(This is common. In our survey of 510 biotech papers, about a third of open Nature and Science papers had no Results section in the machine-readable version.)*
+What this means:
+- The analysis below was done **without reading the paper's own Results text**, so it may be missing the authors' stated reasoning and caveats.
+- The original warning also carried a fabricated statistic ("the body text is 3,266 words"), which is exactly the false precision this tool exists to prevent.
+- **What is genuinely missing from the open version is the Introduction**, not the Results.
+
+This file stays in the repository as written, with this banner, because the error is more instructive than a quiet fix. See [../reviews/](../reviews/) for the reviews that caught it and [../README.md](../README.md) for what it changed.
 
 ---
 
