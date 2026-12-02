@@ -4,8 +4,8 @@ Hand-made walkthroughs that fix the format and the quality bar before any pipeli
 
 | Paper | Difficulty | What it tests | Files |
 |---|---|---|---|
-| **PMC10689238** — brainstem circuit for mouse vocalisation (Nat Neurosci 2023) | 3/5 | The standard case: a clean ablate-measure-control argument with one field-specific figure type | [WALKTHROUGH.md](PMC10689238/WALKTHROUGH.md) (step 3 in full), [STEP_MAP.md](PMC10689238/STEP_MAP.md) (all 7 steps) |
-| **PMC7754708** — targeted place-cell activation (Cell 2020) | 5/5 | The hard case: exotic methods, 12-panel figures, decisive controls buried in supplements, and a title that overstates the result | [WALKTHROUGH.md](PMC7754708/WALKTHROUGH.md) (step 2 in full) |
+| **PMC10689238** — brainstem circuit for mouse vocalisation (Nat Neurosci 2023) | 3/5 | The standard case: a clean ablate-measure-control argument with one field-specific figure type. **Rebuilt 2026-12-02 from the full text.** | [WALKTHROUGH.md](PMC10689238/WALKTHROUGH.md) (step 3 in full), [STEP_MAP.md](PMC10689238/STEP_MAP.md) (all 7 steps) |
+| **PMC7754708** — targeted place-cell activation (Cell 2020) | 5/5 | The hard case: exotic methods, 12-panel figures, decisive controls buried in supplements. **Rebuilt 2026-12-02 from the full text, including the Discussion the first version wrongly claimed was unavailable.** | [WALKTHROUGH.md](PMC7754708/WALKTHROUGH.md) (step 2 in full) |
 
 Both papers are CC-BY 4.0, so their figures may be shown and annotated.
 
@@ -25,14 +25,16 @@ Every step contains, in this order:
 10. **Coverage table**, with ⚠ for everything we could not see or fetch.
 11. **A source for every claim**, marked as caption, image, methods, background knowledge, or our own assessment.
 
-## What the stress test proved
+## What the stress test showed
 
-The format held at 5/5 difficulty. Four things it got right that a summary could not:
+> **Revised after review.** This section originally claimed the format "held at 5/5 difficulty" and listed four things it "got right". Three reviewers then found real errors in both files, and one of the four claims below was wrong. `n = 1`, written by the author, with no comparator, does not prove anything about a format. The corrected account:
 
-1. **It caught a mismatch between the title and the figure.** The paper is titled "Drives Memory-Guided Spatial Behavior". Panel J of the same figure shows that stimulation *reduces* licking in the real reward zone. The walkthrough shows both and tells the reader the honest version. This is the reviewer's-eye USP working on a real paper.
-2. **It caught a circular analysis.** Panel A sorts neurons by their peak and then plots the same data, which produces a convincing diagonal even from noise. The properly cross-validated version is in a supplementary figure, and the main caption never says so.
-3. **It pulled in the controls that the paper never cross-references.** The word "targeted" in the title rests entirely on Supplementary Figure S1I–M, which no main panel points to. A main-panels-only walkthrough would teach the result without the evidence that it is specific.
-4. **It tracked the n hierarchy.** Panel E compares 7 mice; panels G–I correlate across sessions, where one mouse contributes several. The walkthrough says which is stronger and why.
+Two things the format did well, and two claims that did not survive:
+
+1. ❌ **"It caught a mismatch between the title and the figure."** It did not. The critique rested on a misread panel (all four bars decrease, including the no-stim control), ignored the obvious rebuttal, and claimed it could not check the authors' answer when the Discussion was available all along. Corrected in the rebuild.
+2. ❌ **"It caught a circular analysis."** It flagged a standard figure convention that the paper uses *correctly*, and never told the reader it was fine. One reader spent the whole walkthrough suspicious of a sound panel. A caveat without a verdict is worse than no caveat.
+3. ✅ **It pulled in controls the paper never cross-references.** The word "targeted" rests on Supplementary Figure S1I–M, which no main panel points to — S1's own caption says "Related to Figure 1". This is real and useful.
+4. ✅ **It tracked the n hierarchy.** Panel E compares 7 mice; panels G–I correlate across 21 sessions, about three per mouse. Saying which is stronger, and why, is the kind of judgement a summary never makes.
 
 ## What both papers proved about the pipeline
 
