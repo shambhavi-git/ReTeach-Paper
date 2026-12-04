@@ -86,3 +86,23 @@ We build **everything** in the stages below. Each stage is **finished to a high 
 | 8. Writing and comparing | Evidence cards to literature-review paragraphs, comparison matrix, browser extension | Citations checked correct |
 
 The order follows dependencies. Every later feature reuses the core engine's understanding of the paper. That's why stage 1 must be excellent: if it is, every feature built on it is excellent too.
+
+---
+
+## Parked ideas (founder, 2026-12-04)
+
+Recorded so they are not lost. **Not being built now.**
+
+### Video walkthroughs for visual learners
+Upload a paper, get the whole thing as a video.
+
+**Why it may be strong.** It extends the committed narration feature rather than replacing it: the walkthrough already has a step order, panel crops, numbered callouts and a narration script. A video is those four things on a timeline. It would be the most *shareable* artefact the product makes — a student sends a link to a labmate, and that is how tools spread in labs.
+
+**Why it is deliberately later.** Video is the hardest format to correct. Our own reviews found three errors in two hand-written walkthroughs; a text page can carry a correction banner the same day, while a rendered video cannot, and a wrong video keeps circulating. Build it only once the walkthrough itself is trustworthy, and render from the *stored analysis* so a corrected analysis re-renders the video.
+
+**If built, the cheap version first:** stills plus synced narration plus highlight animation on the existing panel crops, which is slideshow rendering rather than video generation. No generated imagery: every frame must be the paper's own figure, or we lose the traceability that is the product's main asset.
+
+**Open question for user testing:** do students want to *watch* a paper, or to *work through* it? Watching is passive, and the comprehension testing in [../goldstandard/reviews/](../goldstandard/reviews/) found that readers who felt fine while reading had large gaps they had not noticed. Video may make that worse, not better. Worth asking before building.
+
+### Deployment for minimal cost
+See [DEPLOYMENT.md](DEPLOYMENT.md).
