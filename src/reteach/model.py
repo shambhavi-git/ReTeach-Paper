@@ -145,6 +145,9 @@ class Paper:
     journal: str = ""
     year: Optional[int] = None
     doi: Optional[str] = None
+    #: (family, given) per author, in the order the paper lists them. Needed
+    #: for citations: without it every exported reference reads "anon".
+    authors: list[tuple[str, str]] = field(default_factory=list)
     licence: Optional[str] = None
     rights_tier: RightsTier = RightsTier.D_ABSTRACT_ONLY
     sections: list[Section] = field(default_factory=list)

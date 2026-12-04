@@ -142,6 +142,29 @@ _SECTION_PATTERNS: list[tuple[SectionKind, re.Pattern[str]]] = [
 ]
 
 
+def extract_authors(front: str) -> list[tuple[str, str]]:
+    """(family, given) for each author, in the order the paper lists them.
+
+    Only `contrib-type="author"` is taken: editors and reviewers appear in the
+    same structure and must not become citation authors. A `<collab>` (a
+    consortium) is kept with an empty given name.
+    """
+    authors: list[tuple[str, str]] = []
+    for m in re.finditer(r"<contrib\b([^>]*)>(.*?)</contrib>", front, re.S):
+        attrs, body = m.group(1), m.group(2)
+        if 'contrib-type="author"' not in attrs and "contrib-type" in attrs:
+            continue
+        collab = _first(r"<collab[^>]*>(.*?)</collab>", body)
+        if collab:
+            authors.append((strip_markup(collab), ""))
+            continue
+        family = _first(r"<surname[^>]*>(.*?)</surname>", body)
+        given = _first(r"<given-names[^>]*>(.*?)</given-names>", body)
+        if family:
+            authors.append((strip_markup(family), strip_markup(given) if given else ""))
+    return authors
+
+
 def classify_section(title: str) -> SectionKind:
     for kind, pattern in _SECTION_PATTERNS:
         if pattern.search(title.strip()):
@@ -260,6 +283,7 @@ def read_jats(xml: str, paper_id: str = "") -> Paper:
     year = _first(r"<pub-date[^>]*>.*?<year>(\d{4})</year>", front)
     paper.year = int(year) if year else None
     paper.licence = detect_licence(xml)
+    paper.authors = extract_authors(front)
 
     span_n = 0
 
