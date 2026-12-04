@@ -11,6 +11,9 @@ The tool reads a scientific paper the way a senior researcher with 20+ years of 
 - It is **not** "chat with your PDF". The founder rejected that framing firmly.
 - Questions are a fallback, not the main way to use it.
 
+## Current state
+**[docs/STATE.md](docs/STATE.md) is the first thing to read after any break.** It holds what is built, what has never been done, the hosting decision, the open name question, and the decisions that must not be re-litigated.
+
 ## Where things are
 - [docs/PRODUCT.md](docs/PRODUCT.md) is the product concept: principles, user experience, pipeline and build order. Keep it current.
 - [docs/conversation-log.md](docs/conversation-log.md) is the founding conversation, word for word. Go back to it for the founder's exact intent.
