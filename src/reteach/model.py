@@ -93,6 +93,11 @@ class Figure:
     image_path: Optional[str] = None
     is_supplementary: bool = False
     order_in_document: int = 0
+    #: Stable opaque id ("F2", "ED2", "S3", "U4"); see refs.figure_key. Every
+    #: panel id is built from it ("F2:c"), so nothing downstream ever matches
+    #: figures by a normalised label: the audit found "Extended Data Fig. 2a"
+    #: and "Fig. 2a" colliding that way.
+    key: str = ""
 
     @property
     def caption_text(self) -> str:
@@ -130,7 +135,7 @@ class SupplementaryItem:
 class Gap:
     """Something we could not get, to be shown to the reader with a warning.
 
-    ``kind`` is one of: missing_narrative, unavailable_supplement,
+    ``kind`` is one of: missing_narrative (no Results prose), missing_framing (empty Introduction or Discussion), unavailable_supplement,
     unreadable_panel, missing_colour_scale, no_source_data, restricted_rights.
     """
 

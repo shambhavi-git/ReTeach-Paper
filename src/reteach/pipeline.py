@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Optional, Sequence
 
 from .jats import read_jats, read_jats_file
-from .model import Figure, Paper, RightsTier, SectionKind
+from .model import Figure, Paper, RightsTier, SectionKind, Span
 from .panels import Segmentation
 from .sanity import SanityReport, check_paper
 from .verify import Evidence
@@ -52,11 +52,23 @@ class PanelTask:
     bbox: Optional[tuple[int, int, int, int]] = None
     #: False when we could not locate the panel, so the whole figure is taught.
     located: bool = False
+    #: Stable ids: "F2" and "F2:c"; a figure taught whole is "F2:*".
+    figure_key: str = ""
+    id: str = ""
+    #: The same context as above, as spans, so a model can cite it by id.
+    caption_spans: list[Span] = field(default_factory=list)
+    shared_spans: list[Span] = field(default_factory=list)
+    body_spans: list[Span] = field(default_factory=list)
+    methods_spans: list[Span] = field(default_factory=list)
+
+    @property
+    def whole_figure(self) -> bool:
+        return self.panel_label == "*"
 
     @property
     def ready(self) -> bool:
         """Enough context to attempt a reading."""
-        return bool(self.caption_fragment or self.body_sentences)
+        return bool(self.caption_fragment or self.body_sentences or self.caption_spans or self.body_spans)
 
 
 @dataclass
@@ -146,71 +158,6 @@ def citable_sources(paper: Paper) -> list[SectionKind]:
     ]
 
 
-def _sentences_citing(paper: Paper, figure_label: Optional[str], panel: str) -> list[str]:
-    """Body sentences that mention this panel, e.g. "Fig. 2c" or "Figure 2C".
-
-    These are what let a model read a panel in the authors' own terms rather
-    than guessing from pixels.
-    """
-    if not figure_label:
-        return []
-    import re
-
-    number = re.search(r"\d+", figure_label)
-    if not number:
-        return []
-    n = number.group(0)
-    supp = "s" if "extended" in figure_label.lower() or "supplement" in figure_label.lower() else ""
-    pattern = re.compile(
-        rf"\bfig(?:ure)?s?\.?\s*{supp}{n}\s*[a-z]?\s*[,–-]?\s*{re.escape(panel)}\b",
-        re.I,
-    )
-    loose = re.compile(rf"\bfig(?:ure)?s?\.?\s*{supp}{n}[a-z,–\s-]*\b{re.escape(panel)}\b", re.I)
-
-    out: list[str] = []
-    for kind in (SectionKind.RESULTS, SectionKind.DISCUSSION):
-        for section in paper.sections_of(kind):
-            for span in section.spans:
-                if pattern.search(span.text) or loose.search(span.text):
-                    out.append(span.text)
-    return out
-
-
-def _methods_excerpt(paper: Paper, keywords: Sequence[str], limit: int = 1200) -> str:
-    """The part of Methods most relevant to a panel, by keyword.
-
-    A whole Methods section is too long to attach to every panel, and most of
-    it is irrelevant to any one. This picks the paragraph that matters.
-    """
-    text = paper.section_text(SectionKind.METHODS)
-    if not text or not keywords:
-        return ""
-    lowered = text.lower()
-    best_at = -1
-    for keyword in keywords:
-        at = lowered.find(keyword.lower())
-        if at >= 0 and (best_at < 0 or at < best_at):
-            best_at = at
-    if best_at < 0:
-        return ""
-    start = max(0, best_at - 200)
-    return text[start : start + limit]
-
-
-def _panel_keywords(caption_fragment: str) -> list[str]:
-    """Technique words worth looking up in Methods."""
-    import re
-
-    vocabulary = (
-        "immunostain", "smFISH", "optogenetic", "patch", "EMG", "calcium",
-        "injection", "AAV", "virus", "behaviou", "behavio", "recording",
-        "imaging", "stimulation", "ablation", "flow cytometry", "western",
-        "qPCR", "sequencing", "microscopy", "spectrogram", "sonogram",
-    )
-    found = [w for w in vocabulary if re.search(re.escape(w), caption_fragment, re.I)]
-    return found
-
-
 def prepare(
     paper: Paper,
     *,
@@ -253,49 +200,176 @@ def prepare(
         )
 
     # --- per figure ----------------------------------------------------------
+    from .refs import figure_key
+
+    keys_seen: set[str] = set()
+    for order, figure in enumerate(paper.figures):
+        if not figure.key:
+            figure.key = figure_key(figure.label, order)
+        # Two figures must never share a key; a duplicate label is kept apart.
+        while figure.key in keys_seen:
+            figure.key = f"{figure.key}~{order + 1}"
+        keys_seen.add(figure.key)
+
+    citing = _citing_spans(paper)
+    spans = paper.spans()
+
     for figure in paper.figures:
         task = FigureTask(figure=figure)
 
         if not figure.panels:
             task.whole_figure = True
-            task.notes.append("no panels identified from the caption")
+            task.notes.append("no panels identified from the caption; the figure is read whole")
 
         if segment_figures and figure.image_path:
             task.segmentation = _segment(figure)
-            if task.segmentation and not task.segmentation.usable:
-                task.whole_figure = True
+            if task.segmentation and task.segmentation.usable:
+                boxes = {r.label: r.box for r in task.segmentation.labelled}
+                for panel in figure.panels:
+                    if panel.bbox is None and panel.label in boxes:
+                        panel.bbox = tuple(boxes[panel.label])
+            elif task.segmentation:
                 task.notes.extend(task.segmentation.notes)
 
-        shared = " ".join(
-            s.text for s in figure.caption_spans if s.id not in
-            {sid for p in figure.panels for sid in p.caption_span_ids}
-        )
+        panel_span_ids = {sid for p in figure.panels for sid in p.caption_span_ids}
+        shared_spans = [s for s in figure.caption_spans if s.id not in panel_span_ids]
+        shared = " ".join(s.text for s in shared_spans)
 
-        for panel in figure.panels:
-            fragment = " ".join(
-                paper.spans()[sid].text
-                for sid in panel.caption_span_ids
-                if sid in paper.spans()
-            )
-            located = bool(panel.bbox)
+        if task.whole_figure:
+            caption_spans = list(figure.caption_spans)
+            body = citing.get((figure.key, "*"), [])
             task.panels.append(
-                PanelTask(
-                    figure_label=figure.label,
-                    panel_label=panel.label,
-                    caption_fragment=fragment,
-                    shared_caption=shared,
-                    body_sentences=_sentences_citing(paper, figure.label, panel.label),
-                    methods_excerpt=_methods_excerpt(paper, _panel_keywords(fragment)),
-                    span_ids=list(panel.caption_span_ids),
-                    image_path=figure.image_path,
-                    bbox=panel.bbox,
-                    located=located,
-                )
+                _panel_task(paper, figure, "*", caption_spans, [], body, image_bbox=None)
+            )
+        for panel in figure.panels:
+            caption_spans = [spans[sid] for sid in panel.caption_span_ids if sid in spans]
+            body = _merge(citing.get((figure.key, panel.label.lower()), []), citing.get((figure.key, "*"), []))
+            task.panels.append(
+                _panel_task(paper, figure, panel.label, caption_spans, shared_spans, body, image_bbox=panel.bbox)
             )
 
         plan.figures.append(task)
 
     return plan
+
+
+
+def _merge(first: list[Span], second: list[Span]) -> list[Span]:
+    seen: set[str] = set()
+    out: list[Span] = []
+    for span in first + second:
+        if span.id not in seen:
+            seen.add(span.id)
+            out.append(span)
+    return out
+
+
+def _citing_spans(paper: Paper) -> dict[tuple[str, str], list[Span]]:
+    """(figure key, panel label lower-case or "*") -> body spans that cite it.
+
+    Uses the reference parser, so "Fig. 2a–d" cites b and c, and "Extended
+    Data Fig. 2b" never cites main Figure 2. A reference to a whole figure
+    ("Figure 2") is filed under "*" and offered to every panel of it.
+    """
+    from .refs import find_figure_refs
+
+    keys = {f.key for f in paper.figures}
+    out: dict[tuple[str, str], list[Span]] = {}
+    for section in paper.sections:
+        if section.kind not in (SectionKind.RESULTS, SectionKind.DISCUSSION, SectionKind.OTHER, SectionKind.ABSTRACT):
+            continue
+        for span in section.spans:
+            for ref in find_figure_refs(span.text):
+                if ref.key not in keys:
+                    continue
+                key = (ref.key, (ref.panel or "*").lower())
+                bucket = out.setdefault(key, [])
+                if not bucket or bucket[-1].id != span.id:
+                    if span not in bucket:
+                        bucket.append(span)
+    return out
+
+
+_METHOD_VOCAB = (
+    "immunostain", "immunohisto", "smfish", "fish", "optogenetic", "patch", "clamp", "emg", "calcium",
+    "imaging", "injection", "aav", "virus", "viral", "behavio", "recording", "stimulation", "ablation",
+    "flow cytometry", "western", "blot", "qpcr", "pcr", "sequencing", "rna-seq", "microscop", "confocal",
+    "two-photon", "electrophysiolog", "transfect", "knockout", "knockdown", "crispr", "sgrna", "antibod",
+    "culture", "staining", "elisa", "mass spectrometry", "statistic", "quantif", "analysis",
+)
+
+
+def _methods_spans(paper: Paper, context: str, limit_chars: int = 2400) -> list[Span]:
+    """The Methods sentences most relevant to a panel, with their neighbours.
+
+    Scored by shared technique words and shared content words with the panel's
+    caption and citing sentences; whole sentences only, in document order, so
+    every line can be cited by id. Replaces a blind 1,200-character slice that
+    started mid-word and often described a different experiment.
+    """
+    import re
+
+    methods = [s for sec in paper.sections_of(SectionKind.METHODS) for s in sec.spans]
+    if not methods or not context.strip():
+        return []
+    ctx = context.lower()
+    techniques = [w for w in _METHOD_VOCAB if w in ctx]
+    words = {w for w in re.findall(r"[a-z][a-z0-9-]{3,}", ctx)}
+    scored = []
+    for i, span in enumerate(methods):
+        low = span.text.lower()
+        score = 3 * sum(1 for t in techniques if t in low)
+        score += len(words & set(re.findall(r"[a-z][a-z0-9-]{3,}", low))) * 0.5
+        if score > 0:
+            scored.append((score, i))
+    if not scored:
+        return []
+    scored.sort(reverse=True)
+    chosen: set[int] = set()
+    total = 0
+    for _score, i in scored:
+        for j in (i - 1, i, i + 1):
+            if 0 <= j < len(methods) and j not in chosen:
+                if total + len(methods[j].text) > limit_chars:
+                    continue
+                chosen.add(j)
+                total += len(methods[j].text)
+        if total >= limit_chars:
+            break
+    return [methods[i] for i in sorted(chosen)]
+
+
+def _panel_task(
+    paper: Paper,
+    figure: Figure,
+    label: str,
+    caption_spans: list[Span],
+    shared_spans: list[Span],
+    body: list[Span],
+    *,
+    image_bbox: Optional[tuple[int, int, int, int]],
+) -> PanelTask:
+    fragment = " ".join(s.text for s in caption_spans)
+    context = " ".join([fragment] + [s.text for s in body])
+    methods = _methods_spans(paper, context)
+    return PanelTask(
+        figure_label=figure.label,
+        panel_label=label,
+        caption_fragment=fragment,
+        shared_caption=" ".join(s.text for s in shared_spans),
+        body_sentences=[s.text for s in body],
+        methods_excerpt=" ".join(s.text for s in methods),
+        span_ids=[s.id for s in caption_spans],
+        image_path=figure.image_path,
+        bbox=image_bbox,
+        located=bool(image_bbox),
+        figure_key=figure.key,
+        id=f"{figure.key}:{label}",
+        caption_spans=caption_spans,
+        shared_spans=shared_spans,
+        body_spans=body,
+        methods_spans=methods,
+    )
 
 
 def _segment(figure: Figure) -> Optional[Segmentation]:

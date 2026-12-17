@@ -1,6 +1,23 @@
 # Where this project stands
 
-**Last updated: 2026-12-04.** Read this first after any break or account switch. [CLAUDE.md](../CLAUDE.md) has the product rules; this file has the current state and the next actions.
+**Last updated: 2026-12-04 (evening).** Read this first after any break. [CLAUDE.md](../CLAUDE.md) has the product rules.
+
+## Current direction (supersedes the older text below where they disagree)
+
+- **Form:** a website. Upload any PDF, several at once, switch between them like chats. No install, no login, **no paid API**.
+- **Model:** a free local model through Ollama (`qwen2.5vl:3b` default; `gemma4:e4b` measured slower on the same crop: 130 s vs 105 s). Gemini/Google-login was judged non-viable.
+- **New core (2026-12-04):** `pdf.py` reads any PDF; `facts.py` is the fact boundary (every fact has real span ids and a verbatim quote); `reader.py` analyses; `tutor.py` teaches; `engine.py` joins them; `web/` is the FastAPI app and front end. Contract: [RESULT-CONTRACT.md](RESULT-CONTRACT.md). Why it was rebuilt: [AUDIT-2026-12-04.md](AUDIT-2026-12-04.md).
+- **Measured (this CPU, 22 cores, no GPU):** model reads ~89 tokens/s and writes ~9 tokens/s. A review paper takes ~11 min, a 56-panel research paper ~35 min (panel reads are 27 of that). 1,046 tests pass.
+- **First content in 3 s:** the page shows every figure with its own caption (verbatim, labelled "preview") within seconds of upload; each step is replaced by its full teaching as soon as it is written. See "Snapshots" in [RESULT-CONTRACT.md](RESULT-CONTRACT.md).
+- **Full coverage:** a figure no prose claim reaches still gets its own step from its caption (`reader._cover_unclaimed`).
+- **"I didn't get this":** `POST /api/papers/{id}/explain` rewords stored facts only, through the same checks; if the simpler wording would change meaning, the paper's own words are shown with a note.
+- **CLI:** reads PDFs and teaches through the same reader and tutor as the website. Needs Ollama, no key.
+- **Packaging:** `pyproject.toml`, `Dockerfile`, `docker-compose.yml` (web + Ollama). DejaVu Bold is vendored for panel-letter detection.
+- **Still open:** speed (a GPU host makes a paper ~1-3 min; test parallel decoding on CPU); `ask.py`/`review.py`/`cards.py` still use the legacy `analysis.py`/`teach.py` and are not on the website; hosting; nothing committed since the rebuild.
+
+---
+
+## Older state (before the rebuild)
 
 ## One line
 

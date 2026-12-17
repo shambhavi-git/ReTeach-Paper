@@ -920,7 +920,7 @@ class TestOffline:
         with pytest.raises(SDKNotInstalled, match="not installed"):
             AnthropicClient()
         with pytest.raises(SDKNotInstalled):
-            build_client()
+            build_client(backend="anthropic")
 
     def test_an_injected_client_needs_no_sdk(self):
         # This is how the project's own tests reach the real request-building

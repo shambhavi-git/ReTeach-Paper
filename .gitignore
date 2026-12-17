@@ -13,3 +13,7 @@ __pycache__/
 .claude/settings.local.json
 research/panel-testset/img/
 research/panel-testset/index.jsonl
+
+# Server data (results, caches, pending uploads)
+data/
+*.sqlite3*

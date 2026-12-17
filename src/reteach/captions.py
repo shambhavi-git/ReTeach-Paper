@@ -4,11 +4,13 @@ This is the hardest text step in ingest, and every rule here comes from a
 failure measured on real papers (see research/neurobiology/REPORT.md section
 5.3 and research/biotech/REPORT.md section 5.3).
 
-Three label styles cover the corpus:
+Five label styles cover the corpus:
 
   bold          <bold>a</bold>, Caption text...     (Nature, Cell)
   parenthesised (A) Caption text...                 (eLife, PLoS)
   sentence-start a, Caption text...                 (J Neurosci house style)
+  bare          a Caption text. b Caption text.     (bold letters, markup stripped)
+  panel word    Panels A-C: Caption text...
 
 Known traps this module must survive:
 
@@ -19,6 +21,22 @@ Known traps this module must survive:
   - species abbreviations: ``E. coli`` parsing as panel ``E``
   - labels glued to the preceding word: ``...enzymesA) Schematic...``
 
+  - back-references: ``Raster plot as in (B)`` is text, not a new panel B
+  - hyphenated notation: ``(I-E and E-I)`` is synapse types, not a range
+
+Rules that keep the parse honest:
+
+  - A label opens a panel only at a caption or sentence boundary, glued to the
+    previous word, or (``loose``) after a plain word when it is exactly the next
+    letter in the run. After "as in", "from", "see", "and" ... it never does.
+  - Ranges expand only when both ends are the same case and ascending.
+  - Labels must run A, B, C ... A skipped, repeated or out-of-order label puts
+    confidence below ``LOW_CONFIDENCE``.
+  - No character is ever dropped: whatever is not a panel fragment is in
+    ``title`` or ``shared``. When confidence is low, ``title`` is empty and
+    ``shared`` holds the whole caption (``panels`` is then only tentative), so a
+    caller that ignores low-confidence panels still has every word.
+
 When the parse is doubtful we say so rather than guessing: the caller shows
 low confidence to the reader and falls back to teaching the whole figure.
 """
@@ -27,6 +45,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass, field
 
 #: Single letters that appear as statistical symbols as well as panel labels.
@@ -62,6 +81,7 @@ _LABEL = r"[A-Za-z](?:[0-9]{1,2}|[ivx]{1,3}|['′])?"
 _JOIN = rf"(?:\s*,\s*|{_DASH_CLASS}|\s+and\s+|\s*,\s*and\s+|\s+to\s+)"
 _LABEL_GROUP = rf"(?<![0-9{re.escape(DASHES)}]){_LABEL}(?:{_JOIN}{_LABEL})*"
 
+
 PATTERNS: dict[str, re.Pattern[str]] = {
     # (A) or (A-C) or (a, b)
     "paren": re.compile(rf"\((?P<labels>{_LABEL_GROUP})\)\s*"),
@@ -74,12 +94,32 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     # "a, Caption..." at the start of the body or after a sentence end.
     # The label may also be glued to the previous sentence ("...mice.b, Next"),
     # which is what the delivered XML looks like once bold markup is stripped.
-    # The label group must not be preceded by a word character or a dash:
-    # "28-d social isolation" would otherwise consume the real panel d.
     "sentence": re.compile(
         rf"(?:^|(?<=[.;:])\s{{0,2}})(?P<labels>{_LABEL_GROUP}),\s+"
     ),
+    # "a Text. b Text." : bold letters followed directly by a capitalised word.
+    # One label only; needs two or more hits to count (see _find_markers).
+    "bare": re.compile(
+        rf"(?:^|(?<=[.!?])\s{{0,2}})(?P<labels>(?<![\w{re.escape(DASHES)}]){_LABEL})"
+        r"\s+(?=[A-Z][a-z])"
+    ),
+    # "Panels A-C: text" / "Panel B: text"
+    "panel_word": re.compile(
+        rf"(?:^|(?<=[.!?;])\s{{0,2}})Panels?\s+(?P<labels>{_LABEL_GROUP})\s*:\s*"
+    ),
 }
+
+#: Words after which a label is a reference to a panel, never a new panel.
+REFERENCE_WORDS = frozenset(
+    "as in from of to and or with see compare compared comparing similar shown "
+    "than vs versus between by for on at also relative using per panel panels "
+    "fig figs figure figures table tables left right top bottom upper lower "
+    "middle inset insets same like unlike versus except including excluding "
+    "within across after before during into onto via under over".split()
+)
+
+#: Abbreviations whose full stop is not a sentence end.
+_ABBREVIATIONS = frozenset("fig figs vs al cf approx no ca eg ie etc".split())
 
 
 @dataclass
@@ -88,6 +128,7 @@ class CaptionParse:
 
     title: str = ""
     #: Text that applies to the whole figure (n, statistics, scale bars).
+    #: At low confidence this is the WHOLE caption.
     shared: str = ""
     #: label -> the caption text describing that panel.
     panels: dict[str, str] = field(default_factory=dict)
@@ -119,12 +160,54 @@ def normalise(text: str) -> str:
     one corpus paper had a Cyrillic 'c' inside a tool name.
     """
     text = unicodedata.normalize("NFKC", text)
-    text = text.replace(" ", " ")
+    text = text.replace(" ", " ")
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _split_group(group: str) -> list[str]:
+    group = re.sub(r"\s*,?\s+and\s+", ",", group.strip())
+    return [p for p in re.split(r"\s*,\s*", group.strip()) if p]
+
+
+_RANGE = re.compile(rf"^({_LABEL})\s*(?:{_DASH_CLASS}|\s+to\s+)\s*({_LABEL})$")
+
+
+def _simple_range(part: str) -> tuple[str, str] | None:
+    """(start, end) when ``part`` is a range of two bare single letters."""
+    m = _RANGE.match(part)
+    if m and len(m.group(1)) == 1 and len(m.group(2)) == 1:
+        return m.group(1), m.group(2)
+    return None
+
+
+def _ascending(start: str, end: str) -> bool:
+    return ord(start) < ord(end) and start.islower() == end.islower()
+
+
+def _group_is_valid(group: str) -> bool:
+    """False when a hyphenated pair cannot be a panel range.
+
+    "I-E" and "E-I" in "(I-E and E-I)" are synapse types. A descending, equal
+    or mixed-case pair proves the whole parenthesis is notation, not labels.
+    """
+    for part in _split_group(group):
+        rng = _RANGE.match(part)
+        if not rng:
+            continue
+        start, end = rng.group(1), rng.group(2)
+        if len(start) == 1 and len(end) == 1:
+            if not _ascending(start, end):
+                return False
+        elif start[0].lower() != end[0].lower() and not _ascending(start[0], end[0]):
+            return False
+    return True
 
 
 def expand_labels(group: str) -> list[str]:
     """Expand a label group into individual labels.
+
+    Only an ascending range of two same-case single letters is expanded;
+    anything else ("B1-B2", "a-C", "I-E") stays as the two ends as written.
 
     >>> expand_labels("b-e")
     ['b', 'c', 'd', 'e']
@@ -132,21 +215,19 @@ def expand_labels(group: str) -> list[str]:
     ['A', 'G']
     >>> expand_labels("c-f, k, l")
     ['c', 'd', 'e', 'f', 'k', 'l']
+    >>> expand_labels("I-E")
+    ['I', 'E']
     """
     out: list[str] = []
-    # "A and B" / "A, B and C" are written out in words by some journals.
-    group = re.sub(r"\s*,?\s+and\s+", ",", group.strip())
-    for part in re.split(r"\s*,\s*", group.strip()):
-        rng = re.match(rf"^({_LABEL})\s*(?:{_DASH_CLASS}|\s+to\s+)\s*({_LABEL})$", part)
+    for part in _split_group(group):
+        rng = _RANGE.match(part)
         if rng:
             start, end = rng.group(1), rng.group(2)
-            # Only expand a simple single-letter range; A1-A4 stays as written.
-            if len(start) == 1 and len(end) == 1 and start.isalpha() and end.isalpha():
-                if ord(start) <= ord(end) and start.islower() == end.islower():
-                    out.extend(chr(c) for c in range(ord(start), ord(end) + 1))
-                    continue
+            if len(start) == 1 and len(end) == 1 and _ascending(start, end):
+                out.extend(chr(c) for c in range(ord(start), ord(end) + 1))
+                continue
             out.extend([start, end])
-        elif part:
+        else:
             out.append(part)
     return out
 
@@ -186,72 +267,151 @@ def _is_plausible_run(labels: list[str]) -> bool:
     return in_order / (len(seen) - 1) >= 0.7
 
 
-def _split_title(text: str) -> tuple[str, str]:
-    """Separate a leading title sentence from the rest of the caption.
+@dataclass
+class _Marker:
+    start: int
+    end: int
+    group: str
+    labels: list[str]
+    strict: bool
 
-    Nature and Cell captions open with a title sentence that belongs to no
-    panel. In the delivered XML the title usually runs straight into the first
-    label with no space at all ("...vocalizations.a, RAm Nts neurons..." or
-    "...Behavior(A) Place cell..."), because the markup that separated them was
-    stripped. So we cut at the first point where a panel label begins, not at
-    the first sentence end.
+
+def _context(text: str, pos: int, style: str, rejected_ends: set[int]) -> str | None:
+    """Classify where a bracketed label sits: 'strict', 'loose' or None.
+
+    strict: caption start, sentence end, ``;``/``:``/``,`` list separator, or
+            glued to the previous word (how bold markup looks once stripped).
+    loose:  after a plain word. Only acceptable if it is the next letter in the
+            run (checked by the caller).
+    None:   a back-reference ("as in (B)", "from (C)", "(left)").
     """
-    if re.match(rf"^\(?{_LABEL_GROUP}[,)]", text):
-        return "", text  # the caption opens with a label; no title
+    j = pos
+    while j > 0 and text[j - 1] == " ":
+        j -= 1
+    gap = pos - j
+    if j == 0:
+        return "strict"
+    prev = text[j - 1]
+    if prev in ".!?":
+        if prev == ".":
+            m = re.search(r"([A-Za-z]+)\.$", text[:j])
+            if m and m.group(1).lower() in _ABBREVIATIONS:
+                return None
+        return "strict"
+    if prev in ";:":
+        return "strict"
+    if prev == ",":
+        return None if (j - 1) in rejected_ends else "strict"
+    if gap == 0:
+        if style == "paren_half" and not (prev.islower() or prev in ")]"):
+            return None  # "MAP2) Neurons" must not yield a label P2
+        return "strict" if (prev.isalnum() or prev in ")]") else None
+    words = re.findall(r"[A-Za-z]+", text[max(0, j - 40) : j])
+    if words and words[-1].lower() in REFERENCE_WORDS:
+        return None
+    return "loose"
 
-    group = _LABEL_GROUP
-    candidates = [
-        # "...vocalizations.a, RAm Nts..." — label after a sentence end.
-        rf"(?<=[.!?])\s*(?={group},\s)",
-        # "...Behavior(A) Place cell..." — bracketed label, glued or spaced.
-        rf"(?=\({group}\)\s*[A-Z(])",
-        # "...orthogonal enzymesA) Schematic..." — half-bracket glued to a word.
-        rf"(?<=[a-z])(?={group}\)\s)",
-    ]
-    # Cut at the EARLIEST label, so the title can never swallow the first
-    # panels. Cell captions open "...related to Figure 3(A and B) Activity...",
-    # where cutting at a later label would lose panels A and B entirely.
-    starts = [
-        m.start()
-        for m in (re.search(p, text) for p in candidates)
-        if m is not None and 10 <= m.start() <= 300
-    ]
-    if starts:
-        cut = min(starts)
-        return text[:cut].strip(), text[cut:].strip()
-    return "", text
+
+def _find_markers(style: str, body: str, masked: str) -> list[_Marker]:
+    pattern = PATTERNS[style]
+    found: list[_Marker] = []
+    rejected_ends: set[int] = set()
+    contextual = style in ("paren", "paren_half")
+    for m in pattern.finditer(masked):
+        group = m.group("labels")
+        pos = m.start() if style == "paren" else m.start("labels")
+        if not _group_is_valid(group):
+            rejected_ends.add(m.end("labels") + (1 if style == "paren" else 0))
+            continue
+        strict = True
+        if contextual:
+            ctx = _context(masked, pos, style, rejected_ends)
+            if ctx is None:
+                rejected_ends.add(m.end("labels") + (1 if style == "paren" else 0))
+                continue
+            strict = ctx == "strict"
+            # "Figure 3(A and B) Activity": glued after a digit is a label only
+            # when capitalised text follows, else it is "see Fig. 3(B), where".
+            if pos > 0 and masked[pos - 1].isdigit() and not re.match(
+                r"\s*[A-Z(]", masked[m.end() :]
+            ):
+                continue
+        found.append(_Marker(m.start(), m.end(), group, expand_labels(group), strict))
+
+    # Loose markers count only when they continue the run exactly (same letter
+    # for sub-panels, or the next one), and never open it.
+    kept: list[_Marker] = []
+    last: str | None = None
+    for mk in found:
+        first = mk.labels[0][0].lower() if mk.labels else ""
+        if not mk.strict:
+            ok = last is not None and (
+                first == last or ord(first) == ord(last) + 1
+            )
+            if not ok:
+                continue
+        kept.append(mk)
+        last = mk.labels[-1][0].lower() if mk.labels else last
+    if style == "bare" and len({lab for mk in kept for lab in mk.labels}) < 2:
+        return []
+    return kept
+
+
+def _sequence_problems(labels: list[str]) -> dict[str, list[str]]:
+    """Describe how the label sequence departs from a, b, c ..."""
+    problems: dict[str, list[str]] = {}
+    dups = sorted(lab for lab, n in Counter(labels).items() if n > 1)
+    if dups:
+        problems["duplicate"] = dups
+    runs: list[str] = []
+    for lab in labels:
+        ch = lab[0].lower()
+        if not runs or runs[-1] != ch:
+            runs.append(ch)
+    order = [f"{x}->{y}" for x, y in zip(runs, runs[1:]) if ord(y) < ord(x)]
+    gaps = [f"{x}->{y}" for x, y in zip(runs, runs[1:]) if ord(y) > ord(x) + 1]
+    if order:
+        problems["out_of_order"] = order
+    if gaps:
+        problems["gap"] = gaps
+    if len({lab[0].isupper() for lab in labels}) > 1:
+        problems["mixed_case"] = ["upper and lower case labels in one caption"]
+    return problems
+
+
+def _whole(text: str, style: str, confidence: float, notes: list[str],
+           panels: dict[str, str] | None = None) -> CaptionParse:
+    """A parse the caller should not trust: the whole caption goes in ``shared``."""
+    return CaptionParse(
+        title="", shared=text, panels=panels or {}, confidence=confidence,
+        style=style, notes=notes,
+    )
 
 
 def parse_caption(caption: str) -> CaptionParse:
     """Split a caption into title, shared text and per-panel fragments."""
-    text = normalise(caption)
-    if not text:
+    body = normalise(caption)
+    if not body:
         return CaptionParse(notes=["empty caption"])
-
-    title, body = _split_title(text)
     masked = _mask_traps(body)
 
     # Try every style and keep the one that yields the best-formed panel run,
-    # not simply the most matches. `paren_half` in particular fires on ordinary
-    # bracketed text inside a caption ("(left)", "(top 20 trials)"), so judging
-    # by count alone lets noise beat the correct style.
-    candidates: list[tuple[float, str, list[tuple[int, int, str]]]] = []
-    for style, pattern in PATTERNS.items():
-        hits = [
-            (m.start(), m.end(), m.group("labels"))
-            for m in pattern.finditer(masked)
-        ]
+    # not simply the most matches. Quality is judged on the run, so noise in
+    # one style cannot beat the correct one by count alone.
+    candidates: list[tuple[float, str, list[_Marker]]] = []
+    for style in PATTERNS:
+        hits = _find_markers(style, body, masked)
         if not hits:
             continue
-        labels = [lab for _, _, g in hits for lab in expand_labels(g)]
+        labels = [lab for mk in hits for lab in mk.labels]
         quality = len(labels) * (1.0 if _is_plausible_run(labels) else 0.15)
-        if style == "paren":
-            quality *= 1.15  # least ambiguous style
+        if style in ("paren", "panel_word"):
+            quality *= 1.15  # least ambiguous styles
         candidates.append((quality, style, hits))
 
     if not candidates:
         return CaptionParse(
-            title=title,
+            title="",
             shared=body,
             confidence=0.0,
             style="none",
@@ -259,36 +419,23 @@ def parse_caption(caption: str) -> CaptionParse:
         )
 
     _, style, hits = max(candidates, key=lambda c: c[0])
-    if not hits:
-        return CaptionParse(
-            title=title,
-            shared=body,
-            confidence=0.0,
-            style="none",
-            notes=["no panel labels found; teach the whole figure"],
-        )
-
-    # Cut the caption at each label and keep the text up to the next one.
-    fragments: list[tuple[list[str], str]] = []
-    for i, (start, end, group) in enumerate(hits):
-        stop = hits[i + 1][0] if i + 1 < len(hits) else len(body)
-        fragments.append((expand_labels(group), body[end:stop].strip()))
-
-    all_labels = [lab for labels, _ in fragments for lab in labels]
-    notes: list[str] = []
+    all_labels = [lab for mk in hits for lab in mk.labels]
 
     # Reject a parse that looks like legend keys rather than panels.
     if not _is_plausible_run(all_labels):
-        return CaptionParse(
-            title=title,
-            shared=body,
-            confidence=0.2,
-            style=style,
-            notes=[
-                "labels do not form a plausible panel run "
-                f"({', '.join(all_labels[:8])}); teach the whole figure"
-            ],
+        return _whole(
+            body, style, 0.2,
+            ["labels do not form a plausible panel run "
+             f"({', '.join(all_labels[:8])}); teach the whole figure"],
         )
+
+    # Text before the first label belongs to no panel: it is the title.
+    title = body[: hits[0].start].strip()
+
+    fragments: list[tuple[list[str], str]] = []
+    for i, mk in enumerate(hits):
+        stop = hits[i + 1].start if i + 1 < len(hits) else len(body)
+        fragments.append((mk.labels, body[mk.end : stop].strip()))
 
     # Letters that continue the figure's own alphabetical run are panels, even
     # when they are also statistical symbols (d, f, n and t are all common
@@ -323,9 +470,10 @@ def parse_caption(caption: str) -> CaptionParse:
             keep.append(sent)
         panels[last] = " ".join(keep).strip()
 
-    confidence = _score(all_labels, panels, style)
-    if _has_gaps(all_labels):
-        notes.append(f"gap in the label sequence: {', '.join(all_labels)}")
+    confidence, notes = _assess(all_labels, panels, style)
+    if confidence < LOW_CONFIDENCE:
+        # Keep every word reachable for a caller that ignores the panels.
+        return _whole(body, style, confidence, notes, panels)
 
     return CaptionParse(
         title=title,
@@ -337,28 +485,36 @@ def parse_caption(caption: str) -> CaptionParse:
     )
 
 
-def _has_gaps(labels: list[str]) -> bool:
-    """True when the first letters skip one, e.g. a, b, d."""
-    firsts = sorted({lab[0].lower() for lab in labels if lab[:1].isalpha()})
-    if len(firsts) < 2:
-        return False
-    return ord(firsts[-1]) - ord(firsts[0]) + 1 != len(firsts)
-
-
-def _score(labels: list[str], panels: dict[str, str], style: str) -> float:
-    """How much to trust this parse, from 0 to 1."""
+def _assess(labels: list[str], panels: dict[str, str], style: str) -> tuple[float, list[str]]:
+    """How much to trust this parse (0 to 1), and why not."""
     if not panels:
-        return 0.0
+        return 0.0, ["no panels"]
+    problems = _sequence_problems(labels)
+    notes: list[str] = []
+    if "gap" in problems:
+        notes.append(f"gap in the label sequence: {', '.join(labels)}")
+    if "out_of_order" in problems:
+        notes.append(f"labels out of order ({', '.join(problems['out_of_order'])}): {', '.join(labels)}")
+    if "duplicate" in problems:
+        notes.append(f"repeated label(s) {', '.join(problems['duplicate'])}: {', '.join(labels)}")
+    if "mixed_case" in problems:
+        notes.append("upper and lower case panel labels are mixed")
+
     score = 0.45
     if labels and labels[0][0] in "aA":
         score += 0.2
-    if not _has_gaps(labels):
+    if not problems:
         score += 0.15
     # Panels with no text of their own usually mean a bad split.
     empty = sum(1 for v in panels.values() if len(v) < 10)
     score -= 0.1 * min(empty, 3)
-    if style == "paren":  # the least ambiguous style
+    if style in ("paren", "panel_word"):  # the least ambiguous styles
         score += 0.1
     if len(panels) >= 2:
         score += 0.1
-    return max(0.0, min(1.0, score))
+    score = min(score, 0.95)  # a heuristic parse is never certain
+    if "duplicate" in problems or "out_of_order" in problems:
+        score = min(score, 0.3)
+    if "gap" in problems or "mixed_case" in problems:
+        score = min(score, 0.4)
+    return max(0.0, score), notes

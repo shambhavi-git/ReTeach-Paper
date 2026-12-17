@@ -186,11 +186,12 @@ def test_bare_target_means_teach(paper_file):
     assert "A small test paper" in output
 
 
-def test_teach_without_a_key_still_produces_the_plan(paper_file):
+def test_teach_without_a_model_still_produces_the_plan(paper_file, monkeypatch):
+    monkeypatch.setenv("OLLAMA_HOST", "http://127.0.0.1:1")  # nothing listens here
     code, output = run("teach", str(paper_file))
     assert code == EXIT_OK
     assert "no model client" in output
-    assert "ANTHROPIC_API_KEY" in output
+    assert "Ollama" in output
     assert "A small test paper" in output
 
 
@@ -229,54 +230,19 @@ def test_a_broken_llm_module_does_not_stop_the_plan(paper_file, monkeypatch):
     assert "A small test paper" in output
 
 
-def test_a_missing_teach_module_still_writes_the_analysis(paper_file, tmp_path, monkeypatch):
-    """A run with a model must not be wasted because teach.py is not ready."""
+def test_teach_uses_the_same_reader_and_tutor_as_the_website(paper_file, tmp_path, monkeypatch):
+    """The CLI and the web must never disagree: both run reader.analyse then tutor.teach."""
+    from reteach import reader, tutor
 
-    class FakeArgumentMap:
-        def summary(self):
-            return "one claim, two panels"
-
-    class FakeReading:
-        figure_label = "Fig. 1"
-        panel_label = "a"
-
-        def summary(self):
-            return "the panel shows one thing"
-
-    fake_analysis = type(
-        "A",
-        (),
-        {
-            "map_argument": staticmethod(lambda _plan, _client: FakeArgumentMap()),
-            "read_panel": staticmethod(
-                lambda _task, _client, **_kw: FakeReading()
-            ),
-        },
-    )()
-
-    real_import = __import__
-
-    def fake_import(name, globals=None, locals=None, fromlist=(), level=0):
-        if level == 1 and fromlist and "analysis" in fromlist:
-            return type("M", (), {"analysis": fake_analysis})()
-        if level == 1 and fromlist and "teach" in fromlist:
-            raise ImportError("teach.py is not written yet")
-        return real_import(name, globals, locals, fromlist, level)
-
-    monkeypatch.setattr("builtins.__import__", fake_import)
+    seen = []
+    monkeypatch.setattr(reader, "analyse", lambda plan, client, **kw: seen.append("analyse") or type("A", (), {"problems": []})())
+    monkeypatch.setattr(tutor, "teach", lambda analysis, client, profile, **kw: seen.append(profile) or {"markdown": "# taught", "problems": []})
     monkeypatch.setattr(cli, "_build_client", lambda _args: (object(), ""))
-
     out_path = tmp_path / "out.md"
     code, output = run("teach", str(paper_file), "-o", str(out_path))
     assert code == EXIT_OK
-    assert "teach module not available" in output
-    written = out_path.read_text(encoding="utf-8")
-    assert "analysis record" in written
-    assert "not the taught walkthrough" in written
-    assert "one claim, two panels" in written
-
-
-# --- fetching -----------------------------------------------------------------
+    assert seen == ["analyse", "phd"]
+    assert out_path.read_text(encoding="utf-8") == "# taught"
 
 
 def test_offline_refuses_to_fetch_an_identifier():
@@ -334,14 +300,26 @@ def test_a_successful_fetch_is_planned(monkeypatch, paper_file):
     assert "europe-pmc" in output
 
 
-def test_a_local_pdf_is_reported_as_not_yet_ingestable(tmp_path):
+def test_a_broken_pdf_is_refused_with_the_reason(tmp_path):
     path = tmp_path / "mine.pdf"
     path.write_bytes(b"%PDF-1.7\n" + b"0" * 4000)
     code, output = run("plan", str(path))
     assert code == EXIT_NO_PAPER
-    assert "tier C" in output
-    assert "never stored" in output
+    assert "could not be opened" in output
 
+
+def test_a_real_pdf_is_read_and_planned(tmp_path):
+    import pymupdf
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), "A small PDF paper")
+    path = tmp_path / "real.pdf"
+    doc.save(path)
+    doc.close()
+    code, output = run("plan", str(path))
+    assert "read from the PDF" in output
+    assert "never stored" in output
 
 def test_teach_runs_end_to_end_with_a_fake_model(paper_file, tmp_path, monkeypatch):
     """The real analysis and teaching modules, driven by a fake client.

@@ -88,6 +88,7 @@ MIN_GLYPH_PX = 5
 #: Fonts to render reference glyphs from, in order of preference. These are
 #: bold sans faces; biology journals set panel letters in Helvetica or Arial.
 FONT_CANDIDATES = (
+    str(Path(__file__).parent / "fonts" / "DejaVuSans-Bold.ttf"),  # shipped, so every deployment has one
     "C:/Windows/Fonts/arialbd.ttf",
     "C:/Windows/Fonts/calibrib.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",

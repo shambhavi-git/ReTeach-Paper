@@ -61,6 +61,9 @@ __all__ = [
     "NullCache",
     "RetryPolicy",
     "AnthropicClient",
+    "OllamaClient",
+    "DEFAULT_LOCAL_MODEL",
+    "local_models",
     "FakeClient",
     "CachingClient",
     "LLMError",
@@ -433,7 +436,15 @@ def validate_against(value: Any, schema: Mapping[str, Any], path: str = "$") -> 
             if key in value:
                 validate_against(value[key], sub, f"{path}.{key}")
 
+    if isinstance(value, str) and "string" in types:
+        if len(value) < schema.get("minLength", 0):
+            raise SchemaError(f"{path}: shorter than {schema['minLength']} characters")
+
     if isinstance(value, list) and "array" in types:
+        if len(value) < schema.get("minItems", 0):
+            raise SchemaError(f"{path}: fewer than {schema['minItems']} items")
+        if "maxItems" in schema and len(value) > schema["maxItems"]:
+            raise SchemaError(f"{path}: more than {schema['maxItems']} items")
         items = schema.get("items")
         if isinstance(items, Mapping):
             for i, item in enumerate(value):
@@ -899,6 +910,293 @@ def _text_of(response: Any) -> str:
 
 
 # --------------------------------------------------------------------------
+# The local implementation: an open model served by Ollama
+# --------------------------------------------------------------------------
+
+#: The default local model: an open vision-language model small enough to run
+#: on a CPU-only machine. Every tier maps to it unless overridden, because a
+#: free deployment usually holds one model in memory, not three.
+DEFAULT_LOCAL_MODEL = "qwen2.5vl:3b"
+
+
+def local_models() -> dict[Tier, str]:
+    """Tier -> Ollama model tag, from the environment.
+
+    ``RETEACH_LOCAL_MODEL`` sets all tiers; ``RETEACH_LOCAL_MODEL_STRONG`` /
+    ``_MID`` / ``_CHEAP`` override one tier, so a machine with more memory can
+    run a larger model for the argument map without changing call sites.
+    """
+    base = os.environ.get("RETEACH_LOCAL_MODEL", DEFAULT_LOCAL_MODEL)
+    return {
+        Tier.STRONG: os.environ.get("RETEACH_LOCAL_MODEL_STRONG", base),
+        Tier.MID: os.environ.get("RETEACH_LOCAL_MODEL_MID", base),
+        Tier.CHEAP: os.environ.get("RETEACH_LOCAL_MODEL_CHEAP", base),
+    }
+
+
+class OllamaClient:
+    """A :class:`ModelClient` backed by a local Ollama server. No key, no bill.
+
+    Three things differ from the hosted API, and each is handled here so the
+    rest of the pipeline does not need to know which model it is talking to:
+
+      - **Structured output** is enforced by Ollama's grammar-constrained
+        decoding (``format`` = the JSON schema), so a small model cannot emit
+        malformed JSON. It can still emit schema-valid nonsense; that is the
+        verifier's job, not this module's.
+      - **Images** are downscaled before sending. A local model's prompt cost
+        grows with pixels, and on a CPU that is the dominant cost of a panel
+        read. The longest side is capped by ``RETEACH_LOCAL_IMAGE_PX``.
+      - **Context** must be set explicitly (``num_ctx``); Ollama's default is
+        small enough to silently truncate a panel's context bundle.
+
+    A schema-valid answer that fails our own validator gets exactly one retry
+    with the validation error shown to the model, then raises
+    :class:`SchemaError`. It is never accepted half-valid.
+    """
+
+    def __init__(
+        self,
+        *,
+        host: Optional[str] = None,
+        cache: Optional[Cache] = None,
+        retry: Optional[RetryPolicy] = None,
+        ledger: Optional[Ledger] = None,
+        sleep: Callable[[float], None] = time.sleep,
+        models: Optional[Mapping[Tier, str]] = None,
+        num_ctx: Optional[int] = None,
+        image_px: Optional[int] = None,
+        timeout: float = 1800.0,
+        transport: Optional[Callable[[str, Mapping[str, Any], float], Mapping[str, Any]]] = None,
+    ):
+        self.host = (host or os.environ.get("OLLAMA_HOST") or "http://127.0.0.1:11434").rstrip("/")
+        if not self.host.startswith("http"):
+            self.host = "http://" + self.host
+        self.cache: Cache = cache if cache is not None else NullCache()
+        self.retry = retry or RetryPolicy(attempts=3, base_delay=2.0)
+        self.ledger = ledger or Ledger()
+        self._sleep = sleep
+        self._models = dict(models) if models else local_models()
+        self.num_ctx = int(num_ctx or os.environ.get("RETEACH_LOCAL_CTX", 16384))
+        self.image_px = int(image_px or os.environ.get("RETEACH_LOCAL_IMAGE_PX", 1024))
+        self.timeout = timeout
+        self._transport = transport or _http_post_json
+
+    # -- public surface ----------------------------------------------------
+
+    def model_for(self, task: Task | Tier | str) -> str:
+        return self._models[tier_for(task)]
+
+    def available(self) -> tuple[bool, str]:
+        """Whether the server is up and the models are pulled. Never raises."""
+        try:
+            tags = _http_get_json(f"{self.host}/api/tags", 10.0)
+        except Exception as exc:  # noqa: BLE001
+            return False, f"Ollama is not reachable at {self.host} ({exc})"
+        have = {m.get("name", "") for m in tags.get("models", [])}
+        have |= {n.split(":")[0] + ":latest" for n in have if ":" not in n}
+        missing = sorted({m for m in self._models.values() if m not in have and f"{m}:latest" not in have})
+        if missing:
+            return False, f"model(s) not pulled: {', '.join(missing)} (run: ollama pull {missing[0]})"
+        return True, "ok"
+
+    def complete(
+        self,
+        prompt: str,
+        *,
+        task: Task | Tier | str = Task.PANEL_READ,
+        images: Optional[Sequence[Image]] = None,
+        system: Optional[str] = None,
+        max_tokens: int = 4096,
+        temperature: Optional[float] = None,
+    ) -> str:
+        return self._run(
+            prompt, task=task, images=images, system=system,
+            max_tokens=max_tokens, temperature=temperature, schema=None,
+        )
+
+    def complete_json(
+        self,
+        prompt: str,
+        *,
+        schema: Mapping[str, Any],
+        task: Task | Tier | str = Task.PANEL_READ,
+        images: Optional[Sequence[Image]] = None,
+        system: Optional[str] = None,
+        max_tokens: int = 4096,
+        temperature: Optional[float] = None,
+    ) -> Any:
+        text = self._run(
+            prompt, task=task, images=images, system=system,
+            max_tokens=max_tokens, temperature=temperature, schema=schema,
+        )
+        try:
+            value = _parse_json(text)
+            validate_against(value, schema)
+            return value
+        except SchemaError as first:
+            retry_prompt = (
+                f"{prompt}\n\nYour previous answer was rejected: {first}. "
+                "Answer again, following the schema exactly."
+            )
+            text = self._run(
+                retry_prompt, task=task, images=images, system=system,
+                max_tokens=max_tokens, temperature=temperature, schema=schema,
+            )
+            value = _parse_json(text)
+            validate_against(value, schema)
+            return value
+
+    # -- internals ---------------------------------------------------------
+
+    def _prepare_images(self, images: Sequence[Image]) -> list[str]:
+        import base64
+
+        out = []
+        for image in images:
+            out.append(base64.standard_b64encode(_downscale(image.data, self.image_px)).decode("ascii"))
+        return out
+
+    def _run(
+        self,
+        prompt: str,
+        *,
+        task: Task | Tier | str,
+        images: Optional[Sequence[Image]],
+        system: Optional[str],
+        max_tokens: int,
+        temperature: Optional[float],
+        schema: Optional[Mapping[str, Any]],
+    ) -> str:
+        images = list(images or ())
+        model = self.model_for(task)
+        key = cache_key(
+            model=f"ollama:{model}:{self.image_px}",
+            prompt=prompt,
+            system=system,
+            images=images,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            schema=schema,
+        )
+        hit = self.cache.get(key)
+        if hit is not None:
+            self.ledger.record(model=model, task=task, cached=True)
+            return hit
+
+        messages: list[dict[str, Any]] = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        user: dict[str, Any] = {"role": "user", "content": prompt}
+        if images:
+            user["images"] = self._prepare_images(images)
+        messages.append(user)
+        body: dict[str, Any] = {
+            "model": model,
+            "messages": messages,
+            "stream": False,
+            "options": {
+                "num_ctx": self.num_ctx,
+                "num_predict": max_tokens,
+                # Determinism where the server allows it; the cache, not the
+                # temperature, is what makes a re-run reproducible.
+                "temperature": 0.0 if temperature is None else float(temperature),
+                "seed": 7,
+            },
+        }
+        if schema is not None:
+            body["format"] = dict(schema)
+
+        response = self._send(body)
+        message = response.get("message") or {}
+        text = str(message.get("content") or "")
+        if not text.strip():
+            raise NoResponse("the local model returned no text")
+        if response.get("done_reason") == "length" and schema is not None:
+            raise SchemaError(
+                "the local model ran out of output tokens before finishing its answer"
+            )
+        tokens_in = int(response.get("prompt_eval_count") or 0)
+        tokens_out = int(response.get("eval_count") or 0)
+        self.ledger.record(model=model, task=task, input_tokens=tokens_in, output_tokens=tokens_out)
+        try:
+            self.cache.put(key, text, model=model, input_tokens=tokens_in, output_tokens=tokens_out)  # type: ignore[call-arg]
+        except TypeError:
+            self.cache.put(key, text)
+        return text
+
+    def _send(self, body: Mapping[str, Any]) -> Mapping[str, Any]:
+        last: Optional[BaseException] = None
+        for attempt in range(1, self.retry.attempts + 1):
+            try:
+                return self._transport(f"{self.host}/api/chat", body, self.timeout)
+            except _OllamaHTTPError as exc:
+                # 4xx is our request's fault (unknown model, bad schema):
+                # retrying cannot help, and the message says what to fix.
+                if exc.status < 500:
+                    raise LLMError(f"Ollama rejected the request: {exc}") from exc
+                last = exc
+            except (OSError, TimeoutError) as exc:
+                last = exc
+            if attempt < self.retry.attempts:
+                self._sleep(self.retry.delay_for(attempt))
+        raise NoResponse(f"the local model did not answer after {self.retry.attempts} attempts: {last}")
+
+
+class _OllamaHTTPError(RuntimeError):
+    def __init__(self, status: int, message: str):
+        super().__init__(f"HTTP {status}: {message}")
+        self.status = status
+
+
+def _http_post_json(url: str, body: Mapping[str, Any], timeout: float) -> Mapping[str, Any]:
+    import urllib.error
+    import urllib.request
+
+    data = json.dumps(body).encode("utf-8")
+    request = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")[:500]
+        raise _OllamaHTTPError(exc.code, detail) from exc
+
+
+def _http_get_json(url: str, timeout: float) -> Mapping[str, Any]:
+    import urllib.request
+
+    with urllib.request.urlopen(url, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def _downscale(data: bytes, max_px: int) -> bytes:
+    """Shrink an image so its longest side is at most ``max_px``; PNG out.
+
+    Returns the input unchanged when Pillow is missing or the image is already
+    small, so a caller never loses an image to this step.
+    """
+    try:
+        import io
+
+        from PIL import Image as PILImage
+    except ImportError:  # pragma: no cover
+        return data
+    try:
+        with PILImage.open(io.BytesIO(data)) as im:
+            if max(im.size) <= max_px:
+                return data
+            im = im.convert("RGB")
+            scale = max_px / max(im.size)
+            im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), PILImage.LANCZOS)
+            out = io.BytesIO()
+            im.save(out, format="PNG", optimize=True)
+            return out.getvalue()
+    except Exception:  # noqa: BLE001 - an unreadable image is sent as it is
+        return data
+
+
+# --------------------------------------------------------------------------
 # The fake, for tests
 # --------------------------------------------------------------------------
 
@@ -1213,12 +1511,18 @@ def build_client(
     cache_dir: Optional[str | Path] = ".reteach-cache/llm",
     retry: Optional[RetryPolicy] = None,
     ledger: Optional[Ledger] = None,
+    backend: Optional[str] = None,
 ) -> ModelClient:
     """The client the application should use: real models, on-disk cache.
 
-    Raises :class:`SDKNotInstalled` when the ``anthropic`` package is missing.
-    Tests should construct :class:`FakeClient` directly instead of calling
-    this.
+    ``backend`` is ``"ollama"`` (the default: a free local open model, no key,
+    no bill) or ``"anthropic"``. It falls back to ``RETEACH_BACKEND``. Tests
+    should construct :class:`FakeClient` directly instead of calling this.
     """
     cache: Cache = DiskCache(cache_dir) if cache_dir else NullCache()
-    return AnthropicClient(cache=cache, retry=retry, ledger=ledger)
+    chosen = (backend or os.environ.get("RETEACH_BACKEND") or "ollama").strip().lower()
+    if chosen == "ollama":
+        return OllamaClient(cache=cache, retry=retry, ledger=ledger)
+    if chosen == "anthropic":
+        return AnthropicClient(cache=cache, retry=retry, ledger=ledger)
+    raise LLMError(f"unknown model backend {chosen!r}; use 'ollama' or 'anthropic'")

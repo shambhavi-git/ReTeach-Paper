@@ -1,0 +1,33 @@
+[project]
+name = "reteach-paper"
+version = "0.2.0"
+description = "Teaches a scientific paper, figures included, from the paper's own text. Free, local model."
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+    "pydantic>=2",
+    "pymupdf>=1.24",
+    "pillow>=10",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+reteach-web = "reteach.web.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+reteach = ["fonts/*", "web/static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

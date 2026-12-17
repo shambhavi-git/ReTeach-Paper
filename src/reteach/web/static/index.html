@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReTeach Paper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the paper</a>
+<div id="app" class="app">
+  <aside id="sidebar" class="sidebar" aria-label="Your library">
+    <div class="sidebar-head">
+      <h1 class="brand">ReTeach Paper</h1>
+      <button type="button" id="add-btn" class="btn primary">+ Add papers</button>
+      <input id="file-input" type="file" accept="application/pdf,.pdf" multiple hidden>
+    </div>
+    <p class="privacy">Your PDF stays in this browser; the server analyses it and deletes it.</p>
+    <p id="health" class="health" role="status"></p>
+    <ul id="library" class="library" aria-label="Papers"></ul>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button type="button" id="lib-toggle" class="btn" aria-controls="sidebar" aria-expanded="false">Library</button>
+      <div class="prefs" role="group" aria-label="Reading settings">
+        <button type="button" id="fs-down" class="btn small" aria-label="Smaller text">A&minus;</button>
+        <button type="button" id="fs-up" class="btn small" aria-label="Larger text">A+</button>
+        <button type="button" id="dys" class="btn small" aria-pressed="false">Dyslexia-friendly</button>
+      </div>
+    </header>
+    <div id="notices" class="notices" role="status" aria-live="polite"></div>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+</div>
+<dialog id="zoom" class="zoom" aria-label="Enlarged panel">
+  <div class="zoom-bar"><strong id="zoom-title"></strong><button type="button" id="zoom-close" class="btn small">Close</button></div>
+  <div id="zoom-body" class="zoom-body"></div>
+</dialog>
+<div id="drop-veil" class="drop-veil" hidden><p>Drop PDFs to add them</p></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

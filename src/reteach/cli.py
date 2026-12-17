@@ -66,13 +66,18 @@ def _load_plan(
     if path.exists() and path.is_file():
         data = path.read_bytes()
         if data[:1024].lstrip().startswith(b"%PDF-"):
+            from .pdf import PdfError, read_pdf
+
+            try:
+                pdf = read_pdf(data, path.stem, figure_dir=cache_dir / "figures" if cache_dir else None)
+            except PdfError as exc:
+                messages.append(f"{path}: {exc}")
+                return None, messages
             messages.append(
-                f"{path}: a PDF, not structured full text. Rights tier C: we "
-                "can analyse it, and figures are rendered from your copy and "
-                "never stored. PDF ingest is not built yet, so there is "
-                "nothing to plan from this file."
+                f"{path}: read from the PDF. Rights tier {pdf.paper.rights_tier.value}; "
+                "figures are drawn from your own copy and never stored."
             )
-            return None, messages
+            return prepare(pdf.paper), messages
         xml = path.read_text(encoding="utf-8", errors="replace")
         from .jats import read_jats
 
@@ -255,7 +260,7 @@ def cmd_teach(args: argparse.Namespace, stream) -> int:
         print(f"\nno model client: {why}", file=stream)
         print(
             "The plan above is complete and was produced without a model. "
-            "Set ANTHROPIC_API_KEY and install the anthropic package to teach.",
+            "Start Ollama (https://ollama.com) with the model pulled to teach; no key and no cost.",
             file=stream,
         )
         return EXIT_OK
@@ -286,124 +291,34 @@ def _build_client(args: argparse.Namespace):
         from . import llm
     except Exception as exc:  # noqa: BLE001 - a half-built module must not crash the CLI
         return None, f"llm module unavailable ({type(exc).__name__}: {exc})"
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        return None, "ANTHROPIC_API_KEY is not set"
     try:
-        return llm.build_client(cache_dir=args.cache_dir or ".reteach-cache/llm"), ""
+        client = llm.build_client(cache_dir=args.cache_dir or ".reteach-cache/llm")
+        ok, message = client.available() if hasattr(client, "available") else (True, "")
+        if not ok:
+            return None, message
+        return client, ""
     except Exception as exc:  # noqa: BLE001
         return None, f"{type(exc).__name__}: {exc}"
 
 
 def _teach(plan: WalkthroughPlan, client, stream, *, reader_profile: str = "phd"):
-    """Run the analysis and teaching passes, if those modules are ready.
+    """Analyse into verified facts, then teach: the same reader and tutor the
+    website uses, so the command line and the web never disagree."""
+    from . import reader, tutor
 
-    teach.py is being built in parallel. When it is not importable we still run
-    the analysis pass and write what it produced, because an argument map and
-    panel readings are worth having without the prose around them.
-    """
+    def progress(stage: str, done: int, total: int, note: str) -> None:
+        print(f"  {stage} {done}/{total}: {note}", file=stream)
+
+    print(f"\nreading and teaching, profile: {reader_profile}...", file=stream)
     try:
-        from . import analysis
-    except Exception as exc:  # noqa: BLE001
-        print(f"\nanalysis module unavailable ({exc}); stopping after the plan.", file=stream)
+        analysis = reader.analyse(plan, client, progress=progress)
+        walkthrough = tutor.teach(analysis, client, reader_profile, progress=progress)
+    except Exception as exc:  # noqa: BLE001 - reported, never a traceback for the reader
+        print(f"  teaching failed: {type(exc).__name__}: {exc}", file=stream)
         return None
-
-    print("\nreading the paper's argument...", file=stream)
-    try:
-        argument = analysis.map_argument(plan, client)
-    except Exception as exc:  # noqa: BLE001
-        print(f"  argument map failed: {type(exc).__name__}: {exc}", file=stream)
-        return None
-    print(argument.summary(), file=stream)
-
-    readings = []
-    tasks = [p for figure in plan.figures for p in figure.panels]
-    use_image = plan.paper.rights_tier is RightsTier.A_OPEN
-    for index, task in enumerate(tasks, start=1):
-        print(
-            f"  panel {index}/{len(tasks)}: {task.figure_label or '?'} {task.panel_label}",
-            file=stream,
-        )
-        try:
-            readings.append(analysis.read_panel(task, client, use_image=use_image))
-        except Exception as exc:  # noqa: BLE001
-            print(f"    failed: {type(exc).__name__}: {exc}", file=stream)
-
-    try:
-        from . import teach
-    except Exception as exc:  # noqa: BLE001
-        print(
-            f"\nteach module not available yet ({type(exc).__name__}: {exc}); "
-            "writing the analysis instead of a taught walkthrough.",
-            file=stream,
-        )
-        return _fallback_document(plan, argument, readings)
-
-    print(f"\nteaching, profile: {reader_profile}...", file=stream)
-    try:
-        # The analysis is paid for once and rendered per reader, so the
-        # teaching view is built first and the profile only chooses wording.
-        paper = plan.paper
-        view = teach.from_analysis(
-            argument,
-            readings,
-            paper_id=paper.id,
-            title=paper.title,
-            may_display_figures=paper.rights_tier.may_display_figures,
-            coverage=plan.coverage(),
-            gaps=paper.gaps,
-            supplements=paper.supplementary,
-            warnings=plan.warnings,
-        )
-        walkthrough = teach.write_walkthrough(
-            plan, view, client, teach.ReaderProfile(level=reader_profile)
-        )
-        for problem in getattr(walkthrough, "problems", []):
-            print(f"  problem: {problem}", file=stream)
-        return teach.render_walkthrough(walkthrough)
-    except Exception as exc:  # noqa: BLE001
-        print(f"\nteaching failed ({type(exc).__name__}: {exc}); "
-              "writing the analysis instead.", file=stream)
-        return _fallback_document(plan, argument, readings)
-
-
-def _fallback_document(plan: WalkthroughPlan, argument, readings) -> str:
-    """A plain markdown record of what we understood, when teaching is not ready.
-
-    This is not the product's walkthrough and does not pretend to be: it is the
-    checked analysis, written down, so a run is never wasted.
-    """
-    lines = [
-        f"# {plan.paper.title or plan.paper.id}",
-        "",
-        "> This is the **analysis record**, not the taught walkthrough: the",
-        "> teaching pass was not available when this was produced.",
-        "",
-        "## What we hold",
-        "",
-        "```",
-        plan.summary(),
-        "```",
-        "",
-        "## The paper's argument",
-        "",
-        "```",
-        argument.summary(),
-        "```",
-        "",
-        "## Panel readings",
-        "",
-    ]
-    for reading in readings:
-        lines.append(f"### {reading.figure_label or '?'} {reading.panel_label}")
-        lines.append("")
-        lines.append("```")
-        lines.append(reading.summary())
-        lines.append("```")
-        lines.append("")
-    return "\n".join(lines)
-
-
-# --- argument parsing ---------------------------------------------------------
+    for problem in [*analysis.problems, *walkthrough.get("problems", [])]:
+        print(f"  note: {problem}", file=stream)
+    return walkthrough["markdown"]
 
 
 def build_parser() -> argparse.ArgumentParser:

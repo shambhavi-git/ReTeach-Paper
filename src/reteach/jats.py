@@ -138,7 +138,7 @@ _SECTION_PATTERNS: list[tuple[SectionKind, re.Pattern[str]]] = [
         r"^(methods?|materials|star\s*.?\s*methods|experimental|"
         r"online methods|method details)\b", re.I)),
     (SectionKind.RESULTS, re.compile(r"^(results?|main)\b", re.I)),
-    (SectionKind.DISCUSSION, re.compile(r"^(discussion|conclusions?)\b", re.I)),
+    (SectionKind.DISCUSSION, re.compile(r"^(discussion|conclusions?|future directions)\b|\bconclusions?$", re.I)),
 ]
 
 
@@ -442,7 +442,7 @@ def _check_narrative(paper: Paper) -> None:
     for kind, name in ((SectionKind.INTRO, "Introduction"), (SectionKind.DISCUSSION, "Discussion")):
         if len(paper.section_text(kind)) < 200:
             paper.add_gap(
-                "missing_narrative",
+                "missing_framing",
                 f"The {name} is empty in this paper's open version, so the "
                 "authors' own framing and caveats are not available.",
             )
